@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Barbara - Lesson Challenge - 2026-12-03</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Barbara&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Thursday, December 3, 2026</p>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> The arrow system. A circle means hands together, an arrow pointing down into the beat means right hand alone, an arrow pointing up means left hand alone. See below!</li>
+      <li><b>New this week:</b> Timed practice blocks. 15 to 20 minutes on one piece (never more than 25), then switch to the other piece. See below for why.</li>
+      <li><b>Granados:</b> Pickup to measure 4 through the downbeat of measure 6, in micro-sections, counting out loud. Go no further than the double bar (downbeat of measure 13) this week.</li>
+      <li><b>Granados, pencil first:</b> Finish writing in the counts for the dense line, plus circles and arrows wherever the hands split or join. Circle finger 3 on beat 4 of measure 4.</li>
+      <li><b>Granados, no metronome:</b> This week your voice is the grid. Count out loud, slowly, and give yourself a count-in before you start.</li>
+      <li><b>Brahms:</b> Keep it alive in your alternating blocks, counting the six. We start with the Brahms next time.</li>
+      <li><b>The red button:</b> In the last five minutes of a block, record a run-through and listen back for what still trips you up.</li>
+      <li><b>Bach:</b> The two inventions and the allemande are finished. Bravo!</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">6/8 time</span><span class="lang">English</span>
+      <div>Six eighth-note beats in each measure. You can count it all the way through, 1 and 2 and 3 and 4 and 5 and 6 and, or feel it as two groups of three. Either is fine, as long as you know which one you are doing.</div></div>
+    <div class="term"><span class="tname">3/8 time</span><span class="lang">English</span>
+      <div>Three eighth-note beats in a measure. Granados slips in one measure of 3/8, basically half a measure of 6/8, right before going back to 6/8.</div></div>
+    <div class="term"><span class="tname">Time signature</span><span class="lang">English</span>
+      <div>The two numbers at the start of a piece (or wherever they change) that tell you how many beats are in each measure and which note gets the beat.</div></div>
+    <div class="term"><span class="tname">Syncopation</span><span class="lang">English (from Greek)</span>
+      <div>Accents and notes that land on the offbeats, the &#x27;ands&#x27;, instead of on the numbers. It is what makes the Granados feel like a Spanish dance and what makes it feel lopsided until you count it.</div></div>
+    <div class="term"><span class="tname">Offbeat</span><span class="lang">English</span>
+      <div>The &#x27;and&#x27; between two counted beats. In most of this section the right-hand accompaniment plays on the offbeats while the left hand plays on the numbers.</div></div>
+    <div class="term"><span class="tname">Downbeat</span><span class="lang">English</span>
+      <div>Beat one of a measure. Every micro-section ends on a downbeat, and you stop right there.</div></div>
+    <div class="term"><span class="tname">Pickup</span><span class="lang">English</span>
+      <div>A note or notes that come before the first full measure of a phrase. Today we started from the pickup into measure 4.</div></div>
+    <div class="term"><span class="tname">Melody and accompaniment</span><span class="lang">English</span>
+      <div>In the right hand, stems pointing up are the melody; stems pointing down are the accompaniment, the supporting inner voice. The melody often sits in your weaker fingers.</div></div>
+    <div class="term"><span class="tname">Double bar line</span><span class="lang">English</span>
+      <div>Two thin lines across the staff that mark the end of a section. Here it comes with the change of time signature, and it is your stopping point this week.</div></div>
+    <div class="term"><span class="sym">&#9839;</span><span class="tname">Sharp</span><span class="lang">English</span>
+      <div>Raises a note one half step. The D-sharp in the 3/8 measure is part of a fully diminished chord.</div>
+      <span class="cs"><b>Color-shape:</b> a triangle pointing UP in the color of the letter. D-sharp is an orange triangle pointing up.</span></div>
+    <div class="term"><span class="tname">Diminished chord</span><span class="lang">English (from Latin)</span>
+      <div>Means &#x27;made smaller&#x27;. A chord built from stacked minor thirds. A fully diminished seventh chord has four notes, each a minor third apart, and it sounds tense and searching.</div></div>
+    <div class="term"><span class="tname">Metronome</span><span class="lang">English (from Greek)</span>
+      <div>The click that keeps a steady beat. Great for measuring, but this week it stays off for the Granados so your own voice can carry the count.</div></div>
+  </div>
+
+  <h3>The red button: a performance without an audience</h3>
+  <p>We started with something you noticed yourself: a piece can feel solid when you play it once for yourself, and then five seconds after you hit record, it starts to wobble. That is not a sign that the practice failed. Pushing the red button creates a semi-performance, and a semi-performance exposes the truly weak spots.</p>
+  <p>So look at a recording like a scientist, not like a judge. Leave the upset feeling to the side and simply observe: which spots fall apart every time? Those are your next micro-sections. Here is the new habit: at the end of a practice block, take the last five minutes to record a run-through. Expect it to dip a little. Then listen back. If you cannot remember what you did, now you have proof.</p>
+
+  <h3>Paying your dues</h3>
+  <p>One of my music teachers used to say: Rod, you have to pay your dues if you want to cross the bridge. Music is a bridge with a toll. Paying your dues means annotation: writing in counts, fingering and harmonic analysis, working in small sections, playing it slowly, listening to recordings. It also means letting go of the results. If we expect too much too quickly, we end up disappointed. Show up every day, trust the process, and when the time comes it will be as close to blooming as it can be.</p>
+
+  <h3>Granados: our rhythm teacher</h3>
+  <p>This piece is the catalyst for your rhythmic growth. The syncopation, the 6/8 time and the way Granados breaks up the melody are genius-level, and the harmony is far from simple. So let&#x27;s tone down the expectation and take care of just a small part of the garden: the first lines, up to the double bar line. Go no further than the downbeat of measure 13 this week.</p>
+  <p>We looked at the 6/8 counting. When you get busy you sometimes slip from 1 and 2 and 3 and 4 and 5 and 6 and into 1 and 2 and 3 and, 1 and 2 and 3 and. Sometimes a mistake is a hidden clue, so we tried both. Either way is six beats; three plus three is still six. Stay with the six for now, and if you naturally switch to threes in a busy spot, that is fine as long as you are aware of it. Awareness is the whole game.</p>
+  <p>You then wrote in the rest of the counts for the very dense line, and you felt it right away: writing the counts in one measure helped you solve the next one. Right before the double bar there is a single measure of 3/8, basically half a measure, and it holds a fully diminished chord with a D-sharp. That is simply the melody Granados heard, and then he goes back to 6/8.</p>
+
+  <h3>Melody on top, accompaniment underneath</h3>
+  <p>In the right hand, the stems pointing up are the melody and the stems pointing down are the accompaniment. Notice that the melody often lives in the weaker outer fingers. It is very tempting to slam the thumb and index finger, the power combination, but those notes are the supporting role. Keep them lighter so the melody can sing over them.</p>
+
+  <h3>Micro-sections with exact start and stop points</h3>
+  <p>We took the pickup into measure 4 through the downbeat of measure 5, counting out loud. On beat 4 use finger 3; you circled it, because long term you will need that 3 to rotate. On beat 5 the hands play together, so you circled those notes. When I count, I lean on it: four and FIVE. That is a body-language and verbal nudge that says &#x27;both hands here&#x27;.</p>
+  <p>Then the important subtle point: give your brain the exact start and the exact end point every time. Do not play an extra note past the downbeat. Adding just a little extra is like poking a hole in the bucket; it bleeds extra information into the section. Stop right on the downbeat.</p>
+  <p>Next we isolated measure 5 to the downbeat of measure 6. Here the right-hand accompaniment plays on the offbeats, the &#x27;ands&#x27;, and the left hand plays on the numbers. That is true for almost the whole section, except measure 11. Say that to yourself. The melody is also displaced: Granados shifts it over, so the E feels like a downbeat even though it is not. That is why it feels lopsided. Give yourself a count-in before each try, four and five and six and, so your body feels the flow before the first note.</p>
+
+  <h3>Circles and arrows</h3>
+  <p>The spot that kept tripping you up was the right hand landing on the &#x27;and&#x27; of two. So we added a new marking system on top of the written counts:</p>
+  <ul>
+    <li>Circle: both hands play together.</li>
+    <li>Arrow pointing down into the beat: the right hand plays alone there.</li>
+    <li>Arrow pointing up: the left hand plays alone there.</li>
+    <li>Tied notes: cross them out so you do not replay them.</li>
+  </ul>
+  <div class="note">You felt it right away: &#x27;That was really helpful.&#x27; This is your reticular activating system at work. The counts show the grid, and the circles and arrows show exactly who plays on each part of the grid. If you cannot see the marks easily, go over them in red.</div>
+
+  <h3>The snowball method</h3>
+  <p>Once the two small pieces worked, we joined them: the pickup into measure 4 through the downbeat of measure 6. That is the additive method, which I also call the snowball method. Each solved micro-section becomes part of a slightly bigger puzzle. Work it with the seed, sprout and bloom system: get through it gently three times, then expand.</p>
+
+  <h3>Timed blocks and no metronome (for now)</h3>
+  <p>Since you tend to lose track of time, try this. Set a timer for 15 to 20 minutes on one piece. When it goes off you may give yourself five more minutes, but never more than 25 on one piece. Then switch to the other piece. Switching can feel like a downer, because a long session feels more empowering. But that long session often gives a false positive: it feels great today and then disappears tomorrow. When you diversify and come back later, your subconscious keeps working between sessions and absorbs it more deeply.</p>
+  <p>For the Granados, hold off on the metronome this week. When you have to turn it up really loud to follow it, that tells me there is too much going on at once: syncopation, fingering and notes. Let your voice be the metronome and keep the grid of the counts. If you need to pause, pause, and then keep counting.</p>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> 6/8 time, 3/8 time, time signature, syncopation, offbeat, downbeat, pickup, melody, accompaniment, double bar line, micro-section, snowball method, circle, arrow, count-in, metronome, diminished, sharp<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Barbara";
+var LESSON_DATE = "2026-12-03";
+var LESSON_LABEL = "Thursday, December 3, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "How many eighth-note beats are in each measure of 6/8 time?",
+  "o": [
+   "Six",
+   "Three",
+   "Eight",
+   "Four"
+  ],
+  "a": 0,
+  "e": "6/8 means six eighth-note beats per measure. You can count all six or feel two groups of three."
+ },
+ {
+  "q": "In your new marking system, what does a circle around notes mean?",
+  "o": [
+   "Both hands play together there",
+   "The right hand plays alone there",
+   "Play that note louder than the rest",
+   "Skip that note on the first time through"
+  ],
+  "a": 0,
+  "e": "A circle marks a hands-together moment. The arrows are for one hand alone."
+ },
+ {
+  "q": "What does an arrow pointing down into the beat mean?",
+  "o": [
+   "The right hand plays alone there",
+   "Both hands play together there",
+   "The left hand plays alone there",
+   "Lift the pedal on that beat"
+  ],
+  "a": 0,
+  "e": "Arrow down into the beat = right hand alone. Arrow up = left hand alone."
+ },
+ {
+  "q": "What does an arrow pointing up mean?",
+  "o": [
+   "The left hand plays alone there",
+   "The right hand plays alone there",
+   "Both hands play together there",
+   "Move the hand up an octave"
+  ],
+  "a": 0,
+  "e": "Arrow up = left hand by itself."
+ },
+ {
+  "q": "In most of this section, where does the right-hand accompaniment play?",
+  "o": [
+   "On the offbeats, the 'ands'",
+   "On the numbered beats only",
+   "Only on the downbeat of each measure",
+   "At the same time as every left-hand note"
+  ],
+  "a": 0,
+  "e": "The right-hand accompaniment sits on the 'ands' while the left hand plays on the numbers, almost everywhere except measure 11."
+ },
+ {
+  "q": "What is the musical name for notes and accents that land on the offbeats?",
+  "o": [
+   "Syncopation",
+   "Ritardando",
+   "Legato",
+   "Inversion"
+  ],
+  "a": 0,
+  "e": "Syncopation: the accents fall on the 'ands'. It is what gives the Granados its Spanish dance feel."
+ },
+ {
+  "q": "In the right hand, what are the notes with stems pointing up?",
+  "o": [
+   "The melody",
+   "The accompaniment",
+   "The left-hand part written high",
+   "Grace notes you can leave out"
+  ],
+  "a": 0,
+  "e": "Stems up = melody. Stems down = the supporting accompaniment, which should stay lighter."
+ },
+ {
+  "q": "When you practice a micro-section ending on a downbeat, what should you do?",
+  "o": [
+   "Stop right on that downbeat, the same way every time",
+   "Play one or two extra notes past it to lead on",
+   "Start from a different spot on each try",
+   "Speed up a little as you reach it"
+  ],
+  "a": 0,
+  "e": "Give your brain the exact start and end point every time. An extra note is like a hole in the bucket."
+ },
+ {
+  "q": "How long should one practice block on a single piece last this week?",
+  "o": [
+   "15 to 20 minutes, never more than 25",
+   "As long as it takes to get it perfect",
+   "5 minutes at most",
+   "A full hour on one piece, then rest"
+  ],
+  "a": 0,
+  "e": "Set a timer for 15 to 20 minutes, allow five more if you want, then switch pieces."
+ },
+ {
+  "q": "Why switch to the other piece instead of staying on one for an hour?",
+  "o": [
+   "Your subconscious keeps absorbing it between sessions",
+   "The piano needs time to cool down between pieces",
+   "Practicing longer always makes the piece worse",
+   "So you never have to come back to the first piece"
+  ],
+  "a": 0,
+  "e": "Diversifying lets the brain integrate the work between sessions, and it avoids the false positive of one long session."
+ },
+ {
+  "q": "Why record a five-minute run-through at the end of a block?",
+  "o": [
+   "It creates a semi-performance that exposes the weak spots",
+   "It proves the piece is ready to perform",
+   "Recordings sound better than live playing",
+   "So you do not need to count out loud"
+  ],
+  "a": 0,
+  "e": "The red button turns on a little performance pressure, which shows you objectively what still needs work."
+ },
+ {
+  "q": "Why leave the metronome off for the Granados this week?",
+  "o": [
+   "It adds too much at once; your counting voice is the grid",
+   "Metronomes cannot play in 6/8 time",
+   "The piece has no steady beat at all",
+   "You already play it perfectly in time"
+  ],
+  "a": 0,
+  "e": "Needing the metronome very loud is a sign of overload. Count out loud instead and keep the grid."
+ },
+ {
+  "q": "After solving two small sections, you joined them into a bigger one. What is that called?",
+  "o": [
+   "The snowball (additive) method",
+   "Optimized voice leading",
+   "Eyes-closed practice",
+   "Mass practice"
+  ],
+  "a": 0,
+  "e": "The snowball or additive method: each solved piece becomes part of a slightly bigger puzzle."
+ },
+ {
+  "q": "What is the one measure of 3/8 right before the double bar?",
+  "o": [
+   "Basically half a measure of 6/8",
+   "Twice as long as a measure of 6/8",
+   "A measure with no notes in it",
+   "A signal to repeat from the beginning"
+  ],
+  "a": 0,
+  "e": "Granados cuts a single measure down to three eighth-note beats, then goes back to 6/8."
+ }
+];
+
+var WRITTEN = [
+ "In your own words, explain the difference between counting 6/8 as six (1 and 2 and ... 6 and) and as two groups of three. When might each one help you?",
+ "Describe how the circles, down arrows and up arrows changed the way the 'and' of two felt in your hands.",
+ "Why do you think stopping exactly on the downbeat matters so much? Use the 'hole in the bucket' idea.",
+ "Compare one long session on a single piece with two shorter timed blocks. What did you notice the next day?",
+ "Listen to one of your five-minute recordings this week. What was the weakest spot, and what micro-section will you make from it?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+</body>
+</html>
