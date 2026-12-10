@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Barbara - Lesson Challenge - 2026-12-09</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Barbara&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Wednesday, December 9, 2026</p>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> The five little gardens. Think of the Brahms, up to the top of page three, as five micro-songs, each one tended a little every day. See below!</li>
+      <li><b>Brahms, drop-in practice:</b> Start at an unpredictable spot (like the pickup into measure 6), play only to the next downbeat, then grow it one beat at a time. Soften into the downbeat.</li>
+      <li><b>Brahms, opening:</b> From the beginning to the downbeat of measure 3, counting the sixteenths out loud: 4 e and a 1. Stop right on that downbeat. Less is more.</li>
+      <li><b>Brahms, left-hand jump:</b> Say 5 1 5 4 2 while you play it, then try it with your eyes closed, head held high. Let the left hand move up early while the right hand plays the sixteenth.</li>
+      <li><b>Brahms, measure 49:</b> Pickup to beat 2, then to beat 3, triplets against duplets. Mark the arrows and circles like the screenshot I sent, then play it back after listening.</li>
+      <li><b>Hands separate:</b> Keep the same tempo you use hands together. No doubling the speed when it is just one hand. This one is a big one for you.</li>
+      <li><b>Brahms, pedal:</b> There are no pedal markings, so let the melody decide when you lift. Listen for when it starts to get muddy.</li>
+      <li><b>Fingering photo:</b> Send me a picture of the first three pages with your fingering so we can catch anything early.</li>
+      <li><b>Your practice blocks:</b> Keep the short, focused blocks, and soften your expectations on the first play of each new day. Pay your dues with grace.</li>
+      <li><b>Granados:</b> We did not get to it today. Keep using the same principles on the transitions, and we will start there next time.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Intermezzo</span><span class="lang">Italian</span>
+      <div>Means &#x27;in the middle&#x27; or &#x27;in between&#x27;. Brahms used it as the title for short, intimate piano pieces like yours.</div></div>
+    <div class="term"><span class="tname">Subdivision</span><span class="lang">English</span>
+      <div>Splitting a beat into smaller equal parts. Counting sixteenths, 1 e and a, 2 e and a, shows you exactly where each note falls.</div></div>
+    <div class="term"><span class="tname">Sixteenth note</span><span class="lang">English</span>
+      <div>Four of them fit in one quarter-note beat. In the opening, the note on &#x27;a&#x27; right before the downbeat is a sixteenth: 4 e and a 1.</div></div>
+    <div class="term"><span class="tname">Downbeat</span><span class="lang">English</span>
+      <div>Beat 1 of a measure. Every micro-section ends right on a downbeat, and you stop there.</div></div>
+    <div class="term"><span class="tname">Pickup</span><span class="lang">English</span>
+      <div>A note or notes that come before the first full measure of a phrase, leading into the downbeat. Today we worked the pickups into measures 6 and 49.</div></div>
+    <div class="term"><span class="tname">Triplet</span><span class="lang">English</span>
+      <div>Three equal notes in the time of two. In the section at measure 49, the left hand plays triplets.</div></div>
+    <div class="term"><span class="tname">Duplet</span><span class="lang">English</span>
+      <div>Two equal notes in a space where three would normally fit. Against the left-hand triplets, the right hand plays two: three against two.</div></div>
+    <div class="term"><span class="tname">Sustain pedal</span><span class="lang">English</span>
+      <div>The right pedal. It lets the strings keep ringing after you let go of the keys. With no pedal markings in your Brahms, the melody tells you when to lift so it does not get muddy.</div></div>
+    <div class="term"><span class="tname">Parallel sixths</span><span class="lang">English</span>
+      <div>Two voices moving together, always a sixth apart. Brahms writes lots of thirds and sixths in this piece.</div></div>
+    <div class="term"><span class="tname">Tenth</span><span class="lang">English</span>
+      <div>An interval of a third plus an octave. Brahms spreads his thirds out into tenths, which is part of his rich sound.</div></div>
+    <div class="term"><span class="sym">&#9839;</span><span class="tname">F-sharp</span><span class="lang">English</span>
+      <div>The black key just above F. In measure 49 the right-hand F-sharp falls in between the left-hand C-sharp and A.</div>
+      <span class="cs"><b>Color-shape:</b> a green triangle pointing up</span></div>
+    <div class="term"><span class="sym">&#9839;</span><span class="tname">C-sharp</span><span class="lang">English</span>
+      <div>The black key just above C. The pickup into measure 49 starts on it.</div>
+      <span class="cs"><b>Color-shape:</b> a red triangle pointing up</span></div>
+  </div>
+
+  <h3>Your week: short, focused blocks</h3>
+  <p>You focused on the two pieces and worked in short, intense 20 to 25 minute blocks on six or eight measures at a time. You found it more taxing mentally than pushing through longer sections, and sometimes it was hard to come back the next day, but you also found you get a lot more out of it. That is exactly right. It is more effortful because you stop before a passage gets semi-automated, and then you have to get back into the wheel of it.</p>
+  <p>You also noticed something important in the opening of the Brahms: the pattern repeats in blocks of four, but it is subtly different each time. Your mind tries to help by predicting the last sequence, and that is when an F natural turns into an E. Your mind is predicting past sequences instead of reading what is actually written.</p>
+
+  <h3>Softening your expectations</h3>
+  <p>When you sit down on a new day and think, I just worked on these six measures all of yesterday, and here I am again, that is the moment to soften your expectations and give yourself more grace. Learning music is a humbling experience for everybody, at every level. You remembered the Horowitz quote: if I do not practice one day, I can tell; two days, my colleagues can tell; three days, the audience can tell.</p>
+  <p>Music is not free. We have to pay our dues. But we can pay them with grace, gratitude and compassion. Writing in finger numbers, coloring the notes that get you, isolating, adding the metronome, looping: all of that takes self-control, patience, focus and perseverance. And like going to the gym, a warm-up before the intense work, like your scales, helps.</p>
+
+  <h3>Dropping in at a random spot</h3>
+  <p>We started the Brahms by dropping in at an unpredictable spot: the pickup into measure 6, only to the downbeat. Notice how I gave myself a 1, 2, 3 so I knew where I was headed. Dropping in at a random spot is harder, because it makes you excavate deeper into your neurological framework and stay more connected. Then we grew it, just to beat 2 of the next measure, driving into that octave.</p>
+  <p>A surprising tip: do not hit harder on the downbeat. Soften into it. That little rhythm shows up all the time in this piece, so working on one beat is really working on the expressiveness of the whole thing. And it turns out the very first time that rhythm appears is in the opening, which is how the random spot connected back to the beginning.</p>
+  <p>You said that when you are unsure, you can feel your whole body pulling back. Part of the work is learning to let go and trust. If your body stays relaxed, open and receptive, it will go there. If you try to control it, you cut off the flow.</p>
+
+  <h3>The opening: beginning to the downbeat of measure 3</h3>
+  <p>Next we played from the beginning to the downbeat of measure 3: the pickup, two measures and a downbeat. Less is more. This rhythm is trickier because of the left-hand jump. In the left hand you play 5, 1, and then the little cluster with 5, 4, 2. Say it out loud as you play: 5 1 5 4 2.</p>
+  <p>Then add the right hand and count the sixteenth subdivision: 4 e and a 1. Watch what my left hand does while the right hand plays that sixteenth before the downbeat: it moves up early, getting ready. Then we tried the left hand with eyes closed. If you make a mistake, make it with your head held high. We transcend it by trusting the superior intelligence of the body and our intuition.</p>
+  <p>When you counted out loud, you could immediately hear that you had been holding one note much longer than written. That is the power of verbalizing the smallest subdivision.</p>
+  <div class="note">The first time you add something new (eyes closed, the pedal, a smaller section), the perfectionist part of you will say it is not going well. Of course not. You are going deeper. Do not judge it too soon.</div>
+
+  <h3>The pedal</h3>
+  <p>Your Brahms has no pedal markings, so you have to learn to listen. The melody is what tells you when to release: change the pedal so each melody note sounds clearly without getting muddied up. When you added the pedal you noticed you hesitated. That is normal when something is new.</p>
+
+  <h3>Lucia and the inner critic</h3>
+  <p>Observe your inner critic. Your musical brainchild, Lucia, deserves the kind of love you would give a grandchild: playful, encouraging and compassionate. If a child is told her painting is horrible, she stops painting. It is through the not knowing and the mistakes that we develop our craft. So dance with Lucia this week. It is not about how much you do; it is about how open you can be.</p>
+
+  <h3>Optimized fingering</h3>
+  <p>You caught a fingering you had written that was making one spot harder, and fixing it was worth the price of admission. Sometimes it is the simplest thing. Optimized fingering is like a row of dominoes: if one is spaced too far or not lined up, everything stops. But do not get obsessive about it either. If you hit the right note with a different finger, that is fine. We serve the music, not the finger gods.</p>
+  <p>Brahms writes constantly in thirds and sixths, sometimes spread out into tenths, so look for comfortable fingerings for those parallel shapes. Please send me a photo of your first three pages so I can check the fingering you wrote in.</p>
+
+  <h3>The five little gardens</h3>
+  <p>It is a lot of music, so let&#x27;s think of the first two pages plus the top of the third page as five little micro-songs. Along the way you will find landmarks like the change near the bottom of the first page, the pretty passage from the pickup to measure 17, the climax at measure 25 that keeps climbing by half steps for six measures, the return of the opening idea with even richer chords, and the section that starts at measure 49.</p>
+  <p>Picture a garden with little corners of rich musical soil. Each one needs something different: more watering or less, more sunlight or less, more fingering work, more pedaling. They are all unique, and yet they are one big garden. For now, think of the piece as ending at the top of the third page. That is enough to keep us busy for a season. With Brahms, it is not about time. It is about process, and music is its own reward.</p>
+  <div class="note">Tend a little of each garden every day. Some days one corner needs more water than the others, and that is fine.</div>
+
+  <h3>Measure 49: three against two</h3>
+  <p>We put three little beads on the piano (coins or Legos work too) and played from the pickup into measure 49, starting on the C-sharp, just to beat 2. The left hand plays triplets while the right hand plays two, and the right-hand F-sharp falls in between the left-hand C-sharp and A. We tapped it: together, left, right, left.</p>
+  <p>Then we played a musical Simon Says: I play it, you play it back, and even if you flub it, you just move through it. When you softened your body language, it went from cerebral to something you could feel. Then we went just to beat 3, the F-sharp and D, which is only triplets against a quarter note. I also kept playing it in a loop so you could fall in and out as you needed.</p>
+
+  <h3>Hands separate: keep the same speed</h3>
+  <p>Here is a big one. When you play hands separate, you play about double the speed you use hands together. That creates a disconnect with the beat, and it confuses Lucia: are we going fast or slow? Keep the same tempo, the same ratio, hands separate as hands together. Count 1 and 2 and 3.</p>
+
+  <h3>Arrows and circles for the triplets</h3>
+  <p>To make the rhythm visual, I drew on the music: arrows that show exactly where each note falls (the second triplet note, then the right-hand duplet, then the next left-hand note), and circles around the notes that come together. As soon as you marked it in, it clicked. Use the screenshot I sent and mark the rest of that micro-section the same way.</p>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> intermezzo, subdivision, sixteenth note, downbeat, pickup, triplet, duplet, three against two, sustain pedal, parallel sixths, tenth, fingering, micro-section, grace, Lucia<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Barbara";
+var LESSON_DATE = "2026-12-09";
+var LESSON_LABEL = "Wednesday, December 9, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "Why is dropping in at a random spot (like the pickup into measure 6) a powerful way to practice?",
+  "o": [
+   "It forces you to stay more connected because you cannot rely on what came before",
+   "It lets you skip the hard parts",
+   "It is faster than starting at the beginning",
+   "It means you never have to play the opening"
+  ],
+  "a": 0,
+  "e": "Starting at an unpredictable spot makes you excavate deeper and stay connected to exactly where you are."
+ },
+ {
+  "q": "How should you play into that downbeat?",
+  "o": [
+   "Soften into it",
+   "Hit it as hard as you can",
+   "Skip it",
+   "Hold it twice as long"
+  ],
+  "a": 0,
+  "e": "Contrary to what most people do, soften into the downbeat. That is where the expressiveness comes from."
+ },
+ {
+  "q": "How would you count the sixteenth before the downbeat in the opening?",
+  "o": [
+   "4 e and a 1",
+   "1 and 2 and",
+   "1 trip let 2",
+   "1 2 3 4"
+  ],
+  "a": 0,
+  "e": "Counting the sixteenth subdivision, 4 e and a 1, shows exactly where the note falls."
+ },
+ {
+  "q": "What do you say out loud for the left-hand jump in the opening?",
+  "o": [
+   "5 1 5 4 2",
+   "1 2 3 4 5",
+   "5 4 3 2 1",
+   "1 3 5 1 3"
+  ],
+  "a": 0,
+  "e": "5, 1, then the cluster 5, 4, 2. Say it while you play it, not one finger at a time."
+ },
+ {
+  "q": "While the right hand plays the sixteenth before the downbeat, what should the left hand do?",
+  "o": [
+   "Move up early to get ready for the jump",
+   "Stay still until beat 1",
+   "Play the same note again",
+   "Lift off the piano completely"
+  ],
+  "a": 0,
+  "e": "The left hand moves up preemptively so it can land on the downbeat."
+ },
+ {
+  "q": "Your Brahms has no pedal markings. What tells you when to change the pedal?",
+  "o": [
+   "The melody, so it does not get muddy",
+   "The bar lines, always on beat 1",
+   "Never change it",
+   "The left hand only"
+  ],
+  "a": 0,
+  "e": "Listen to the melody and change the pedal so it stays clear."
+ },
+ {
+  "q": "When you play hands separate, what tempo should you use?",
+  "o": [
+   "The same tempo as hands together",
+   "About double the speed",
+   "As fast as you can",
+   "Half the speed of the metronome"
+  ],
+  "a": 0,
+  "e": "Keep the same ratio. Doubling the speed hands separate creates a disconnect with the beat."
+ },
+ {
+  "q": "In measure 49, the left hand plays three notes while the right hand plays two. What is this called?",
+  "o": [
+   "Three against two (triplets against duplets)",
+   "Syncopation",
+   "Parallel sixths",
+   "A tenth"
+  ],
+  "a": 0,
+  "e": "Triplets in the left hand against a duplet in the right: three against two."
+ },
+ {
+  "q": "What is a triplet?",
+  "o": [
+   "Three equal notes in the time of two",
+   "Two notes played together",
+   "A three-note chord",
+   "A note held for three beats"
+  ],
+  "a": 0,
+  "e": "Three equal notes squeezed into the time normally taken by two."
+ },
+ {
+  "q": "In the arrows-and-circles marking, what does a circle show?",
+  "o": [
+   "Notes that come together",
+   "A note to skip",
+   "A note to play louder",
+   "Where to lift the pedal"
+  ],
+  "a": 0,
+  "e": "Circles mark the moments where the hands play together; arrows show where the other notes fall."
+ },
+ {
+  "q": "What is an interval of a third plus an octave called?",
+  "o": [
+   "A tenth",
+   "A sixth",
+   "A fifth",
+   "A seventh"
+  ],
+  "a": 0,
+  "e": "A tenth is a third with an extra octave. Brahms uses lots of thirds, sixths and tenths."
+ },
+ {
+  "q": "Rod compared optimized fingering to what?",
+  "o": [
+   "A row of dominoes",
+   "A traffic light",
+   "A rubber band",
+   "A staircase"
+  ],
+  "a": 0,
+  "e": "If one domino is out of line, everything stops. Fingering works the same way."
+ },
+ {
+  "q": "In the garden metaphor, how many micro-songs are we working on up to the top of page three?",
+  "o": [
+   "Five",
+   "Two",
+   "Ten",
+   "One"
+  ],
+  "a": 0,
+  "e": "Five little gardens, each needing something a little different."
+ },
+ {
+  "q": "What is the name of your musical brainchild?",
+  "o": [
+   "Lucia",
+   "Rosie",
+   "Sergeant Metronome",
+   "The grumpy goblin"
+  ],
+  "a": 0,
+  "e": "Lucia. Treat her with the love you would give a grandchild."
+ }
+];
+
+var WRITTEN = [
+ "Describe how practicing in short, focused blocks felt different this week from playing through longer sections. What did you get out of it?",
+ "What does it mean to 'pay your dues with grace'? How could you soften your expectations the first time you sit down on a new day?",
+ "Explain in your own words why playing hands separate at double speed can work against you. What will you do instead?",
+ "Pick one of the five little gardens in the Brahms. What does it need most right now: fingering, counting, pedaling, or something else? Why?",
+ "How do the arrows and circles help you play three against two in measure 49?",
+ "How will you dance with Lucia this week when a new step (eyes closed, the pedal, a smaller section) does not go well at first?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+</body>
+</html>
