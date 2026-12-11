@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Elle - Lesson Challenge - 2026-12-10</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Elle&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Thursday, December 10, 2026</p>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> Two new tools, your awareness chart and A Week in the Musical Life of Elle, to help you see where piano fits into your week. See below!</li>
+      <li><b>New this week:</b> The patience muscle. Life is always asking you to lift it, and Sergeant Metronome is a patience-making machine. See below!</li>
+      <li><b>Practice plan:</b> Your goal is 5 to 7 days for 15 to 20 minutes. You chose Friday 7:20 to 7:35 am, and Saturday and Sunday around 9:00 to 9:25 am. Mark your chart each day and finish filling in your week.</li>
+      <li><b>Ukrainian Bell Carol, measures 15 to 17:</b> From the downbeat of 15 to the downbeat of 17, three times (seed, sprout, bloom). Move UP to the high E position and stop right on the downbeat of 17.</li>
+      <li><b>Ukrainian Bell Carol, red bracket:</b> Measure 24 to the downbeat of 29 at 65. Right hand three times, left hand three times with the same counting, then hands together. Finish boxing the silent counts.</li>
+      <li><b>Ukrainian Bell Carol, exploring:</b> Play on like a musical explorer until you find the next tricky spot. Circle the notes in color, then work that little spot three times.</li>
+      <li><b>Triad inversions (back page):</b> Root position, first inversion, second inversion and back to root, in E minor, C major, G major and D minor. Same fingering each time. Write them out too.</li>
+      <li><b>MIDI:</b> Measure 24 into the downbeat of the repeat, three times. Then the whole piece from beginning to end with the eighth note at 75. Tame the speed monkey!</li>
+      <li><b>For Mom:</b> The awareness chart and the week page are coming by email since I could not print them at the studio. Please help Elle print them.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Measure</span><span class="lang">English</span>
+      <div>One box of music between two bar lines. The Ukrainian Bell Carol has three beats in every measure.</div></div>
+    <div class="term"><span class="tname">Downbeat</span><span class="lang">English</span>
+      <div>Beat 1 of a measure. Our practice sections go from one downbeat to another downbeat and stop right there.</div></div>
+    <div class="term"><span class="tname">Micro-section</span><span class="lang">English</span>
+      <div>A tiny practice section, like measure 15 to the downbeat of 17. No more, no less.</div></div>
+    <div class="term"><span class="tname">Seed, Sprout and Bloom</span><span class="lang">English</span>
+      <div>Three times through a micro-section. The first time is the seed, the second is the sprout, and the third is the bloom, where it starts to flow.</div></div>
+    <div class="term"><span class="tname">Tempo</span><span class="lang">Italian</span>
+      <div>Means &quot;time.&quot; The speed of the music in beats per minute.</div></div>
+    <div class="term"><span class="tname">Metronome</span><span class="lang">English, from Greek</span>
+      <div>The click that keeps a steady beat. Also known as Sergeant Metronome, and today as the patience-making machine.</div></div>
+    <div class="term"><span class="tname">Eighth note</span><span class="lang">English</span>
+      <div>A note that lasts half a beat. We count them 1 and 2 and 3 and. In MIDI the metronome clicks on every eighth note.</div></div>
+    <div class="term"><span class="tname">Box (silent count)</span><span class="lang">English</span>
+      <div>A box drawn around a count where nothing new happens in either hand. The beat is still there, so you still count it.</div></div>
+    <div class="term"><span class="tname">Syncopated</span><span class="lang">English, from Latin</span>
+      <div>A rhythm where notes land off the main beats, with silences where you expect a note. Your left hand in the red bracket is like this.</div></div>
+    <div class="term"><span class="tname">Treble clef</span><span class="lang">English</span>
+      <div>The clef on the top staff. In measure 24 your left hand is still reading in the treble clef.</div></div>
+    <div class="term"><span class="tname">Octave</span><span class="lang">from Latin &quot;octavus&quot;</span>
+      <div>Means &quot;eighth.&quot; The same letter name eight notes higher or lower, like B up to the next B.</div></div>
+    <div class="term"><span class="tname">Perfect fifth</span><span class="lang">English</span>
+      <div>Two notes five letter names apart, like E up to B (E, F, G, A, B).</div></div>
+    <div class="term"><span class="tname">Triad</span><span class="lang">English, from Greek</span>
+      <div>A chord made of three notes.</div></div>
+    <div class="term"><span class="tname">Root position</span><span class="lang">English</span>
+      <div>A triad with its name note, the root, on the bottom.</div></div>
+    <div class="term"><span class="tname">First inversion</span><span class="lang">English</span>
+      <div>The same triad with the root moved to the top, so the middle note is now on the bottom.</div></div>
+    <div class="term"><span class="tname">Second inversion</span><span class="lang">English</span>
+      <div>Flip it once more: the note that used to be on top of the root position triad is now on the bottom.</div></div>
+    <div class="term"><span class="tname">Middle pedal (practice pedal)</span><span class="lang">English</span>
+      <div>On my piano, push it down and to the left and the sound gets much softer.</div></div>
+    <div class="term"><span class="tname">Reticular activating system</span><span class="lang">English</span>
+      <div>A filter in your brainstem that tells your brain: this is more important, remember this. Writing and circling things in your music turns it on.</div></div>
+    <div class="term"><span class="tname">Patience muscle</span><span class="lang">English</span>
+      <div>My name for the strength it takes to stay with something slow and hard without rushing. You build it a little every day.</div></div>
+    <div class="term"><span class="tname">A</span><span class="lang">English (note name)</span>
+      <div>The note you circled first in the carol today.</div>
+      <span class="cs"><b>Color-shape:</b> a purple circle.</span></div>
+    <div class="term"><span class="tname">G</span><span class="lang">English (note name)</span>
+      <div>Circled at the next tricky spot.</div>
+      <span class="cs"><b>Color-shape:</b> a blue circle.</span></div>
+    <div class="term"><span class="tname">E</span><span class="lang">English (note name)</span>
+      <div>Your right-hand thumb note in the red bracket, and the high E you move up to in measure 15.</div>
+      <span class="cs"><b>Color-shape:</b> a yellow circle.</span></div>
+    <div class="term"><span class="tname">B</span><span class="lang">English (note name)</span>
+      <div>The left-hand note on the downbeat of measure 24: the B below middle C.</div>
+      <span class="cs"><b>Color-shape:</b> a pink circle.</span></div>
+  </div>
+
+  <h3>Two new tools for your week</h3>
+  <p>Elle, you told me you were worried about keeping track of everything, so we started with two new tools. The first is an awareness chart. You pick a few daily habits you want to build, starting with practicing piano, and each day you write in what you did, or an X if you did not. On Thursdays piano is guaranteed, because we work together.</p>
+  <p>The second is a page called A Week in the Musical Life of Elle. You block out what your week really looks like, and then you can see the open spaces where piano fits. It is about looking for patterns in how you spend your time, and it is about your whole life, not only music.</p>
+  <p>Your practice goal is 5 to 7 days for 15 to 20 minutes. You are a morning person, so we planned the next three days: Friday from 7:20 to 7:35 am, and Saturday and Sunday from about 9:00 to 9:25 am.</p>
+
+  <h3>Ukrainian Bell Carol: measures 15 to 17</h3>
+  <p>We pushed the middle pedal down and to the left to make the piano softer, and you played the carol from the beginning. There was one little hiccup, so that became our micro-section: the downbeat of measure 15 to the downbeat of measure 17.</p>
+  <p>You circled the A in purple. Then the real catch showed up: the E in that spot is the high E. You have to move up to the high E position, and we wrote an arrow to remind you. Your brain had practiced going down all week, so it put up a little fight when I asked it to go up. That is your musical brainchild saying: but you told me to go the other way!</p>
+  <p>Be very diligent about stopping on the downbeat of 17 and not playing anything after it. You went from the seed to the sprout to the bloom, and by the third time it was flowing.</p>
+
+  <h3>Paying your dues, and a loyal friend</h3>
+  <p>You said it well: paying your dues means doing the things that are necessary to achieve something. At a toll road you cannot cross until you pay. In music we do not pay with money. We pay with time and attention: writing in the counts and the fingering, crossing off tied notes, and coloring in the notes that are tricky for us. Over time your brain integrates it all, and then you get to experience the beauty of the music.</p>
+  <p>The quote on my wall says that music is its own reward if you play it with passion, love and honesty. Honesty means being humble about how hard music is, and admitting which parts are still tricky. That is half the battle.</p>
+  <p>The other way we pay our dues is by showing up. The piano never closes and never says it does not want to play. If you choose to make music your friend, it is the most loyal friend you will ever have.</p>
+
+  <h3>The musical explorer and the red bracket</h3>
+  <p>Next we explored: play on and see how far you get before the next trouble spot. Go too far into unknown territory and you get lost, so a musical explorer goes a little way at a time. When it got wonky, you circled the G in blue.</p>
+  <p>That led us to the red bracket, measure 24 to the downbeat of measure 29. It was a little on the fast side, so I slowed the metronome five clicks, to 65, to give you more room. You played the right hand three times.</p>
+  <p>Then something you had probably never done: the left hand alone, counting 1 and 2 and 3 and, keeping exactly the same ratio as when the hands are together. I call this the musical scientific method. The left hand has fewer notes, but it has jumps and the rhythm is more syncopated. Sometimes silence is harder than playing.</p>
+  <div class="note">The left-hand note on the downbeat of measure 24 is a B, the B below middle C, still in the treble clef. You had been reading it as a D. We circled it in pink so it never gets mistaken for an orange D again. The next left-hand note is also a B, an octave away.</div>
+
+  <h3>The patience muscle</h3>
+  <p>Is there a machine at the gym for your patience muscle? No, but life makes you lift it almost every moment of every day. You described patience as being okay with going slower and waiting instead of feeling rushed. I would add one thing: it is not only waiting. It is your attitude when you are challenged to not get what you want right away. It is embracing the process instead of looking for the result.</p>
+  <p>The metronome is a patience-making machine. I can tell you it helps, but I want you to experience it and decide for yourself whether it is true. After the left hand alone at 65, you told me you felt more confident.</p>
+
+  <h3>Hands together: circles and boxes</h3>
+  <p>Hands together, the first time without the metronome so you had a little freedom. Each place that caught you got a circle: the E your right-hand thumb plays, then the E and the A at the end of the line, in yellow and purple. That is your reticular activating system, the filter in your brainstem that says this is important, remember this.</p>
+  <p>In one spot there are three E&#x27;s and one other note, a B. From E to B is our good old perfect fifth. E is yellow and B is pink. Colors are one of the easiest ways to see patterns on the piano.</p>
+  <p>One more way to pay your dues: the carol has three beats in a measure, and I drew a box around the counts where nothing happens in either hand. You filled in the boxes for the rest of those measures.</p>
+  <p>Watch a great artist at work and you notice how unhurried they are. Writing counts, coloring notes, working in small sections, using the metronome: every one of those slows you down and makes you think more, instead of just trying to get through it. Whatever we did today, it is sticking, and this was the hardest part of the piece.</p>
+
+  <h3>Triad inversions</h3>
+  <p>On the back page of your log are the triad inversions we did not get to last time. Play each triad in root position, then first inversion, then second inversion, then root position again up high, and come back down. Do it in E minor, C major, G major and D minor.</p>
+  <p>The fingering is the same in every key. In the second inversion, use finger 3 in the middle instead of finger 2. You felt how much easier that is. See if you can write them out as well as play them.</p>
+
+  <h3>MIDI: slow, soft and clean</h3>
+  <p>For MIDI I was a real meanie: softer and slower. The speed kept creeping up, and the spot that suffers is the transition, so we isolated measure 24, the last measure of the second page, into the downbeat where it loops back.</p>
+  <p>There is nothing printed there to warn you, so you wrote it in. The left hand plays E with finger 4: write E 4 and color it yellow, right at the moment it happens. The right hand lands on B with finger 1 on the downbeat: circle it pink. Three times through, and it was already so much more fluid.</p>
+  <p>This week, play MIDI from the beginning all the way through with the eighth note at 75. We have had it much faster before, so this is a real workout for the patience muscle. If you pay your dues and tame that speed monkey, I am very curious to see what happens next.</p>
+  <p>Fight for your relationship with music this week, Elle. The world will pull you away from it if you are not careful. A little every day, relaxed, present and playful.</p>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> downbeat, measure, micro-section, tempo, metronome, eighth note, syncopated, octave, perfect fifth, triad, root position, first inversion, second inversion, treble clef, fingering, counts, box, patience<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Elle";
+var LESSON_DATE = "2026-12-10";
+var LESSON_LABEL = "Thursday, December 10, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "You practice the micro-section that starts on the downbeat of measure 15. Where exactly do you stop?",
+  "o": [
+   "On the downbeat of measure 17",
+   "At the end of measure 17",
+   "On the downbeat of measure 16",
+   "At the end of the line"
+  ],
+  "a": 0,
+  "e": "The downbeat of 15 to the downbeat of 17. No more, no less."
+ },
+ {
+  "q": "In measures 15 to 17 of the carol, what does your right hand have to do to reach the E?",
+  "o": [
+   "Move up to the high E position",
+   "Move down to the low E position",
+   "Stay where it is and stretch",
+   "Cross over the left hand"
+  ],
+  "a": 0,
+  "e": "It is the high E. We wrote an arrow because your brain had practiced going down."
+ },
+ {
+  "q": "You circled an A and a G in the carol. Which colors did you use?",
+  "o": [
+   "A purple, G blue",
+   "A pink, G green",
+   "A purple, G green",
+   "A orange, G blue"
+  ],
+  "a": 0,
+  "e": "A is purple and G is blue."
+ },
+ {
+  "q": "What is the left-hand note on the downbeat of measure 24, and what color did you circle it?",
+  "o": [
+   "B, circled in pink",
+   "D, circled in orange",
+   "B, circled in orange",
+   "E, circled in yellow"
+  ],
+  "a": 0,
+  "e": "It is the B below middle C, still in the treble clef. Pink, so it is never mistaken for an orange D."
+ },
+ {
+  "q": "From E up to B is what interval?",
+  "o": [
+   "A perfect fifth",
+   "A perfect fourth",
+   "An octave",
+   "A third"
+  ],
+  "a": 0,
+  "e": "E, F, G, A, B: five letter names. A perfect fifth."
+ },
+ {
+  "q": "In your carol, what does a box around a count mean?",
+  "o": [
+   "Nothing new happens in either hand on that count",
+   "Both hands play together on that count",
+   "That count should be played louder",
+   "That count gets left out of the measure"
+  ],
+  "a": 0,
+  "e": "The beat is still there and you still count it. The box shows it is a silent moment for both hands."
+ },
+ {
+  "q": "How many beats are in each measure of the Ukrainian Bell Carol?",
+  "o": [
+   "Three",
+   "Two",
+   "Four",
+   "Six"
+  ],
+  "a": 0,
+  "e": "Three beats per measure: 1 and 2 and 3 and."
+ },
+ {
+  "q": "The red bracket felt a little fast. What did we do with the metronome?",
+  "o": [
+   "Slowed it five clicks, to 65",
+   "Sped it up five clicks",
+   "Turned it off for the week",
+   "Left it at the same speed"
+  ],
+  "a": 0,
+  "e": "Five clicks slower gives you more room to think. We worked at 65."
+ },
+ {
+  "q": "A rhythm where notes land off the main beats, with silences where you expect a note, is called...",
+  "o": [
+   "Syncopated",
+   "Inverted",
+   "Pianissimo",
+   "Perfect"
+  ],
+  "a": 0,
+  "e": "The left hand in the red bracket is syncopated. That is why fewer notes did not mean easier."
+ },
+ {
+  "q": "What is the order for practicing each triad?",
+  "o": [
+   "Root position, first inversion, second inversion, root position",
+   "First inversion, root position, second inversion, root position",
+   "Root position, second inversion, first inversion, root position",
+   "Second inversion, first inversion, root position, first inversion"
+  ],
+  "a": 0,
+  "e": "Root, first, second, and root again up high. Then back down."
+ },
+ {
+  "q": "In MIDI, measure 24, what did you write in to give your left hand a heads up?",
+  "o": [
+   "E with finger 4",
+   "E with finger 2",
+   "B with finger 4",
+   "A with finger 5"
+  ],
+  "a": 0,
+  "e": "The left hand plays E with finger 4. Write E 4 and color it yellow."
+ },
+ {
+  "q": "On the downbeat right after measure 24 of MIDI, what does the right hand play?",
+  "o": [
+   "B with finger 1",
+   "E with finger 4",
+   "B with finger 5",
+   "G with finger 1"
+  ],
+  "a": 0,
+  "e": "The right hand lands on B with the thumb. Circle it pink."
+ },
+ {
+  "q": "What is the metronome setting for all of MIDI this week?",
+  "o": [
+   "Eighth note at 75",
+   "Eighth note at 92",
+   "Eighth note at 110",
+   "Quarter note at 100"
+  ],
+  "a": 0,
+  "e": "75 for the eighth note, beginning to end. It is slower than before on purpose."
+ },
+ {
+  "q": "The filter in your brainstem that switches on when you write things in your music is called the...",
+  "o": [
+   "Reticular activating system",
+   "Musical brainchild",
+   "Patience muscle",
+   "Scientific method"
+  ],
+  "a": 0,
+  "e": "The reticular activating system tells your brain: this is more important, remember this."
+ },
+ {
+  "q": "According to our lesson, patience is more than waiting. What else is it?",
+  "o": [
+   "Your attitude when you cannot have what you want right away",
+   "Playing each section only one time",
+   "Finishing the piece as quickly as possible",
+   "Skipping the parts that feel hard"
+  ],
+  "a": 0,
+  "e": "You can wait in line with a terrible attitude. Patience is embracing the process instead of chasing the result."
+ }
+];
+
+var WRITTEN = [
+ "In your own words, what does it mean to pay your dues in music? List the ways you paid your dues in the Ukrainian Bell Carol this week.",
+ "Compare playing the left hand alone in the red bracket with playing the right hand alone. Which was harder for you, and why?",
+ "What is the patience muscle? Tell about a moment in your practice this week when you had to use it.",
+ "Teach a friend how to play a triad in root position, first inversion and second inversion. What moves and what stays?",
+ "How did circling notes in color change the way measures 24 to 29 felt? What did the colors help you see?",
+ "Mr. Rod says music can be a loyal friend. What does that mean to you?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+</body>
+</html>
