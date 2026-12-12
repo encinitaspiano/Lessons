@@ -1,67 +1,820 @@
 {
-  "song": "I Am a Rock",
-  "key": "C",
-  "mode": "major",
-  "year": 2026,
-  "draft_notes": [
-    "Chords and form are a first draft from published chord sheets, which disagree in places. Check against the recording.",
-    "Bar counts are left blank on purpose: students find the harmonic rhythm by listening."
-  ],
-  "chords_in_song": [
-    {"chord": "C",  "rh": ["E4","G4","C5"], "rh_fingers": [1,2,5], "lh": "C4", "lh_finger": 1},
-    {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-    {"chord": "Em", "rh": ["G4","B4","E5"], "rh_fingers": [1,2,5], "lh": "E3", "lh_finger": 4},
-    {"chord": "F",  "rh": ["F4","A4","C5"], "rh_fingers": [1,3,5], "lh": "F3", "lh_finger": 3},
-    {"chord": "G",  "rh": ["G4","B4","D5"], "rh_fingers": [1,3,5], "lh": "G3", "lh_finger": 2},
-    {"chord": "Am", "rh": ["E4","A4","C5"], "rh_fingers": [1,3,5], "lh": "A3", "lh_finger": 2}
-  ],
-  "form": ["Intro", "Verse 1 + Tag", "Verse 2 + Tag", "Verse 3 + Tag", "Verse 4 + Tag", "Ending"],
-  "song_map": [
-    {"part": "Intro",          "chords": ["C"],                         "section": 1},
-    {"part": "Verse, line 1",  "chords": ["C"],                         "section": 1},
-    {"part": "Verse, line 2",  "chords": ["F", "C"],                    "section": 1},
-    {"part": "Verse, line 3",  "chords": ["Dm", "G", "F", "C"],         "section": 1},
-    {"part": "Verse, line 4",  "chords": ["Dm", "Em", "Dm", "Em"],      "section": 2, "guess": "some charts have G instead of Em"},
-    {"part": "Verse, line 5",  "chords": ["Dm", "F", "G"],              "section": 2},
-    {"part": "Tag",            "chords": ["C", "G", "C", "Am"],         "section": 3, "guess": "where Am falls is a guess"},
-    {"part": "Ending (x2)",    "chords": ["Dm", "Em", "C"],             "section": 4, "guess": "some charts have F Em C or Dm G7 C"}
-  ],
-  "sections": [
-    {"n": 1, "title": "Home and away", "where": "Intro and verse lines 1 to 3", "loop": true,
-     "note": "The progression from the lesson. After line 3 the verse lands back on C.",
-     "progression": [
-       {"chord": "C",  "rh": ["E4","G4","C5"], "rh_fingers": [1,2,5], "lh": "C4", "lh_finger": 1},
-       {"chord": "F",  "rh": ["F4","A4","C5"], "rh_fingers": [1,3,5], "lh": "F3", "lh_finger": 3},
-       {"chord": "C",  "rh": ["E4","G4","C5"], "rh_fingers": [1,2,5], "lh": "C4", "lh_finger": 1},
-       {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-       {"chord": "G",  "rh": ["G4","B4","D5"], "rh_fingers": [1,3,5], "lh": "G3", "lh_finger": 2},
-       {"chord": "F",  "rh": ["F4","A4","C5"], "rh_fingers": [1,3,5], "lh": "F3", "lh_finger": 3}
-     ]},
-    {"n": 2, "title": "The climb", "where": "Verse lines 4 and 5", "loop": false,
-     "note": "Dm and Em rock back and forth twice, then Dm F G builds up to the tag on C.",
-     "progression": [
-       {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-       {"chord": "Em", "rh": ["G4","B4","E5"], "rh_fingers": [1,2,5], "lh": "E3", "lh_finger": 4},
-       {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-       {"chord": "Em", "rh": ["G4","B4","E5"], "rh_fingers": [1,2,5], "lh": "E3", "lh_finger": 4},
-       {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-       {"chord": "F",  "rh": ["F4","A4","C5"], "rh_fingers": [1,3,5], "lh": "F3", "lh_finger": 3},
-       {"chord": "G",  "rh": ["G4","B4","D5"], "rh_fingers": [1,3,5], "lh": "G3", "lh_finger": 2}
-     ]},
-    {"n": 3, "title": "The tag", "where": "The two-line tag that ends each verse", "loop": true,
-     "note": "The tag ends on Am, and Am leads back to C for the next verse.",
-     "progression": [
-       {"chord": "C",  "rh": ["E4","G4","C5"], "rh_fingers": [1,2,5], "lh": "C4", "lh_finger": 1},
-       {"chord": "G",  "rh": ["D4","G4","B4"], "rh_fingers": [1,3,5], "lh": "G3", "lh_finger": 2},
-       {"chord": "C",  "rh": ["E4","G4","C5"], "rh_fingers": [1,2,5], "lh": "C4", "lh_finger": 1},
-       {"chord": "Am", "rh": ["E4","A4","C5"], "rh_fingers": [1,3,5], "lh": "A3", "lh_finger": 2}
-     ]},
-    {"n": 4, "title": "The ending", "where": "Last two lines, played twice", "loop": true,
-     "note": "Ends on C with E on top, the 3rd, for a warm finish.",
-     "progression": [
-       {"chord": "Dm", "rh": ["F4","A4","D5"], "rh_fingers": [1,2,5], "lh": "D3", "lh_finger": 5},
-       {"chord": "Em", "rh": ["G4","B4","E5"], "rh_fingers": [1,2,5], "lh": "E3", "lh_finger": 4},
-       {"chord": "C",  "rh": ["G4","C5","E5"], "rh_fingers": [1,3,5], "lh": "C4", "lh_finger": 1}
-     ]}
-  ]
+ "song": "I Am a Rock",
+ "key": "C",
+ "mode": "major",
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "chords_in_song": [
+  {
+   "chord": "C",
+   "rh": [
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C4",
+   "lh_finger": 1
+  },
+  {
+   "chord": "Dm",
+   "rh": [
+    "F4",
+    "A4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "D3",
+   "lh_finger": 5
+  },
+  {
+   "chord": "Em",
+   "rh": [
+    "G4",
+    "B4",
+    "E5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "E3",
+   "lh_finger": 4
+  },
+  {
+   "chord": "F",
+   "rh": [
+    "F4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F3",
+   "lh_finger": 3
+  },
+  {
+   "chord": "G",
+   "rh": [
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G3",
+   "lh_finger": 2
+  },
+  {
+   "chord": "Am",
+   "rh": [
+    "E4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "A3",
+   "lh_finger": 2
+  }
+ ],
+ "sevenths": "The songbook writes Dm7, Em7 and G7 in places. Learn the plain triads first; the 7th is a color you can add later.",
+ "form": [
+  "Intro",
+  "Verse 1 + Turnaround",
+  "Verse 2 + Turnaround",
+  "Verse 3 + Turnaround",
+  "Verse 4",
+  "Ending"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 4,
+   "note": "read from the piano part",
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Am",
+      4
+     ]
+    ],
+    [
+     [
+      "Am",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 2",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Dm",
+      2
+     ],
+     [
+      "G7",
+      2
+     ]
+    ],
+    [
+     [
+      "F",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 3",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm7",
+      2
+     ],
+     [
+      "Em7",
+      2
+     ]
+    ],
+    [
+     [
+      "Dm7",
+      2
+     ],
+     [
+      "Em7",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 4",
+   "section": 3,
+   "note": "ends with the title line",
+   "bars": [
+    [
+     [
+      "Dm",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "G",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "C",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Turnaround",
+   "section": 4,
+   "note": "after verses 1 to 3",
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Am",
+      4
+     ]
+    ],
+    [
+     [
+      "Am",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Ending, part 1",
+   "section": 5,
+   "note": "after verse 4",
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm7",
+      1
+     ],
+     [
+      "G7",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Ending, part 2",
+   "section": 5,
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm7",
+      2
+     ],
+     [
+      "G7",
+      2
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "n": 1,
+   "title": "Home and away",
+   "where": "Verse lines 1 and 2",
+   "loop": true,
+   "note": "The progression from the lesson. Line 3 starts back on C.",
+   "progression": [
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 3
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G3",
+     "lh_finger": 2
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 3
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Rocking back and forth",
+   "where": "Verse line 3",
+   "loop": false,
+   "note": "After C, Dm and Em rock back and forth, two beats each. Line 4 starts on Dm.",
+   "progression": [
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "G4",
+      "B4",
+      "E5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "E3",
+     "lh_finger": 4
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "G4",
+      "B4",
+      "E5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "E3",
+     "lh_finger": 4
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "I am a rock",
+   "where": "Verse line 4",
+   "loop": false,
+   "note": "Chords change every two beats here, so the hand has to stay close. It lands on G and leads to C.",
+   "progression": [
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 3
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G3",
+     "lh_finger": 2
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 3
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 3
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G3",
+     "lh_finger": 2
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The turnaround",
+   "where": "Intro, and after verses 1 to 3",
+   "loop": true,
+   "note": "Just two chords: C to Am, two bars each. Only one note moves.",
+   "progression": [
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "Am",
+     "rh": [
+      "E4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "A3",
+     "lh_finger": 2
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The ending",
+   "where": "After verse 4",
+   "loop": false,
+   "note": "Dm to G to C twice. The last C has E on top for a warm finish.",
+   "progression": [
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G3",
+     "lh_finger": 2
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "G4",
+      "C5",
+      "E5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D3",
+     "lh_finger": 5
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G3",
+     "lh_finger": 2
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "G4",
+      "C5",
+      "E5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C4",
+     "lh_finger": 1
+    }
+   ]
+  }
+ ]
 }
