@@ -1,0 +1,12 @@
+{
+  "song": "I Am a Rock",
+  "key": "C",
+  "mode": "major",
+  "loop": true,
+  "progression": [
+    {"chord": "C",  "rh": ["E4", "G4", "C5"], "rh_fingers": [1, 2, 5], "lh": "C4", "lh_finger": 1},
+    {"chord": "Dm", "rh": ["F4", "A4", "D5"], "rh_fingers": [1, 2, 5], "lh": "D3", "lh_finger": 5},
+    {"chord": "G",  "rh": ["G4", "B4", "D5"], "rh_fingers": [1, 3, 5], "lh": "G3", "lh_finger": 2},
+    {"chord": "F",  "rh": ["F4", "A4", "C5"], "rh_fingers": [1, 3, 5], "lh": "F3", "lh_finger": 3}
+  ]
+}
