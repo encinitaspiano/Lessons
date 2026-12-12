@@ -5,7 +5,7 @@ Rod's rules for 7th chords:
   1. An extra step shows the triad getting its 7th added.
   2. Inversion runs for 7th chords go through all four positions before coming back down.
   3. In voice leading, a chord with a 7th is played as root in the left hand and only the
-     3rd and 7th in the right hand (no 5th). Triads stay three notes.
+     upper notes in the right hand (3rd, 5th, 7th; or just 3rd and 7th). Triads stay three notes.
 
 `B` is the chord-journey-workbook skill's build_workbook module (Note, Key, LilyPond helpers).
 """
@@ -207,7 +207,9 @@ def page_right_hand(p, B, key, sec, chords, loop, song, shells=None):
             d.text(X0, y2 - 26, "Two voices all the way through: the 3rd and 7th of each 7th chord, the low and high note of the triad.", "DVB", 8.5, gold)
             extra = 12
         elif has7:
-            d.text(X0, y2 - 26, "7th chords: the right hand plays only the 3rd and the 7th, so one color rests. The left hand adds the root later.", "DVB", 8.5, gold)
+            d.text(X0, y2 - 26, "7th chords: the right hand plays only the 3rd and the 7th, so one color rests. The left hand adds the root later."
+                   if any(len(ch["rh"]) < 3 for ch in chords) else
+                   "7th chords: the right hand plays the 3rd, 5th and 7th. No root here: the left hand adds it on the next page.", "DVB", 8.5, gold)
             extra = 12
     voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, y2 - 40 - extra)
     p.footer()
@@ -411,7 +413,9 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     if sevs:
         names = " and ".join([", ".join(u["name"] for u in sevs[:-1]), sevs[-1]["name"]]) if len(sevs) > 1 else sevs[0]["name"]
         notes.append(f"{names} {'are 7th chords' if len(sevs) > 1 else 'is a 7th chord'}. The left hand has the root, so the right hand "
-                     "only needs the 3rd and the 7th. Those two notes tell your ear what kind of chord it is. The 5th is left out.")
+                     + ("plays the 3rd, the 5th and the 7th. No root: the left hand takes care of that."
+                        if all(len(ch["rh"]) == 3 for ch in chords) else
+                        "only needs the 3rd and the 7th. Those two notes tell your ear what kind of chord it is. The 5th is left out."))
     if commons:
         notes.append("Chords that share notes with the next chord are easy joins: the shared note can stay where it is. "
                      f"Shared notes in this section: {' + '.join(map(str, commons))} = {sum(commons)}.")
@@ -504,16 +508,70 @@ def page_add_seventh(p, B, key, sevs, num, lh_tip=""):
         keyboard(p, xs[2], ky, w3 - 24, m3, lo3, hi3)
         d.text(xs[0], ky - 11, "right hand, fingers 1-3-5", "DV", 7.5, MUTED)
         d.text(xs[1], ky - 11, "right hand, fingers 1-2-3-5", "DV", 7.5, MUTED)
-        rhn = " and ".join(f"{n.name} ({TONE_LABEL[t]})" for n, t in zip(ch["rh"], ch["tone_of"]))
+        parts = [f"{n.name} ({TONE_LABEL[t]})" for n, t in zip(ch["rh"], ch["tone_of"])]
+        rhn = ", ".join(parts[:-1]) + " and " + parts[-1]
+        left_out = "no root" if 0 not in ch["tone_of"] else "no 5th"
         d.text(xs[2], ky - 11, f"left hand: low {ch['lh'].name} (root)", "DV", 7.5, MUTED)
-        d.text(xs[2], ky - 21, f"right hand: {rhn}, no 5th", "DV", 7.5, MUTED)
+        d.text(xs[2], ky - 21, f"right hand: {rhn}, {left_out}", "DV", 7.5, MUTED)
         y -= cardh + 10
     y -= 4
-    d.text(X0, y, "Why only two notes in the right hand?", "DVB", 10); y -= 14
-    for t in ["The left hand already plays the root, so the right hand doesn't need to repeat it.",
+    three = all(len(ch["rh"]) == 3 for ch in sevs)
+    d.text(X0, y, "Why no root in the right hand?" if three else "Why only two notes in the right hand?", "DVB", 10); y -= 14
+    ex = next((ch for ch in sevs if ch["q"] == "min" and ch["sev"] == 10), None)
+    tips3 = ["The left hand already plays the root down low, so the right hand leaves it out.",
+             "That leaves the 3rd, the 5th and the 7th: three notes, so the right hand keeps three voices, just like a triad.",
+             "The 3rd tells you if the chord is major or minor, and the 7th gives it the 7th-chord color."]
+    if ex: tips3.append(f"Look closely: {ex['name']} without its root is {' '.join(B.disp(t) for t in ex['tones'][1:])}, a shape you already know as the {B.disp(ex['tones'][1])} chord.")
+    for t in tips3 if three else ["The left hand already plays the root, so the right hand doesn't need to repeat it.",
               "The 3rd tells you if the chord is major or minor. The 7th gives it the 7th-chord color. The 5th adds the least, so it's left out.",
               "The 3rd and 7th can go either way up (3rd below 7th, or 7th below 3rd). Pick the one closest to the chord before it."]:
         y = p.wrap(X0 + 10, y, "•  " + t, W - 2 * X0 - 10, "DV", 9) - 3
+    p.footer()
+
+
+def page_fifth_optional(p, B, key, sevs, num):
+    """A note before the whole-song pages: pianists often leave the 5th out of a 7th chord."""
+    y = p.header(num, "A pianist's secret: the 5th is optional",
+                 "In this workbook the right hand plays three notes in every 7th chord: the 3rd, the 5th and the 7th. "
+                 "Many times, pianists don't play the 5th of a chord that has a 7th in it. Here is why, and a way to hear it for yourself.")
+    d = Draw(p); c = p.c
+    y -= 6
+    d.text(X0, y, "Why the 5th can go", "DVB", 11.5); y -= 16
+    ex = sevs[-1]; r = ex["root"].name; fifth = B.disp(ex["tones"][2]); third = B.disp(ex["tones"][1])
+    for t in [f"Every piano string sings more than one note. Play one low {r} and hold it. Along with that {r}, the string rings softly with "
+              f"higher notes: {r} an octave up, then {fifth}, then {r} again, then {third}. Musicians call this the overtone series, or the harmonic series.",
+              f"{fifth} is the 5th of the {r} chord, and it is one of the strongest overtones. So when your left hand plays the root, the 5th is already in the air before the right hand plays anything.",
+              "The 3rd and the 7th are different. The 3rd tells your ear if the chord is major or minor, and the 7th gives it the 7th-chord color. Nothing else supplies them clearly, so those two notes stay."]:
+        y = p.wrap(X0 + 10, y, "•  " + t, W - 2 * X0 - 10, "DV", 9.5) - 5
+    y -= 10
+    d.text(X0, y, "Explore: with the 5th and without it", "DVB", 11.5); y -= 14
+    d.text(X0, y, "HANDS TOGETHER. Left hand holds the low root. Right hand plays the chord both ways. Listen.", "DVB", 9, ACCENT); y -= 14
+    DARK = "#77756E"; LIGHT = "#B4B1A6"
+    cardh = 98; gap = 18; kw_ = (W - 2 * X0 - 24 - gap) / 2
+    for ch in sevs:
+        c.setFillColor(EMPTY); c.setStrokeColor(LINE); c.setLineWidth(0.8)
+        c.roundRect(X0, y - cardh, W - 2 * X0, cardh, 8, fill=1, stroke=1)
+        d.text(X0 + 12, y - 18, ch["name"], "DVB", 13)
+        d.text(X0 + 12 + c.stringWidth(ch["name"], "DVB", 13) + 8, y - 18, f"{ch['roman']}  ·  {ch['quality']}", "DVB", 9.5, ACCENT)
+        lo = min(ch["lh"].midi, 36); hi = max(n.midi for n in ch["rh"]) + 2
+        hi += {1: 1, 3: 1, 6: 1, 8: 1, 10: 1}.get(hi % 12, 0)
+        ky = y - cardh + 24
+        for k, drop in enumerate((False, True)):
+            x = X0 + 12 + k * (kw_ + gap)
+            marks = {ch["lh"].midi: ("#3A3A36", ch["lh"].name)}
+            names = []
+            for n, t in zip(ch["rh"], ch["tone_of"]):
+                if drop and t == 2: continue
+                marks[n.midi] = (GOLD if t == 3 else (LIGHT if t == 2 else DARK), n.name); names.append(n.name)
+            keyboard(p, x, ky, kw_, marks, lo, hi)
+            d.text(x, ky - 11, (f"{k + 1}. Without the 5th" if drop else f"{k + 1}. With the 5th") + f":  low {ch['lh'].name}  +  {' '.join(names)}", "DVB", 8.5)
+        y -= cardh + 8
+    y -= 6
+    d.text(X0, y, "What to listen for", "DVB", 11.5); y -= 16
+    for t in ["Does the chord still sound complete without the 5th? Does it sound clearer, or thinner?",
+              "Try both ways in the whole song on the next pages, and in other songs you learn. Neither one is wrong. Choose with your ears.",
+              "If you leave the 5th out, the other two notes keep their colors and their paths. One voice simply rests on that chord."]:
+        y = p.wrap(X0 + 10, y, "•  " + t, W - 2 * X0 - 10, "DV", 9.5) - 4
     p.footer()
 
 
@@ -543,7 +601,10 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
             offs, frh, flh, lab = INV7[inv]
             dur = "1" if n == len(RUN7) - 1 else "2"
             lbl = f'\\markup {{ \\bold "{B.ly_markup_text(ch["name"])}" \\hspace #0.6 "({ch["roman"]})" }}' if n == 0 else None
-            top3.append((lbl, dur)); bot3.append((f'\\markup \\small "{lab}"', dur))
+            # inversion names go above the right hand: it is the right hand that changes position
+            inv_m = f'\\small "{lab}"'
+            top3.append(((f'\\markup \\column {{ \\line {{ \\bold "{B.ly_markup_text(ch["name"])}" \\hspace #0.6 "({ch["roman"]})" }} {inv_m} }}'
+                          if n == 0 else f'\\markup \\column {{ \\transparent \\bold "X" {inv_m} }}'), dur)); bot3.append((None, dur))
             rh.append(B.ly_chord([key.note(r + o) for o in offs], frh, dur))
             lh.append(B.ly_chord([low, high], [5, 1], dur))
         last = idx == len(sevs) - 1
@@ -573,7 +634,7 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
     doc += B.ly_heading(num, "7th chord inversion runs",
                         "HANDS TOGETHER. A 7th chord has four notes, so it has four positions: root, 1st, 2nd and 3rd inversion. "
                         "The right hand climbs through all four to the root an octave higher, then comes back down. The left hand "
-                        "plays the root in octaves under every chord. Fingering is to the left of each note.")
+                        "plays the root in octaves under every chord. The position names above the staff are for the right hand. Fingering is to the left of each note.")
     doc += score
     base = os.path.join(out, "seventh_runs"); open(base + ".ly", "w").write(doc)
     subprocess.run(["lilypond", "-s", "-o", base, base + ".ly"], check=True)

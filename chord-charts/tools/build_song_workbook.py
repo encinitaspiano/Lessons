@@ -207,7 +207,9 @@ def page_sections_intro(p, cfg, num):
                  "chord down low."
                  + (" In the song a 7th chord is played with only its 3rd and 7th in the right hand, so those sections "
                     "have one extra right-hand page: first all three voices, then the two-note shapes."
-                    if any("rh_full" in c for s in cfg["sections"] for c in s["progression"]) else ""))
+                    if any("rh_full" in c for s in cfg["sections"] for c in s["progression"]) else "")
+                 + (" In a 7th chord the left hand has the root, so the right hand plays the 3rd, 5th and 7th: three voices, like a triad."
+                    if any(sp.is7(c["chord"]) and len(c["rh"]) == 3 for s in cfg["sections"] for c in s["progression"]) else ""))
     for s in cfg["sections"]:
         n = s["n"]; bh = 74
         p.c.setFillColor(HexColor(SEC_TINT[n])); p.c.setStrokeColor(HexColor(SEC_EDGE[n])); p.c.setLineWidth(1)
@@ -223,8 +225,7 @@ def page_sections_intro(p, cfg, num):
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
     for i, t in enumerate(["Step 1, right hand only: play each chord in root position and say its name (triads 1-3-5, 7th chords 1-2-3-5).",
                            "Step 2, right hand only: play the voice-leading shapes with the circled fingers and follow each color.",
-                           "Sections with a dashed note in Step 2 have a Step 3, right hand only: the same shapes without the dashed notes.",
-                           "Last step, hands together: add the left-hand root under each right-hand shape.",
+                           "Step 3, hands together: add the left-hand root under each right-hand shape.",
                            "Play the section with the recording. The song map on the page before this one shows how many beats each chord lasts.",
                            "Join it to the next section: play the last chord of one and the first chord of the next until the join is smooth."]):
         y = p.wrap(X0 + 10, y, f"{i + 1}.  {t}", W - 2 * X0 - 10, "DV", 9) - 3
@@ -374,6 +375,8 @@ def main():
         else: add(sp.page_right_hand, p, B, key, s, chords, loop, cfg["song"])
         png = sp.staff_png(B, key, chords, loop, out, f"staff{s['n']}")
         add(sp.page_hands_together, p, B, key, s, chords, loop, cfg["song"], png, 4 if full else 3)
+    if sevs and all(len(c["rh"]) == 3 and 2 in c["tone_of"] for c in sevs):
+        add(sp.page_fifth_optional, p, B, key, sevs, str(next(nums)))
     add(page_together, p, cfg, str(next(nums)))
     p.c.save()
     ex = PdfReader(extra)
