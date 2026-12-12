@@ -17,7 +17,7 @@
     2,
     5
    ],
-   "lh": "C3",
+   "lh": "C2",
    "lh_finger": 5
   },
   {
@@ -32,7 +32,7 @@
     2,
     5
    ],
-   "lh": "D3",
+   "lh": "D2",
    "lh_finger": 4
   },
   {
@@ -47,7 +47,7 @@
     2,
     5
    ],
-   "lh": "E3",
+   "lh": "E2",
    "lh_finger": 3
   },
   {
@@ -62,7 +62,7 @@
     3,
     5
    ],
-   "lh": "F3",
+   "lh": "F2",
    "lh_finger": 2
   },
   {
@@ -78,7 +78,7 @@
     5
    ],
    "lh": "G2",
-   "lh_finger": 5
+   "lh_finger": 1
   },
   {
    "chord": "Am",
@@ -93,10 +93,10 @@
     5
    ],
    "lh": "A2",
-   "lh_finger": 5
+   "lh_finger": 1
   }
  ],
- "sevenths": "The songbook writes Dm7, Em7 and G7 in places. Learn the plain triads first; the 7th is a color you can add later.",
+ "sevenths": "The songbook writes Dm7, Em7 and G7 in places. When you see them, play the plain Dm, Em and G shapes you learned here. The 7th is a color you can add later.",
  "form": [
   "Intro",
   "Verse 1 + Turnaround",
@@ -109,7 +109,6 @@
   {
    "part": "Intro",
    "section": 4,
-   "note": "read from the piano part",
    "bars": [
     [
      [
@@ -385,7 +384,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -400,7 +399,7 @@
       3,
       5
      ],
-     "lh": "F3",
+     "lh": "F2",
      "lh_finger": 2
     },
     {
@@ -415,7 +414,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -430,7 +429,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -446,7 +445,7 @@
       5
      ],
      "lh": "G2",
-     "lh_finger": 5
+     "lh_finger": 1
     },
     {
      "chord": "F",
@@ -460,7 +459,7 @@
       3,
       5
      ],
-     "lh": "F3",
+     "lh": "F2",
      "lh_finger": 2
     }
    ]
@@ -484,7 +483,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -499,7 +498,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -514,7 +513,7 @@
       2,
       5
      ],
-     "lh": "E3",
+     "lh": "E2",
      "lh_finger": 3
     },
     {
@@ -529,7 +528,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -544,7 +543,7 @@
       2,
       5
      ],
-     "lh": "E3",
+     "lh": "E2",
      "lh_finger": 3
     }
    ]
@@ -568,7 +567,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -583,7 +582,7 @@
       3,
       5
      ],
-     "lh": "F3",
+     "lh": "F2",
      "lh_finger": 2
     },
     {
@@ -599,7 +598,7 @@
       5
      ],
      "lh": "G2",
-     "lh_finger": 5
+     "lh_finger": 1
     },
     {
      "chord": "F",
@@ -613,7 +612,7 @@
       3,
       5
      ],
-     "lh": "F3",
+     "lh": "F2",
      "lh_finger": 2
     },
     {
@@ -628,7 +627,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -643,7 +642,7 @@
       3,
       5
      ],
-     "lh": "F3",
+     "lh": "F2",
      "lh_finger": 2
     },
     {
@@ -659,7 +658,7 @@
       5
      ],
      "lh": "G2",
-     "lh_finger": 5
+     "lh_finger": 1
     }
    ]
   },
@@ -668,7 +667,7 @@
    "title": "The turnaround",
    "where": "Intro, and after verses 1 to 3",
    "loop": true,
-   "note": "Just two chords: C to Am, two bars each. Only one note moves.",
+   "note": "Just two chords: C to Am, two bars each. In the right hand only one note moves.",
    "progression": [
     {
      "chord": "C",
@@ -682,7 +681,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -698,7 +697,7 @@
       5
      ],
      "lh": "A2",
-     "lh_finger": 5
+     "lh_finger": 1
     }
    ]
   },
@@ -721,7 +720,7 @@
       2,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -736,7 +735,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -752,7 +751,7 @@
       5
      ],
      "lh": "G2",
-     "lh_finger": 5
+     "lh_finger": 1
     },
     {
      "chord": "C",
@@ -766,7 +765,7 @@
       3,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     },
     {
@@ -781,7 +780,7 @@
       2,
       5
      ],
-     "lh": "D3",
+     "lh": "D2",
      "lh_finger": 4
     },
     {
@@ -797,7 +796,7 @@
       5
      ],
      "lh": "G2",
-     "lh_finger": 5
+     "lh_finger": 1
     },
     {
      "chord": "C",
@@ -811,7 +810,7 @@
       3,
       5
      ],
-     "lh": "C3",
+     "lh": "C2",
      "lh_finger": 5
     }
    ]
@@ -886,5 +885,6 @@
    ],
    "note": "last C: G C E, with E on top"
   }
- ]
+ ],
+ "left_hand_tip": "Your left hand stays in one place for the whole song: finger 5 on low C, 4 on D, 3 on E, 2 on F and thumb on G. For Am, reach the thumb up one key to A."
 }

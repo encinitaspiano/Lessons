@@ -70,7 +70,7 @@ class Pages:
         self.text(W / 2, 13, "For more info visit www.encinitaspiano.com", "DV", 8.5, MUTED, "c")
         c.showPage()
 
-    def keyboard(self, x, y, w, rh, lh, lo="G2", hi="E5"):
+    def keyboard(self, x, y, w, rh, lh, lo="C2", hi="E5"):
         """Small keyboard. RH notes in voice colors (bottom→top), LH note in gray."""
         c = self.c
         m0, m1 = midi(lo), midi(hi)
@@ -95,14 +95,17 @@ class Pages:
 def page_inventory(p, cfg, num):
     y = p.header(num, f"Every chord in {cfg['song']}",
                  f"{cfg['song']} uses {len(cfg['chords_in_song'])} chords, and every one of them comes from the "
-                 f"{cfg['key']} major scale you warmed up with. Learn each one as a shape: right hand in the voice colors, "
-                 "left hand root in gray.")
+                 f"{cfg['key']} major scale you warmed up with. Both hands are shown. Right hand plays the three colored keys: "
+                 "red is the bottom note, purple the middle, green the top. Left hand plays the one gray key, the root, down low. "
+                 "Finger numbers: 1 is the thumb and 5 is the pinky, in both hands. The small C4 on the keyboard is middle C.")
+    if cfg.get("left_hand_tip"):
+        y = p.wrap(X0, y, cfg["left_hand_tip"], W - 2 * X0, "DVB", 9, ACCENT) - 6
     secs_of = {}
     for row in cfg["song_map"]:
         for bar in row["bars"]:
             for ch, _ in bar:
                 secs_of.setdefault(triad(ch), set()).add(row["section"])
-    bw, bh, gap = (W - 2 * X0 - 18) / 2, 150, 12
+    bw, bh, gap = (W - 2 * X0 - 18) / 2, 138, 10
     for i, item in enumerate(cfg["chords_in_song"]):
         ch = item["chord"]; col, row = i % 2, i // 2
         bx = X0 + col * (bw + 18); by = y - (row + 1) * bh - row * gap
@@ -113,8 +116,8 @@ def page_inventory(p, cfg, num):
         p.text(bx + 12 + p.c.stringWidth(ch, "DVB", 18) + 8, by + bh - 24, f"{roman(ch, cfg)}  ·  {QUAL[q]}", "DVB", 11, ACCENT)
         names = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
         p.text(bx + 12, by + bh - 42, f"Right hand: {names}   fingers {'-'.join(map(str, item['rh_fingers']))}", "DV", 8.5)
-        p.text(bx + 12, by + bh - 54, f"Left hand: {item['lh'][:-1]} (finger {item['lh_finger']})", "DV", 8.5)
-        p.keyboard(bx + 12, by + 30, bw - 24, item["rh"], item["lh"])
+        p.text(bx + 12, by + bh - 54, f"Left hand: low {item['lh'][:-1]}   finger {item['lh_finger']}", "DV", 8.5)
+        p.keyboard(bx + 12, by + 26, bw - 24, item["rh"], item["lh"])
         ss = sorted(secs_of.get(ch, []))
         where = ("Sections " if len(ss) > 1 else "Section ") + ", ".join(map(str, ss))
         p.text(bx + 12, by + 12, f"Found in: {where}", "DV", 8, MUTED)
@@ -187,7 +190,7 @@ def page_song_map_key(p, cfg, num):
     import beat_blocks as bb
     y = p.header(num, "Song map: where the chords change",
                  "The chords don't change on every bar. Every block is one beat and the number is the count. "
-                 "Listen to the recording and follow along, counting out loud. " + cfg.get("source", ""))
+                 "No playing yet: listen to the recording, point to each block and count out loud. " + cfg.get("source", ""))
     bb.legend(p.c, X0, y + 2, 24, bb.odd_meters([r["bars"] for r in cfg["song_map"]])); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
@@ -199,8 +202,9 @@ def page_song_map_key(p, cfg, num):
 def page_sections_intro(p, cfg, num):
     y = p.header(num, "Working in sections",
                  "Instead of learning the whole song at once, learn it in short sections. In each one the right hand "
-                 "stays close to home: shared notes stay put and the other notes move by the smallest step. The next "
-                 "pages give each section its own note grid, voice leading grid and harmonic analysis.")
+                 "stays close to home: shared notes stay put and the other notes move by the smallest step. Every "
+                 "section has two pages. The first page is RIGHT HAND ONLY (Steps 1 and 2). The second page is HANDS "
+                 "TOGETHER (Step 3): the left hand adds the root of each chord down low.")
     for s in cfg["sections"]:
         n = s["n"]; bh = 74
         p.c.setFillColor(HexColor(SEC_TINT[n])); p.c.setStrokeColor(HexColor(SEC_EDGE[n])); p.c.setLineWidth(1)
@@ -214,10 +218,11 @@ def page_sections_intro(p, cfg, num):
         y -= bh + 9
     y -= 6
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
-    for i, t in enumerate(["Play the section's chords slowly, right hand only, saying the chord names.",
-                           "Add the left hand root. Keep both hands relaxed and close to the keys.",
-                           "Play it along with the recording, holding each chord for as many beats as the song map shows.",
-                           "Link it to the next section: play the last chord of one and the first chord of the next until the join is smooth."]):
+    for i, t in enumerate(["Step 1, right hand only: play each chord in root position (fingers 1-3-5) and say its name.",
+                           "Step 2, right hand only: play the voice-leading shapes with the circled fingers. These are the shapes you use in the song.",
+                           "Step 3, hands together: add the left-hand root under each right-hand shape.",
+                           "Play the section with the recording. The song map on the page before this one shows how many beats each chord lasts.",
+                           "Join it to the next section: play the last chord of one and the first chord of the next until the join is smooth."]):
         y = p.wrap(X0 + 10, y, f"{i + 1}.  {t}", W - 2 * X0 - 10, "DV", 9) - 3
     p.footer()
 
@@ -252,10 +257,12 @@ def page_together(p, cfg, num):
             if y is not None: p.footer()
             if first:
                 y = p.header(num, "Put it together: the whole song",
-                             "The entire song, bar by bar. Every block is one beat and the number is the count. A solid "
-                             "block is a chord change, and lighter blocks mean keep holding. The thick line marks beat 1. "
-                             "Right-hand notes for each chord (bottom to top):")
+                             "HANDS TOGETHER. The entire song, bar by bar. Every block is one beat and the number is the count. "
+                             "A solid block is a chord change: play the chord there. Lighter blocks mean keep holding. The "
+                             "thick line marks beat 1. Right-hand notes for each chord (bottom to top):")
                 y = chips(y + 2); first = False
+                for tip in (cfg.get("left_hand_tip"), cfg.get("sevenths")):
+                    if tip: y = p.wrap(X0, y - 3, tip, W - 2 * X0, "DV", 8.5, MUTED) - 8
             else:
                 y = p.header("", f"{cfg['song']}: the whole song (continued)", "") + 10
         p.text(X0, y - 10, " ".join(part["label"].upper()), "DVB", 8.5, MUTED)
@@ -270,14 +277,49 @@ def page_together(p, cfg, num):
     p.footer()
 
 
+def patched_base(base, out):
+    """Copy of the skill's build_workbook.py with small changes: section pages get their own
+    title, say which hand plays, and number their steps; low bass notes are not dropped again."""
+    src = open(base).read()
+    sec = 'cfg.get("page_title")'
+    pairs = [
+        ("f\"{cfg['song']}  ·  The song's chords\"",
+         "f\"{cfg['song']}  ·  {cfg.get('page_title', 'The song' + chr(39) + 's chords')}\""),
+        ('    text(X0, H - 88, sub, "DV", 10, MUTED)',
+         '    if ' + sec + ':\n'
+         '        sub = "RIGHT HAND ONLY on this page. Circled numbers are right-hand fingers."\n'
+         '    text(X0, H - 88, sub, "DVB" if ' + sec + ' else "DV", 10, HexColor("#6A3FB5") if ' + sec + ' else MUTED)'),
+        ("f\"4  ·  The song's {nw(len(chords))} chords in root position\"",
+         '("Step 1  ·  Right hand: each chord in root position" if ' + sec +
+         " else f\"4  ·  The song's {nw(len(chords))} chords in root position\")"),
+        ('"5  ·  Voice leading: follow each voice"',
+         '("Step 2  ·  Right hand: the shapes you play in the song" if ' + sec +
+         ' else "5  ·  Voice leading: follow each voice")'),
+        ('    text(X0, y - 12, "Circled numbers are right-hand fingers."',
+         '    if not ' + sec + ': text(X0, y - 12, "Circled numbers are right-hand fingers."'),
+        ('text(X0, H - 70, "6  ·  Harmonic analysis", "DVB", 16, INK)',
+         'text(X0, H - 70, (cfg["page_title"] + "  ·  Step 3: hands together") if ' + sec +
+         ' else "6  ·  Harmonic analysis", "DVB", 16, INK)'),
+        ('on page 1 (the ones with a star).")',
+         'on page 1" + ("." if ' + sec + ' else " (the ones with a star)."))'),
+        ("return m if m.midi >= 28 else n", "return m if n.octave >= 3 and m.midi >= 28 else n"),
+        ("    P1 = H - 160", "    P1 = H - 152"),
+    ]
+    for a, b in pairs:
+        assert a in src, "base script changed: " + a[:50]
+        src = src.replace(a, b)
+    pbase = os.path.join(out, "_base.py"); open(pbase, "w").write(src)
+    return pbase
+
+
 def main():
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]; base = sys.argv[3]
     os.makedirs(out, exist_ok=True)
-    # Patched copy of the base script: lets section pages carry their own title.
-    src = open(base).read().replace(
-        "f\"{cfg['song']}  ·  The song's chords\"",
-        "f\"{cfg['song']}  ·  {cfg.get('page_title', 'The song' + chr(39) + 's chords')}\"")
-    pbase = os.path.join(out, "_base.py"); open(pbase, "w").write(src)
+    if "sections" not in cfg:   # a plain one-progression workbook
+        print(subprocess.run([sys.executable, patched_base(base, out), sys.argv[1], out], check=True,
+                             capture_output=True, text=True).stdout.strip().splitlines()[-1])
+        return
+    pbase = patched_base(base, out)
 
     def run(sub, c):
         d = os.path.join(out, sub); os.makedirs(d, exist_ok=True)
@@ -291,7 +333,7 @@ def main():
             for s in cfg["sections"]]
 
     extra = os.path.join(out, "extra.pdf"); p = Pages(extra, cfg)
-    page_inventory(p, cfg, "A"); page_song_map_key(p, cfg, "B"); page_sections_intro(p, cfg, "C"); page_together(p, cfg, "D")
+    page_inventory(p, cfg, "4"); page_song_map_key(p, cfg, "5"); page_sections_intro(p, cfg, "6"); page_together(p, cfg, "7")
     p.c.save()
     ex = PdfReader(extra)
 
