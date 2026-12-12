@@ -1,0 +1,389 @@
+{
+ "song": "The 59th Street Bridge Song",
+ "key": "Bb",
+ "mode": "major",
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "Eb": "IV",
+  "Bb/D": "I",
+  "Cm7": "ii7",
+  "Bb": "I"
+ },
+ "chords_in_song": [
+  {
+   "chord": "Eb",
+   "rh": [
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Eb2",
+   "lh_finger": 2,
+   "roman": "IV"
+  },
+  {
+   "chord": "Bb/D",
+   "rh": [
+    "D4",
+    "F4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "D2",
+   "lh_finger": 3,
+   "roman": "I"
+  },
+  {
+   "chord": "Cm7",
+   "rh": [
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "C2",
+   "lh_finger": 4,
+   "roman": "ii7"
+  },
+  {
+   "chord": "Bb",
+   "rh": [
+    "D4",
+    "F4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Bb1",
+   "lh_finger": 5,
+   "roman": "I"
+  }
+ ],
+ "sevenths": "Cm7 is a 7th chord. Left hand plays the root. Right hand plays the 3rd, 5th and 7th, with no root. A chord written like Bb/D means: play the chord before the slash, with the note after the slash in the left hand. The book writes Cm7sus in most bars. Here it is shown as plain Cm7 so the right hand keeps three voices. The book's chord symbol for the second chord is Bb; its left hand plays D under it, so it is written Bb/D here.",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Verse 1",
+  "Verse 2",
+  "Verse 3",
+  "Outro (repeat and fade)"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ]
+   ],
+   "note": "no chord symbols in the book; same pattern as the verse"
+  },
+  {
+   "part": "Verse, lines 1 and 2",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, lines 3 and 4",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Outro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb/D",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm7",
+      2
+     ],
+     [
+      "Bb",
+      2
+     ]
+    ]
+   ],
+   "note": "repeat and fade"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Outro",
+   "rows": [
+    3
+   ],
+   "note": "repeat and fade"
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "The whole song in four chords",
+   "where": "Every bar of the song",
+   "loop": true,
+   "note": "The bass walks down the scale one step at a time: Eb, D, C, Bb. Two beats on each chord, over and over. It starts on IV and ends on I, which is why it always feels like it is strolling home.",
+   "progression": [
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "Bb/D",
+     "rh": [
+      "D4",
+      "F4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 3,
+     "roman": "I"
+    },
+    {
+     "chord": "Cm7",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 4,
+     "roman": "ii7"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "D4",
+      "F4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "I"
+    }
+   ]
+  }
+ ]
+}
