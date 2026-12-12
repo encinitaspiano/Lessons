@@ -56,8 +56,32 @@ def time_sig(c, x, top, beats, h=None):
     c.drawCentredString(x + TS_W / 2 - 1, top - h / 2 - 10.5, "4")
 
 
+SPARE_COLORS = [("#5A5A55", "#E6E5E0", "#3A3A36"), ("#A0522D", "#F3E1D8", "#6B351C"), ("#4E7A8C", "#DCE9EE", "#33525E")]
+ROOT_OVERRIDE = {}
+
+
+def root_of(ch):
+    i = 1
+    while i < len(ch) and ch[i] in "b#": i += 1
+    return ch[:i]
+
+
+def assign_colors(chords):
+    """One color per chord root. Roots that share a letter (F and F#) must not share a color:
+    the first one seen keeps the letter's color and the others take a spare."""
+    ROOT_OVERRIDE.clear()
+    seen = {}; spare = [c for c in SPARE_COLORS]
+    if any(root_of(c)[0] == "B" for c in chords): spare = spare[1:]   # gray already belongs to B
+    for ch in chords:
+        r = root_of(ch)
+        if r in ROOT_OVERRIDE or seen.get(r[0]) == r: continue
+        if r[0] not in seen: seen[r[0]] = r
+        elif spare: ROOT_OVERRIDE[r] = spare.pop(0)
+
+
 def colors(ch):
-    s, t, d = ROOT_COLORS.get(ch[0], ROOT_COLORS["B"])
+    r = root_of(ch)
+    s, t, d = ROOT_OVERRIDE.get(r) or ROOT_COLORS.get(r[0], ROOT_COLORS["B"])
     return HexColor(s), HexColor(t), HexColor(d)
 
 
@@ -104,7 +128,7 @@ def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
                 if mode != "blank" and (change or k == 0):
                     # chord name: bold white on a change, dimmed at a bar start while holding
                     fs = min(12, BLOCK_H * 0.36)
-                    while c.stringWidth(ch, "DVB", fs) > w - 3: fs -= 0.4
+                    while c.stringWidth(ch, "DVB", fs) > w - 2 and fs > 4: fs -= 0.3
                     c.setFont("DVB", fs); c.setFillColor(white if change else dark)
                     if not change: c.setFillAlpha(0.45)
                     c.drawCentredString(bx + w / 2, top - BLOCK_H * 0.46, ch)
@@ -166,7 +190,7 @@ def build_beat_map(cfg, out):
         y = H - 46
         if first:
             c.setFont("DVB", 20); c.setFillColor(INK); c.drawString(M, y, cfg["title"])
-            c.setFont("DV", 9.5); c.setFillColor(MUTED); c.drawString(M, y - 16, cfg["subtitle"])
+            c.setFont("DV", 9.5 if c.stringWidth(cfg["subtitle"], "DV", 9.5) < W - 2 * M else 8); c.setFillColor(MUTED); c.drawString(M, y - 16, cfg["subtitle"])
             legend(c, M, y - 30, bw, odd_meters([[b["segs"] for b in r] for p in cfg["parts"] for r in p["rows"]])); return y - 62
         c.setFont("DVB", 12); c.setFillColor(INK); c.drawString(M, y, cfg["title"] + " (continued)")
         return y - 24
@@ -185,12 +209,19 @@ def build_beat_map(cfg, out):
             y -= ROW_H
         y -= 4
     if cfg.get("footnote"):
-        c.setFont("DV", 8.5); c.setFillColor(MUTED); c.drawString(M, y - 4, cfg["footnote"])
+        from reportlab.lib.utils import simpleSplit
+        c.setFont("DV", 8.5); c.setFillColor(MUTED)
+        for k, ln in enumerate(simpleSplit(cfg["footnote"], "DV", 8.5, W - 2 * M)): c.drawString(M, y - 4 - 11 * k, ln)
     footer(); c.save()
+
+
+def song_chords(cfg):
+    return [ch for row in cfg["song_map"] for bar in row["bars"] for ch, _ in bar]
 
 
 def from_song(cfg):
     """Turn a full-song workbook file (song.json) into a beat map, so both always agree."""
+    assign_colors(song_chords(cfg))
     parts, n = [], 1
     for part in cfg["full_song"]:
         rows = []

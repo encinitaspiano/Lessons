@@ -40,6 +40,7 @@ def midi(n):
 
 
 def roman(ch, key_cfg):
+    if ch in key_cfg.get("romans", {}): return key_cfg["romans"][ch]
     return ROMAN.get(ch, "?") if key_cfg["key"] == "C" and key_cfg.get("mode", "major") == "major" else "?"
 
 
@@ -94,38 +95,63 @@ class Pages:
         return kh
 
 
+def quality_word(ch):
+    tri, semi = sp.split7(ch.split("/")[0])
+    i = 1
+    while i < len(tri) and tri[i] in "b#": i += 1
+    q = {"": "maj", "m": "min", "dim": "dim", "aug": "aug"}[tri[i:]]
+    return sp.SEV_WORD.get((q, semi), "7th") if semi is not None else sp.QUAL_WORD[q]
+
+
 def page_inventory(p, cfg, num):
-    y = p.header(num, f"Every chord in {cfg['song']}",
-                 f"{cfg['song']} uses {len(cfg['chords_in_song'])} chords, and every one of them comes from the "
-                 f"{cfg['key']} major scale you warmed up with. Both hands are shown. Right hand plays the three colored keys: "
-                 "red is the bottom note, purple the middle, green the top. Left hand plays the one gray key, the root, down low. "
-                 "Finger numbers: 1 is the thumb and 5 is the pinky, in both hands. The small C4 on the keyboard is middle C.")
-    if cfg.get("left_hand_tip"):
-        y = p.wrap(X0, y, cfg["left_hand_tip"], W - 2 * X0, "DVB", 9, ACCENT) - 6
+    import beat_blocks as bb
+    items = cfg["chords_in_song"]
+    in_key = "romans" not in cfg or all(not r.startswith(("b", "#")) and r in ("I", "ii", "iii", "IV", "V", "vi", "vii°", "V7", "ii7", "iii7", "vi7", "Imaj7", "IVmaj7")
+                                         for r in cfg["romans"].values())
+    def head(first):
+        if not first:
+            return p.header("", f"Every chord in {cfg['song']} (continued)", "") + 6
+        y = p.header(num, f"Every chord in {cfg['song']}",
+                     f"{cfg['song']} uses {len(items)} chords" + (f", and every one of them comes from the {cfg['key']} major scale you warmed up with. "
+                     if in_key else f". Most come from the {cfg['key']} major scale you warmed up with, and a few borrow a note from outside it. ")
+                     + "Both hands are shown. Right hand plays the three colored keys: "
+                     "red is the bottom note, purple the middle, green the top. Left hand plays the one gray key, the bass note, down low. "
+                     "Finger numbers: 1 is the thumb and 5 is the pinky, in both hands. The small C4 on the keyboard is middle C.")
+        if cfg.get("left_hand_tip"):
+            y = p.wrap(X0, y, cfg["left_hand_tip"], W - 2 * X0, "DVB", 9, ACCENT) - 6
+        return y
     secs_of = {}
     for row in cfg["song_map"]:
         for bar in row["bars"]:
             for ch, _ in bar:
-                secs_of.setdefault(triad(ch), set()).add(row["section"])
+                secs_of.setdefault(ch, set()).add(row["section"]); secs_of.setdefault(triad(ch), set()).add(row["section"])
     bw, bh, gap = (W - 2 * X0 - 18) / 2, 138, 10
-    for i, item in enumerate(cfg["chords_in_song"]):
-        ch = item["chord"]; col, row = i % 2, i // 2
+    y = head(True); k = 0
+    for i, item in enumerate(items):
+        ch = item["chord"]
+        if k and k % 2 == 0 and y - (k // 2 + 1) * bh - (k // 2) * gap < 60:
+            p.footer(); y = head(False); k = 0
+        col, row = k % 2, k // 2
         bx = X0 + col * (bw + 18); by = y - (row + 1) * bh - row * gap
         p.c.setStrokeColor(LINE); p.c.setFillColor(HexColor("#FAF9F6")); p.c.setLineWidth(0.8)
         p.c.roundRect(bx, by, bw, bh, 8, fill=1, stroke=1)
-        q = ch[1:] if len(ch) > 1 else ""
-        p.text(bx + 12, by + bh - 24, ch, "DVB", 18)
-        p.text(bx + 12 + p.c.stringWidth(ch, "DVB", 18) + 8, by + bh - 24, f"{roman(ch, cfg)}  ·  {QUAL[q]}", "DVB", 11, ACCENT)
-        names = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
+        nm = sp.nice(ch)
+        p.text(bx + 12, by + bh - 24, nm, "DVB", 18)
+        p.text(bx + 12 + p.c.stringWidth(nm, "DVB", 18) + 8, by + bh - 24, f"{roman(ch, cfg)}  ·  {quality_word(ch)}", "DVB", 11, ACCENT)
+        names = " ".join(sp.nice(n[:-1]) for n in sorted(item["rh"], key=midi))
         p.text(bx + 12, by + bh - 42, f"Right hand: {names}   fingers {'-'.join(map(str, item['rh_fingers']))}", "DV", 8.5)
-        p.text(bx + 12, by + bh - 54, f"Left hand: low {item['lh'][:-1]}   finger {item['lh_finger']}", "DV", 8.5)
-        p.keyboard(bx + 12, by + 26, bw - 24, item["rh"], item["lh"])
+        p.text(bx + 12, by + bh - 54, f"Left hand: low {sp.nice(item['lh'][:-1])}" + (f"   finger {item['lh_finger']}" if item.get("lh_finger") else ""), "DV", 8.5)
+        lo = "C2" if midi(item["lh"]) >= midi("C2") else "C1"
+        hi = "E5" if max(midi(n) for n in item["rh"]) <= midi("E5") else "C6"
+        p.keyboard(bx + 12, by + 26, bw - 24, item["rh"], item["lh"], lo, hi)
         ss = sorted(secs_of.get(ch, []))
         where = ("Sections " if len(ss) > 1 else "Section ") + ", ".join(map(str, ss))
         p.text(bx + 12, by + 12, f"Found in: {where}", "DV", 8, MUTED)
-    y = y - 3 * bh - 2 * gap - 22
+        k += 1
+    y = y - ((k + 1) // 2) * (bh + gap) - 12
     if cfg.get("sevenths"):
-        p.text(X0, y, "7th chords in this song", "DVB", 9.5)
+        if y < 90: p.footer(); y = head(False)
+        p.text(X0, y, "Good to know", "DVB", 9.5)
         p.wrap(X0, y - 13, cfg["sevenths"], W - 2 * X0, "DV", 9, MUTED)
     p.footer()
 
@@ -135,17 +161,21 @@ def triad(ch):
 
 
 def rn(ch, cfg):
+    if ch in cfg.get("romans", {}): return cfg["romans"][ch]
     r = roman(triad(ch), cfg)
     return r + "7" if ch.endswith("7") else r
 
 
 def map_rows(p, cfg, y, answers):
     import beat_blocks as bb
+    bb.assign_colors(bb.song_chords(cfg))
     bw = bb.fit_bw([row["bars"] for row in cfg["song_map"]], W - 2 * X0, 26)
     prev = None
     for row in cfg["song_map"]:
         s = row["section"]; col = HexColor(SEC_EDGE[s])
         lab = row["part"]
+        if y - bb.ROW_H - 10 < 56:
+            p.footer(); y = p.header("", "Song map (continued)", "") + 4
         p.c.setFillColor(col); p.c.roundRect(X0, y - 13, p.c.stringWidth(lab, "DVB", 8.5) + 12, 14, 4, fill=1, stroke=0)
         p.text(X0 + 6, y - 9.5, lab, "DVB", 8.5, white)
         x2 = X0 + p.c.stringWidth(lab, "DVB", 8.5) + 20
@@ -194,7 +224,8 @@ def page_song_map_key(p, cfg, num):
     bb.legend(p.c, X0, y + 2, 24, bb.odd_meters([r["bars"] for r in cfg["song_map"]])); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
-        p.text(X0, y, "7th chords in this song", "DVB", 10)
+        if y < 62: p.footer(); y = p.header("", "Song map (continued)", "") + 4
+        p.text(X0, y, "Good to know", "DVB", 10)
         p.wrap(X0, y - 14, cfg["sevenths"], W - 2 * X0, "DV", 8.5, MUTED)
     p.footer()
 
@@ -210,18 +241,28 @@ def page_sections_intro(p, cfg, num):
                     if any("rh_full" in c for s in cfg["sections"] for c in s["progression"]) else "")
                  + (" In a 7th chord the left hand has the root, so the right hand plays the 3rd, 5th and 7th: three voices, like a triad."
                     if any(sp.is7(c["chord"]) and len(c["rh"]) == 3 for s in cfg["sections"] for c in s["progression"]) else ""))
+    from reportlab.lib.utils import simpleSplit
     for s in cfg["sections"]:
-        n = s["n"]; bh = 74
+        n = s["n"]
+        lines = simpleSplit(s["note"], "DV", 8.5, W - 2 * X0 - 28)
+        bh = 64 + 11 * len(lines)
+        if y - bh < 60:
+            p.footer(); y = p.header("", "Working in sections (continued)", "") + 6
         p.c.setFillColor(HexColor(SEC_TINT[n])); p.c.setStrokeColor(HexColor(SEC_EDGE[n])); p.c.setLineWidth(1)
         p.c.roundRect(X0, y - bh, W - 2 * X0, bh, 8, fill=1, stroke=1)
-        p.text(X0 + 14, y - 22, f"Section {n}  ·  {s['title']}", "DVB", 13, HexColor(SEC_EDGE[n]))
-        p.text(W - X0 - 14, y - 22, s["where"], "DV", 9, MUTED, "r")
+        ttl = f"Section {n}  ·  {s['title']}"
+        p.text(X0 + 14, y - 22, ttl, "DVB", 13, HexColor(SEC_EDGE[n]))
+        room = W - 2 * X0 - 28 - p.c.stringWidth(ttl, "DVB", 13) - 12; ws = 9
+        while p.c.stringWidth(s["where"], "DV", ws) > room and ws > 6: ws -= 0.5
+        p.text(W - X0 - 14, y - 22, s["where"], "DV", ws, MUTED, "r")
         chs = [c["chord"] for c in s["progression"]]
-        p.text(X0 + 14, y - 42, "   ".join(chs) + ("   (back to " + chs[0] + ")" if s.get("loop") else ""), "DVB", 11)
+        p.text(X0 + 14, y - 42, "   ".join(sp.nice(c) for c in chs) + ("   (back to " + sp.nice(chs[0]) + ")" if s.get("loop") else ""), "DVB", 11 if len(chs) <= 7 else 9.5)
         p.text(X0 + 14, y - 56, "   ".join(rn(c, cfg) for c in chs), "DV", 9, MUTED)
-        p.wrap(X0 + 14, y - 68, s["note"], W - 2 * X0 - 28, "DV", 8.5, INK)
+        for k, ln in enumerate(lines): p.text(X0 + 14, y - 68 - 11 * k, ln, "DV", 8.5, INK)
         y -= bh + 9
     y -= 6
+    if y < 170:
+        p.footer(); y = p.header("", "Working in sections (continued)", "") + 6
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
     for i, t in enumerate(["Step 1, right hand only: play each chord in root position and say its name (triads 1-3-5, 7th chords 1-2-3-5).",
                            "Step 2, right hand only: play the voice-leading shapes with the circled fingers and follow each color.",
@@ -235,6 +276,7 @@ def page_sections_intro(p, cfg, num):
 def page_together(p, cfg, num):
     """Final pages: the entire song as beat blocks, bar by bar, color-coded by chord."""
     import beat_blocks as bb
+    bb.assign_colors(bb.song_chords(cfg))
     fs = cfg["full_song"]
     rows_all = [cfg["song_map"][i] for part in fs for i in part["rows"]]
     bw = bb.fit_bw([r["bars"] for r in rows_all], W - 2 * X0, 30)
@@ -249,7 +291,7 @@ def page_together(p, cfg, num):
                 seen.append(k)
                 ch = item["chord"]; strong, tint, dark = bb.colors(ch)
                 notes = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
-                wname = max(26, p.c.stringWidth(ch, "DVB", 8.5) + 10)
+                notes = " ".join(sp.nice(n[:-1]) for n in sorted(item["rh"], key=midi)); wname = max(26, p.c.stringWidth(ch, "DVB", 8.5) + 10)
                 wch = wname + p.c.stringWidth(notes, "DVB", 8) + 12
                 if x + wch > W - X0: x = X0; y -= 23
                 p.c.setFillColor(tint); p.c.roundRect(x, y - 18, wch, 18, 4, fill=1, stroke=0)
@@ -321,6 +363,19 @@ def patched_base(base, out):
     return pbase
 
 
+def key_page_chords(cfg, B, key):
+    """The song's plain triads that belong to the key (they get a star on the key pages)."""
+    out = []
+    for it in cfg["chords_in_song"]:
+        ch = it["chord"]
+        if "/" in ch or sp.is7(ch) or len(it["rh"]) != 3: continue
+        root, q = B.parse_chord(ch)
+        if any(B.Note(t[0], t[1], 4).pc not in key.pcs for t in B.chord_tones(root, q)): continue
+        out.append({k: v for k, v in it.items() if k != "roman"})
+    assert out, "no plain triad from the key in this song"
+    return out[:6]
+
+
 def main():
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]; base = sys.argv[3]
     os.makedirs(out, exist_ok=True)
@@ -336,7 +391,7 @@ def main():
     # key pages (scale, triads, inversion runs) come from the skill's script
     d = os.path.join(out, "whole"); os.makedirs(d, exist_ok=True)
     jp = os.path.join(d, "config.json")
-    json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year") if k in cfg}, loop=False, progression=cfg["chords_in_song"]), open(jp, "w"))
+    json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year") if k in cfg}, loop=False, progression=key_page_chords(cfg, B, key)), open(jp, "w"))
     whole = subprocess.run([sys.executable, pbase, jp, d], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
     # analyse every section; collect the 7th chords (first voicing of each)
@@ -355,7 +410,7 @@ def main():
                 ch["slots"] = [fc["slots"][allm.index(m)] for m in keep]
         secs.append((s, chords, full))
         for ch in chords:
-            if ch["sev"] is not None and ch["sym"] not in [x["sym"] for x in sevs]: sevs.append(ch)
+            if ch["sev"] is not None and ch["sym"].split("/")[0] not in [x["sym"].split("/")[0] for x in sevs]: sevs.append(ch)
     sevs.sort(key=lambda ch: ch["deg"] if ch["deg"] is not None else 9)
 
     nums = iter(range(4, 20))
@@ -366,7 +421,7 @@ def main():
     add(page_inventory, p, cfg, str(next(nums)))
     if sevs:
         add(sp.page_add_seventh, p, B, key, sevs, str(next(nums)))
-        order.append(("file", sp.seventh_runs_pdf(B, key, [c for c in sevs if c["deg"] is not None], next(nums), p.year, out)))
+        order.append(("file", sp.seventh_runs_pdf(B, key, sevs[:6], next(nums), p.year, out)))
     add(page_song_map_key, p, cfg, str(next(nums)))
     add(page_sections_intro, p, cfg, str(next(nums)))
     for s, chords, full in secs:

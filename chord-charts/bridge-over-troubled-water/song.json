@@ -1,0 +1,2009 @@
+{
+ "song": "Bridge Over Troubled Water",
+ "key": "Eb",
+ "mode": "major",
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "Eb": "I",
+  "Ab": "IV",
+  "Db": "bVII",
+  "Bb": "V",
+  "Cm": "vi",
+  "Bb7": "V7",
+  "Eb/D": "I",
+  "Eb7": "I7",
+  "F": "II",
+  "F#dim/A": "#ii°",
+  "Eb/Bb": "I",
+  "C7": "VI7",
+  "G7": "III7",
+  "Cm/G": "vi",
+  "G": "III",
+  "F7": "II7",
+  "Abm": "iv",
+  "Abmaj7": "IVmaj7",
+  "F7/A": "II7"
+ },
+ "chords_in_song": [
+  {
+   "chord": "Eb",
+   "rh": [
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Eb2",
+   "lh_finger": 4,
+   "roman": "I"
+  },
+  {
+   "chord": "Ab",
+   "rh": [
+    "Eb4",
+    "Ab4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Ab2",
+   "lh_finger": 1,
+   "roman": "IV"
+  },
+  {
+   "chord": "Db",
+   "rh": [
+    "F4",
+    "Ab4",
+    "Db5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Db2",
+   "lh_finger": 5,
+   "roman": "bVII"
+  },
+  {
+   "chord": "Bb",
+   "rh": [
+    "D4",
+    "F4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Bb1",
+   "lh_finger": 5,
+   "roman": "V"
+  },
+  {
+   "chord": "Cm",
+   "rh": [
+    "Eb4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C2",
+   "lh_finger": 4,
+   "roman": "vi"
+  },
+  {
+   "chord": "Bb7",
+   "rh": [
+    "D4",
+    "F4",
+    "Ab4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Bb1",
+   "lh_finger": 5,
+   "roman": "V7"
+  },
+  {
+   "chord": "Eb/D",
+   "rh": [
+    "Eb4",
+    "G4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "D2",
+   "lh_finger": 3,
+   "roman": "I"
+  },
+  {
+   "chord": "Eb7",
+   "rh": [
+    "G4",
+    "Bb4",
+    "Db5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Eb2",
+   "lh_finger": 5,
+   "roman": "I7"
+  },
+  {
+   "chord": "F",
+   "rh": [
+    "A4",
+    "C5",
+    "F5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "F2",
+   "lh_finger": 4,
+   "roman": "II"
+  },
+  {
+   "chord": "F#dim/A",
+   "rh": [
+    "F#4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "A2",
+   "lh_finger": 4,
+   "roman": "#ii°"
+  },
+  {
+   "chord": "Eb/Bb",
+   "rh": [
+    "G4",
+    "Bb4",
+    "Eb5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Bb2",
+   "lh_finger": 3,
+   "roman": "I"
+  },
+  {
+   "chord": "C7",
+   "rh": [
+    "G4",
+    "Bb4",
+    "E5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C3",
+   "lh_finger": 2,
+   "roman": "VI7"
+  },
+  {
+   "chord": "G7",
+   "rh": [
+    "F4",
+    "B4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 5,
+   "roman": "III7"
+  },
+  {
+   "chord": "Cm/G",
+   "rh": [
+    "Eb4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 3,
+   "roman": "vi"
+  },
+  {
+   "chord": "G",
+   "rh": [
+    "D4",
+    "G4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 3,
+   "roman": "III"
+  },
+  {
+   "chord": "F7",
+   "rh": [
+    "Eb4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F2",
+   "lh_finger": 4,
+   "roman": "II7"
+  },
+  {
+   "chord": "Abm",
+   "rh": [
+    "Eb4",
+    "Ab4",
+    "Cb5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Ab2",
+   "lh_finger": 2,
+   "roman": "iv"
+  },
+  {
+   "chord": "Abmaj7",
+   "rh": [
+    "Eb4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Ab1",
+   "lh_finger": 5,
+   "roman": "IVmaj7"
+  },
+  {
+   "chord": "F7/A",
+   "rh": [
+    "Eb4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "A1",
+   "lh_finger": 5,
+   "roman": "II7"
+  }
+ ],
+ "sevenths": "Bb7, Eb7, C7, G7, F7, Abmaj7 and F7/A are 7th chords. Left hand plays the root. Right hand plays the 3rd, 5th and 7th, with no root. A chord written like Eb/D means: play the chord before the slash, with the note after the slash in the left hand. The book writes richer colors on some chords (Bb9, Eb9, C7sus, F9). Here they are shown as their plain 7th chords so the right hand keeps three voices.",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Piano intro",
+  "Verse 1",
+  "Interlude",
+  "Verse 2",
+  "Interlude",
+  "Verse 3",
+  "Ending"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ]
+   ],
+   "note": "comes after 4 bars of solo piano that have no chord symbols in the book"
+  },
+  {
+   "part": "Verse, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Db",
+      1
+     ],
+     [
+      "Ab",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 2",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Ab",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Ab",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 3",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb",
+      1
+     ],
+     [
+      "Cm",
+      1
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "Bb7",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Eb/D",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 4",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "Eb7",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "Eb7",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      3
+     ],
+     [
+      "F#dim/A",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 5",
+   "section": 4,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      2
+     ],
+     [
+      "C7",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "G7",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm",
+      2
+     ],
+     [
+      "Eb7",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      3
+     ],
+     [
+      "F#dim/A",
+      1
+     ]
+    ]
+   ],
+   "note": "the title line"
+  },
+  {
+   "part": "First ending",
+   "section": 5,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      2
+     ],
+     [
+      "C7",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Bb7",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Interlude",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Second ending, part 1",
+   "section": 6,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      2
+     ],
+     [
+      "Cm",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Cm/G",
+      1
+     ],
+     [
+      "G",
+      1
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Second ending, part 2",
+   "section": 8,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Cm",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Abm",
+      2
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Interlude",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse 3, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Db",
+      1
+     ],
+     [
+      "Ab",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse 3, line 3",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Bb",
+      1
+     ],
+     [
+      "Cm",
+      1
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      2
+     ],
+     [
+      "Eb/D",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse 3, line 5",
+   "section": 7,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      2
+     ],
+     [
+      "Cm",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Cm",
+      1
+     ],
+     [
+      "G",
+      1
+     ]
+    ],
+    [
+     [
+      "Cm",
+      2
+     ],
+     [
+      "Eb7",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "Abmaj7",
+      1
+     ],
+     [
+      "F7/A",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Ending, part 1",
+   "section": 8,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      2
+     ],
+     [
+      "Cm",
+      2
+     ]
+    ],
+    [
+     [
+      "Ab",
+      2
+     ],
+     [
+      "G7",
+      2
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Ending, part 2",
+   "section": 8,
+   "bars": [
+    [
+     [
+      "Eb/Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Ab",
+      4
+     ]
+    ],
+    [
+     [
+      "Abm",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ]
+   ]
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ],
+   "note": "after 4 bars of solo piano"
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "label": "Interlude",
+   "rows": [
+    7
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+   ],
+   "note": "same as verse 1 until the second ending"
+  },
+  {
+   "label": "Interlude",
+   "rows": [
+    10
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    11,
+    2,
+    12,
+    4,
+    13
+   ]
+  },
+  {
+   "label": "Ending",
+   "rows": [
+    14,
+    15
+   ]
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "Rocking between home and IV",
+   "where": "Intro, interludes, verse lines 1 and 2",
+   "loop": false,
+   "note": "Eb and Ab rock back and forth. Db is a visitor from outside the key: it slips in for one beat and goes straight back to Ab.",
+   "progression": [
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 4,
+     "roman": "I"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 1,
+     "roman": "IV"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 4,
+     "roman": "I"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 1,
+     "roman": "IV"
+    },
+    {
+     "chord": "Db",
+     "rh": [
+      "F4",
+      "Ab4",
+      "Db5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Db2",
+     "lh_finger": 5,
+     "roman": "bVII"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 1,
+     "roman": "IV"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 4,
+     "roman": "I"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Up to the V chord",
+   "where": "Verse line 3",
+   "loop": false,
+   "note": "The line climbs to Bb and stays there. At the end the bass steps down from Eb to D, on its way to the next section.",
+   "progression": [
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 2,
+     "roman": "I"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "D4",
+      "F4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "V"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 4,
+     "roman": "vi"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "D4",
+      "F4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "V"
+    },
+    {
+     "chord": "Bb7",
+     "rh": [
+      "D4",
+      "F4",
+      "Ab4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "V7"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 2,
+     "roman": "I"
+    },
+    {
+     "chord": "Eb/D",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 3,
+     "roman": "I"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The lift",
+   "where": "Verse line 4",
+   "loop": false,
+   "note": "Eb7 pulls to Ab, and F major pulls to Bb. Two chords from outside the key give this line its lift.",
+   "progression": [
+    {
+     "chord": "Eb7",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Db5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "I7"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Ab4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "A4",
+      "C5",
+      "F5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 4,
+     "roman": "II"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "Bb4",
+      "D5",
+      "F5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "V"
+    },
+    {
+     "chord": "Eb7",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Db5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "I7"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Ab4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "IV"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The title line",
+   "where": "Verse line 5",
+   "loop": false,
+   "note": "The bass climbs by half steps: Ab, A, Bb. Then G7 pulls to Cm.",
+   "progression": [
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 4,
+     "roman": "IV"
+    },
+    {
+     "chord": "F#dim/A",
+     "rh": [
+      "F#4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "A2",
+     "lh_finger": 4,
+     "roman": "#ii°"
+    },
+    {
+     "chord": "Eb/Bb",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 3,
+     "roman": "I"
+    },
+    {
+     "chord": "C7",
+     "rh": [
+      "G4",
+      "Bb4",
+      "E5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 2,
+     "roman": "VI7"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Ab4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 4,
+     "roman": "IV"
+    },
+    {
+     "chord": "G7",
+     "rh": [
+      "F4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 5,
+     "roman": "III7"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "G4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 2,
+     "roman": "vi"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Coming home",
+   "where": "First ending",
+   "loop": false,
+   "note": "Ab to Bb7 to Eb: the IV, V7, I ending that brings the verse home.",
+   "progression": [
+    {
+     "chord": "Eb/Bb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 4,
+     "roman": "I"
+    },
+    {
+     "chord": "C7",
+     "rh": [
+      "E4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 3,
+     "roman": "VI7"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab1",
+     "lh_finger": 5,
+     "roman": "IV"
+    },
+    {
+     "chord": "Bb7",
+     "rh": [
+      "F4",
+      "Ab4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 4,
+     "roman": "V7"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Ab4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab1",
+     "lh_finger": 5,
+     "roman": "IV"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "The second ending",
+   "where": "End of verse 2",
+   "loop": false,
+   "note": "This time the line turns toward C minor, then F7 leads back to Eb.",
+   "progression": [
+    {
+     "chord": "Eb/Bb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "vi"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "Cm/G",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "vi"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "III"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "vi"
+    },
+    {
+     "chord": "F7",
+     "rh": [
+      "Eb4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 4,
+     "roman": "II7"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "I"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "The last climb",
+   "where": "Verse 3 line 5",
+   "loop": false,
+   "note": "The biggest moment of the song. The bass climbs Ab, A, Bb again, this time under Abmaj7 and F7.",
+   "progression": [
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 3,
+     "roman": "vi"
+    },
+    {
+     "chord": "Eb7",
+     "rh": [
+      "Db4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 1,
+     "roman": "I7"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab1",
+     "lh_finger": 5,
+     "roman": "IV"
+    },
+    {
+     "chord": "Abmaj7",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Ab1",
+     "lh_finger": 5,
+     "roman": "IVmaj7"
+    },
+    {
+     "chord": "F7/A",
+     "rh": [
+      "Eb4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "A1",
+     "lh_finger": 5,
+     "roman": "II7"
+    },
+    {
+     "chord": "Eb/Bb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 4,
+     "roman": "I"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 3,
+     "roman": "vi"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "The final ending",
+   "where": "Last 8 bars",
+   "loop": false,
+   "note": "Ab turns to Ab minor just before the last Eb: one note moves down a half step.",
+   "progression": [
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "G7",
+     "rh": [
+      "D4",
+      "F4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "III7"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "Eb4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "vi"
+    },
+    {
+     "chord": "F7",
+     "rh": [
+      "Eb4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 4,
+     "roman": "II7"
+    },
+    {
+     "chord": "Eb/Bb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Ab",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "Abm",
+     "rh": [
+      "Eb4",
+      "Ab4",
+      "Cb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Ab2",
+     "lh_finger": 2,
+     "roman": "iv"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "Eb4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "I"
+    }
+   ]
+  }
+ ]
+}
