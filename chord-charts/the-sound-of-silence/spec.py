@@ -1,0 +1,26 @@
+SPEC = dict(
+    song="The Sound of Silence", key="D", mode="minor",
+    scale_fingering={"rh": [1, 2, 3, 1, 2, 3, 4, 5], "lh": [5, 4, 3, 2, 1, 3, 2, 1]},
+    source="Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+    form=["Intro", "Verse 1", "Verse 2", "Verse 3", "Verse 4", "Verse 5"],
+    rows=[
+        dict(part="Intro", section=1, bars="Dm"),
+        dict(part="Verse, line 1", section=1, bars="Dm | C | C | Dm"),
+        dict(part="Verse, line 2", section=2, bars="Dm F | Bb F | F | Bb F"),
+        dict(part="Verse, line 3", section=3, bars="2/ F | Bb | Bb | F", note="starts with a two-beat bar"),
+        dict(part="Verse, line 4", section=3, bars="Dm | 2/ F | C | Dm", note="the title line, with another two-beat bar"),
+        dict(part="Verse 4, line 4", section=3, bars="F Dm | F | C | Dm", note="no two-beat bar this time"),
+        dict(part="Verse 5, line 3", section=3, bars="F | Bb | Bb | F", note="a full bar of F this time"),
+        dict(part="Last bar", section=1, bars="Dm", note="hold"),
+    ],
+    full=[("Intro", [0]), ("Verse 1", [1, 2, 3, 4]), ("Verse 2", [1, 2, 3, 4]), ("Verse 3", [1, 2, 3, 4], "same chords as verse 2"),
+          ("Verse 4", [1, 2, 3, 5], "the last line changes"), ("Verse 5", [1, 2, 6, 5, 7])],
+    sections=[
+        dict(title="Home and its neighbor", where="Intro and verse line 1", chords="Dm C Dm", loop=False,
+             note="D minor is home. C major is one step below it. Two bars each, then back home."),
+        dict(title="The lift to F", where="Verse line 2", chords="Dm F Bb F Bb F",
+             note="The song brightens: F major, then Bb and F trading places every two beats."),
+        dict(title="The title line", where="Verse lines 3 and 4", chords="F Bb F Dm F C Dm",
+             note="Bb for two bars, back through F, then F to C to D minor to end the verse. Watch for the two-beat bars in the song map."),
+    ],
+)

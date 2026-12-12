@@ -381,7 +381,7 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     d = Draw(p); c = p.c
     d.title(f"Section {sec['n']}: {sec['title']}  ·  Step {step}: hands together")
     d.text(X0, H - 88, f"HANDS TOGETHER. Left hand: the {'bass note' if any(ch['slash'] for ch in chords) else 'root'}, down low. Right hand: the shapes from Step {step - 1}.", "DVB", 9.5, ACCENT)
-    d.text(X0, H - 102, f"Roman numerals show which step of the {key.tonic.name} scale each chord is built on. Uppercase is major, lowercase is minor.", "DV", 9, MUTED)
+    d.text(X0, H - 102, f"Roman numerals show which step of the {key.name} scale each chord is built on. Uppercase is major, lowercase is minor.", "DV", 9, MUTED)
     img = ImageReader(png); iw, ih = img.getSize()
     dw = W - 2 * X0; dh = dw * ih / iw
     if dh > 190: dh = 190; dw = dh * iw / ih

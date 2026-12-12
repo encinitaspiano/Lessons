@@ -1,0 +1,681 @@
+{
+ "song": "The Sound of Silence",
+ "key": "D",
+ "mode": "minor",
+ "scale_fingering": {
+  "rh": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "lh": [
+   5,
+   4,
+   3,
+   2,
+   1,
+   3,
+   2,
+   1
+  ]
+ },
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "Dm": "i",
+  "C": "VII",
+  "F": "III",
+  "Bb": "VI"
+ },
+ "chords_in_song": [
+  {
+   "chord": "Dm",
+   "rh": [
+    "F4",
+    "A4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "D2",
+   "lh_finger": 4,
+   "roman": "i"
+  },
+  {
+   "chord": "C",
+   "rh": [
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C2",
+   "lh_finger": 5,
+   "roman": "VII"
+  },
+  {
+   "chord": "F",
+   "rh": [
+    "F4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F2",
+   "lh_finger": 1,
+   "roman": "III"
+  },
+  {
+   "chord": "Bb",
+   "rh": [
+    "F4",
+    "Bb4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Bb1",
+   "lh_finger": 5,
+   "roman": "VI"
+  }
+ ],
+ "sevenths": "",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Verse 1",
+  "Verse 2",
+  "Verse 3",
+  "Verse 4",
+  "Verse 5"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Dm",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Dm",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 2",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Dm",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 3",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ]
+   ],
+   "note": "starts with a two-beat bar"
+  },
+  {
+   "part": "Verse, line 4",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "Dm",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm",
+      4
+     ]
+    ]
+   ],
+   "note": "the title line, with another two-beat bar"
+  },
+  {
+   "part": "Verse 4, line 4",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "F",
+      2
+     ],
+     [
+      "Dm",
+      2
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "Dm",
+      4
+     ]
+    ]
+   ],
+   "note": "no two-beat bar this time"
+  },
+  {
+   "part": "Verse 5, line 3",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ]
+   ],
+   "note": "a full bar of F this time"
+  },
+  {
+   "part": "Last bar",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Dm",
+      4
+     ]
+    ]
+   ],
+   "note": "hold"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": "same chords as verse 2"
+  },
+  {
+   "label": "Verse 4",
+   "rows": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "the last line changes"
+  },
+  {
+   "label": "Verse 5",
+   "rows": [
+    1,
+    2,
+    6,
+    5,
+    7
+   ]
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "Home and its neighbor",
+   "where": "Intro and verse line 1",
+   "loop": false,
+   "note": "D minor is home. C major is one step below it. Two bars each, then back home.",
+   "progression": [
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 5,
+     "roman": "VII"
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 4,
+     "roman": "i"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The lift to F",
+   "where": "Verse line 2",
+   "loop": false,
+   "note": "The song brightens: F major, then Bb and F trading places every two beats.",
+   "progression": [
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 3,
+     "roman": "i"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "VI"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "VI"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The title line",
+   "where": "Verse lines 3 and 4",
+   "loop": false,
+   "note": "Bb for two bars, back through F, then F to C to D minor to end the verse. Watch for the two-beat bars in the song map.",
+   "progression": [
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 5,
+     "roman": "VI"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 3,
+     "roman": "i"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 4,
+     "roman": "VII"
+    },
+    {
+     "chord": "Dm",
+     "rh": [
+      "F4",
+      "A4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 3,
+     "roman": "i"
+    }
+   ]
+  }
+ ]
+}
