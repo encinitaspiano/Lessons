@@ -1,7 +1,7 @@
 {
  "song": "Scarborough Fair/Canticle",
  "key": "E",
- "mode": "minor",
+ "mode": "dorian",
  "scale_fingering": {
   "rh": [
    1,
@@ -115,7 +115,7 @@
    "roman": "ii"
   }
  ],
- "sevenths": "This song is in three: every bar has 3 beats. A major and F#m use C sharp, a note from outside E natural minor. That raised 6th is the old Dorian sound of this tune.",
+ "sevenths": "This song is in three: every bar has 3 beats. Its scale is E Dorian: E minor with a raised 6th, C sharp. That one note is why A is a major chord here, and it gives the tune its old, open sound. The songbook prints one sharp and writes each C sharp in by hand.",
  "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
  "form": [
   "Intro",
@@ -535,7 +535,7 @@
    "title": "The herbs line",
    "where": "Line 2 of every verse",
    "loop": false,
-   "note": "G is the relative major. Then A major appears with its C sharp: the bright Dorian note that gives this song its old, open sound.",
+   "note": "G is the relative major. Then A major appears with its C sharp: the bright Dorian note of the scale you warmed up with.",
    "progression": [
     {
      "chord": "G",

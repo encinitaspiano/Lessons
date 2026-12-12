@@ -19,7 +19,7 @@ to the one before it. Left hand plays the root (or the slash bass) low, in octav
 import json, sys, importlib.util
 
 LET = "CDEFGAB"; NAT = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-MAJ = [0, 2, 4, 5, 7, 9, 11]; MIN = [0, 2, 3, 5, 7, 8, 10]
+MAJ = [0, 2, 4, 5, 7, 9, 11]; MIN = [0, 2, 3, 5, 7, 8, 10]; DOR = [0, 2, 3, 5, 7, 9, 10]
 ROM = ["I", "II", "III", "IV", "V", "VI", "VII"]
 QUALS = {"": (4, 7, None), "m": (3, 7, None), "dim": (3, 6, None), "aug": (4, 8, None),
          "7": (4, 7, 10), "m7": (3, 7, 10), "maj7": (4, 7, 11), "m7b5": (3, 6, 10), "dim7": (3, 6, 9)}
@@ -57,7 +57,7 @@ def tones(sym):
 def roman(sym, key, mode="major"):
     root, q, _ = split(sym)
     d = (LET.index(root[0]) - LET.index(key[0])) % 7
-    off = (pc(root) - pc(key) - (MIN if mode == "minor" else MAJ)[d]) % 12
+    off = (pc(root) - pc(key) - {"minor": MIN, "dorian": DOR}.get(mode, MAJ)[d]) % 12
     if off > 6: off -= 12
     r = ROM[d]
     if q in ("m", "dim", "m7", "m7b5", "dim7"): r = r.lower()
