@@ -445,7 +445,7 @@ def main():
         else:
             for pg in PdfReader(v).pages: w.add_page(pg)
     w.add_metadata({"/Title": f"{cfg['song']} - Chord Journey Workbook (Full Song)", "/Author": "Rod Contreras Piano Studio"})
-    final = os.path.join(out, f"{cfg['song']} - Chord Journey Workbook (Full Song).pdf")
+    final = os.path.join(out, f"{cfg['song'].replace('/', ' ')} - Chord Journey Workbook (Full Song).pdf")
     w.write(final); print(final)
 
 

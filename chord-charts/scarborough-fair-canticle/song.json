@@ -1,0 +1,801 @@
+{
+ "song": "Scarborough Fair/Canticle",
+ "key": "E",
+ "mode": "minor",
+ "scale_fingering": {
+  "rh": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "lh": [
+   5,
+   4,
+   3,
+   2,
+   1,
+   3,
+   2,
+   1
+  ]
+ },
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "Em": "i",
+  "D": "VII",
+  "G": "III",
+  "A": "IV",
+  "F#m": "ii"
+ },
+ "chords_in_song": [
+  {
+   "chord": "Em",
+   "rh": [
+    "E4",
+    "G4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "E2",
+   "lh_finger": 4,
+   "roman": "i"
+  },
+  {
+   "chord": "D",
+   "rh": [
+    "D4",
+    "F#4",
+    "A4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "D2",
+   "lh_finger": 5,
+   "roman": "VII"
+  },
+  {
+   "chord": "G",
+   "rh": [
+    "D4",
+    "G4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 3,
+   "roman": "III"
+  },
+  {
+   "chord": "A",
+   "rh": [
+    "E4",
+    "A4",
+    "C#5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "A2",
+   "lh_finger": 2,
+   "roman": "IV"
+  },
+  {
+   "chord": "F#m",
+   "rh": [
+    "C#4",
+    "F#4",
+    "A4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F#2",
+   "lh_finger": 3,
+   "roman": "ii"
+  }
+ ],
+ "sevenths": "This song is in three: every bar has 3 beats. A major and F#m use C sharp, a note from outside E natural minor. That raised 6th is the old Dorian sound of this tune.",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Verse 1",
+  "Verse 2",
+  "Verse 3",
+  "Verse 4",
+  "Verse 5"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ]
+   ],
+   "note": "no chord symbols in the book; the left hand plays an E minor pattern"
+  },
+  {
+   "part": "Verse, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "D",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 2",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "G",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "G",
+      1
+     ],
+     [
+      "A",
+      2
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ]
+   ],
+   "note": "the herbs line"
+  },
+  {
+   "part": "Verse, line 3",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "G",
+      3
+     ]
+    ],
+    [
+     [
+      "G",
+      1
+     ],
+     [
+      "F#m",
+      1
+     ],
+     [
+      "Em",
+      1
+     ]
+    ],
+    [
+     [
+      "D",
+      3
+     ]
+    ],
+    [
+     [
+      "D",
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 4",
+   "section": 4,
+   "bars": [
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "D",
+      2
+     ],
+     [
+      "Em",
+      1
+     ]
+    ],
+    [
+     [
+      "D",
+      1
+     ],
+     [
+      "Em",
+      1
+     ],
+     [
+      "D",
+      1
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Last verse, line 4",
+   "section": 4,
+   "bars": [
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "D",
+      2
+     ],
+     [
+      "Em",
+      1
+     ]
+    ],
+    [
+     [
+      "D",
+      1
+     ],
+     [
+      "Em",
+      1
+     ],
+     [
+      "D",
+      1
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ],
+    [
+     [
+      "Em",
+      2
+     ],
+     [
+      "D",
+      1
+     ]
+    ],
+    [
+     [
+      "Em",
+      3
+     ]
+    ]
+   ],
+   "note": "hold the last chord"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 4",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Verse 5",
+   "rows": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "note": "the ending"
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "The opening line",
+   "where": "Line 1 of every verse, and the intro",
+   "loop": false,
+   "note": "Em steps down to D and straight back. D is the VII chord, one whole step below home.",
+   "progression": [
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "D",
+     "rh": [
+      "D4",
+      "F#4",
+      "A4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 5,
+     "roman": "VII"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The herbs line",
+   "where": "Line 2 of every verse",
+   "loop": false,
+   "note": "G is the relative major. Then A major appears with its C sharp: the bright Dorian note that gives this song its old, open sound.",
+   "progression": [
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "III"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 5,
+     "roman": "i"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "III"
+    },
+    {
+     "chord": "A",
+     "rh": [
+      "E4",
+      "A4",
+      "C#5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "A2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 5,
+     "roman": "i"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The third line",
+   "where": "Line 3 of every verse",
+   "loop": false,
+   "note": "From G the chords step down one beat at a time: G, F#m, Em, and land on D.",
+   "progression": [
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 2,
+     "roman": "III"
+    },
+    {
+     "chord": "F#m",
+     "rh": [
+      "C#4",
+      "F#4",
+      "A4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F#2",
+     "lh_finger": 3,
+     "roman": "ii"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "D",
+     "rh": [
+      "D4",
+      "F#4",
+      "A4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 5,
+     "roman": "VII"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The last line",
+   "where": "Line 4 of every verse",
+   "loop": false,
+   "note": "Em and D trade places quickly, a beat or two each, before the long Em that ends the verse.",
+   "progression": [
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "D",
+     "rh": [
+      "D4",
+      "F#4",
+      "A4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 5,
+     "roman": "VII"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    },
+    {
+     "chord": "D",
+     "rh": [
+      "D4",
+      "F#4",
+      "A4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "D2",
+     "lh_finger": 5,
+     "roman": "VII"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 4,
+     "roman": "i"
+    }
+   ]
+  }
+ ]
+}
