@@ -100,8 +100,17 @@ ROW_H = 13 + BLOCK_H + 10
 KIND = {"verse": HexColor("#2E6B3A"), "chorus": HexColor("#6A3FB5"), "break": HexColor("#6B6A64")}
 
 
-def legend(c, x, y, bw):
-    """A small key: one change block, one held block, an odd-length badge."""
+METER_WORDS = {1: "one beat", 2: "two beats", 3: "three beats", 5: "five beats", 6: "six beats"}
+
+
+def odd_meters(rows):
+    """Sorted list of the bar lengths (in beats) that are not 4. rows: lists of bars."""
+    return sorted({bar_beats(b) for r in rows for b in r if bar_beats(b) != 4})
+
+
+def legend(c, x, y, bw, meters=()):
+    """A small key: one change block, one held block, and a badge for each bar length
+    that really occurs in the song (nothing is shown if every bar is 4/4)."""
     s, t, d = colors("C")
     c.setFillColor(s); c.roundRect(x, y - 16, bw, 18, 3, fill=1, stroke=0)
     c.setFont("DVB", 9); c.setFillColor(white); c.drawCentredString(x + bw / 2, y - 10.5, "C")
@@ -110,9 +119,12 @@ def legend(c, x, y, bw):
     c.setFillColor(t); c.roundRect(x2, y - 16, bw, 18, 3, fill=1, stroke=0)
     c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x2 + bw + 6, y - 11, "keep holding")
     x3 = x2 + bw + 76
-    c.setFillColor(ODD); c.roundRect(x3, y - 12, 22, 10, 3, fill=1, stroke=0)
-    c.setFont("DVB", 7); c.setFillColor(white); c.drawCentredString(x3 + 11, y - 9.6, "5/4")
-    c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x3 + 28, y - 11, "odd-length bar: count every block")
+    for m in meters:
+        c.setFillColor(ODD); c.roundRect(x3, y - 12, 22, 10, 3, fill=1, stroke=0)
+        c.setFont("DVB", 7); c.setFillColor(white); c.drawCentredString(x3 + 11, y - 9.6, f"{m}/4")
+        lab = f"this bar has {METER_WORDS.get(m, str(m) + ' beats')}"
+        c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x3 + 27, y - 11, lab)
+        x3 += 27 + c.stringWidth(lab, "DV", 8.5) + 12
 
 
 def build_beat_map(cfg, out):
@@ -136,7 +148,7 @@ def build_beat_map(cfg, out):
         if first:
             c.setFont("DVB", 20); c.setFillColor(INK); c.drawString(M, y, cfg["title"])
             c.setFont("DV", 9.5); c.setFillColor(MUTED); c.drawString(M, y - 16, cfg["subtitle"])
-            legend(c, M, y - 30, bw); return y - 62
+            legend(c, M, y - 30, bw, odd_meters([[b["segs"] for b in r] for p in cfg["parts"] for r in p["rows"]])); return y - 62
         c.setFont("DVB", 12); c.setFillColor(INK); c.drawString(M, y, cfg["title"] + " (continued)")
         return y - 24
 

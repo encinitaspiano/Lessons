@@ -188,7 +188,7 @@ def page_song_map_key(p, cfg, num):
     y = p.header(num, "Song map: where the chords change",
                  "The chords don't change on every bar. Every block is one beat and the number is the count. "
                  "Listen to the recording and follow along, counting out loud. " + cfg.get("source", ""))
-    bb.legend(p.c, X0, y + 2, 24); y -= 26
+    bb.legend(p.c, X0, y + 2, 24, bb.odd_meters([r["bars"] for r in cfg["song_map"]])); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
         p.text(X0, y, "About the 7ths", "DVB", 10)
