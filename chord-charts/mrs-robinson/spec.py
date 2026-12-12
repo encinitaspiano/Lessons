@@ -1,0 +1,26 @@
+SPEC = dict(
+    song="Mrs. Robinson", key="Bb",
+    source="Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+    extra_note="The book writes C9 for two bars of the verse and G7add6 on the very last chord. Here they are shown as plain C7 and G7 so the right hand keeps three voices.",
+    form=["Intro", "Chorus", "Verse 1", "Chorus", "Verse 2", "Chorus", "Verse 3", "Chorus"],
+    rows=[
+        dict(part="Intro", section=1, bars="Bb | Eb | Bb | Eb", note="no chord symbols in the book here; these follow the bass line"),
+        dict(part="Chorus, first half", section=1, bars="Bb | Gm | Bb | Gm | Eb | Eb | F7 | F7"),
+        dict(part="Chorus, second half", section=2, bars="Bb | Gm | Bb | Gm | Eb | Eb | Cm | Cm | G | G | G | G"),
+        dict(part="Verse, first half", section=3, bars="G7 | G7 | G7 | G7 | G7 | C7 | C7 | C7 | C7 | F7 | Bb", note="five bars of G7, then four of C7"),
+        dict(part="Verse, second half", section=4, bars="Eb | Cm | Cm | G | G | F7 | F7"),
+        dict(part="Last chorus, second half", section=2, bars="Bb | Gm | Bb | Gm | Eb | Eb | Cm | Cm | G | G | G | G7", note="hold the last chord"),
+    ],
+    full=[("Intro", [0]), ("Chorus", [1, 2]), ("Verse 1", [3, 4]), ("Chorus", [1, 2]), ("Verse 2", [3, 4]),
+          ("Chorus", [1, 2]), ("Verse 3", [3, 4]), ("Chorus", [1, 5], "ends on a held G7")],
+    sections=[
+        dict(title="The chorus, first half", where="First 8 bars of every chorus, and the intro", chords="Bb Gm Bb Gm Eb F7", loop=False,
+             note="Bb and its relative minor Gm trade places, then Eb and F7 (the IV and V7) set up the second half."),
+        dict(title="The chorus, second half", where="Last 12 bars of every chorus", chords="Bb Gm Eb Cm G", loop=False,
+             note="It starts the same, but Eb falls to Cm and then lands on G major, a chord from outside the key. That surprise G is the doorway to the verse."),
+        dict(title="The verse: a chain of 7ths", where="First half of every verse", chords="G7 C7 F7 Bb", loop=False,
+             note="G7 pulls to C7, C7 pulls to F7, and F7 pulls home to Bb. Each chord is the V7 of the next one."),
+        dict(title="The verse, second half", where="Second half of every verse", chords="Bb Eb Cm G F7 Bb", loop=False,
+             note="Eb and Cm again, the surprise G again, and then F7 leads back into the chorus."),
+    ],
+)
