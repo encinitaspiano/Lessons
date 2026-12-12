@@ -70,7 +70,7 @@ class Pages:
         self.text(W / 2, 13, "For more info visit www.encinitaspiano.com", "DV", 8.5, MUTED, "c")
         c.showPage()
 
-    def keyboard(self, x, y, w, rh, lh, lo="C3", hi="E5"):
+    def keyboard(self, x, y, w, rh, lh, lo="G2", hi="E5"):
         """Small keyboard. RH notes in voice colors (bottom→top), LH note in gray."""
         c = self.c
         m0, m1 = midi(lo), midi(hi)
@@ -115,7 +115,8 @@ def page_inventory(p, cfg, num):
         p.text(bx + 12, by + bh - 42, f"Right hand: {names}   fingers {'-'.join(map(str, item['rh_fingers']))}", "DV", 8.5)
         p.text(bx + 12, by + bh - 54, f"Left hand: {item['lh'][:-1]} (finger {item['lh_finger']})", "DV", 8.5)
         p.keyboard(bx + 12, by + 30, bw - 24, item["rh"], item["lh"])
-        where = ", ".join(f"Section {s}" for s in sorted(secs_of.get(ch, [])))
+        ss = sorted(secs_of.get(ch, []))
+        where = ("Sections " if len(ss) > 1 else "Section ") + ", ".join(map(str, ss))
         p.text(bx + 12, by + 12, f"Found in: {where}", "DV", 8, MUTED)
     y = y - 3 * bh - 2 * gap - 22
     if cfg.get("sevenths"):
@@ -184,8 +185,9 @@ def page_song_map(p, cfg, num):
 
 def page_song_map_key(p, cfg, num):
     import beat_blocks as bb
-    y = p.header(num, "Song map: answer key",
-                 "Here's where every chord change falls. " + cfg.get("source", ""))
+    y = p.header(num, "Song map: where the chords change",
+                 "The chords don't change on every bar. Every block is one beat and the number is the count. "
+                 "Listen to the recording and follow along, counting out loud. " + cfg.get("source", ""))
     bb.legend(p.c, X0, y + 2, 24); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
@@ -214,7 +216,7 @@ def page_sections_intro(p, cfg, num):
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
     for i, t in enumerate(["Play the section's chords slowly, right hand only, saying the chord names.",
                            "Add the left hand root. Keep both hands relaxed and close to the keys.",
-                           "Play it along with the recording, holding each chord for as many beats as your song map shows.",
+                           "Play it along with the recording, holding each chord for as many beats as the song map shows.",
                            "Link it to the next section: play the last chord of one and the first chord of the next until the join is smooth."]):
         y = p.wrap(X0 + 10, y, f"{i + 1}.  {t}", W - 2 * X0 - 10, "DV", 9) - 3
     p.footer()
@@ -289,18 +291,18 @@ def main():
             for s in cfg["sections"]]
 
     extra = os.path.join(out, "extra.pdf"); p = Pages(extra, cfg)
-    page_inventory(p, cfg, "A"); page_song_map(p, cfg, "B"); page_song_map_key(p, cfg, "B"); page_sections_intro(p, cfg, "C"); page_together(p, cfg, "D")
+    page_inventory(p, cfg, "A"); page_song_map_key(p, cfg, "B"); page_sections_intro(p, cfg, "C"); page_together(p, cfg, "D")
     p.c.save()
     ex = PdfReader(extra)
 
     w = PdfWriter()
     wr = PdfReader(whole)
     for i in (0, 1): w.add_page(wr.pages[i])           # key: scale, triads, inversion runs
-    for i in range(4): w.add_page(ex.pages[i])         # chords, song map, answer key, sections
+    for i in range(3): w.add_page(ex.pages[i])         # chords, song map, sections
     for f in secs:
         r = PdfReader(f)
         w.add_page(r.pages[2]); w.add_page(r.pages[3])  # grid + harmonic analysis
-    for i in range(4, len(ex.pages)): w.add_page(ex.pages[i])   # put it together: the whole song
+    for i in range(3, len(ex.pages)): w.add_page(ex.pages[i])   # put it together: the whole song
     w.add_metadata({"/Title": f"{cfg['song']} - Chord Journey Workbook (Full Song)", "/Author": "Rod Contreras Piano Studio"})
     final = os.path.join(out, f"{cfg['song']} - Chord Journey Workbook (Full Song).pdf")
     w.write(final); print(final)

@@ -17,8 +17,8 @@
     2,
     5
    ],
-   "lh": "C4",
-   "lh_finger": 1
+   "lh": "C3",
+   "lh_finger": 5
   },
   {
    "chord": "Dm",
@@ -33,7 +33,7 @@
     5
    ],
    "lh": "D3",
-   "lh_finger": 5
+   "lh_finger": 4
   },
   {
    "chord": "Em",
@@ -48,7 +48,7 @@
     5
    ],
    "lh": "E3",
-   "lh_finger": 4
+   "lh_finger": 3
   },
   {
    "chord": "F",
@@ -63,7 +63,7 @@
     5
    ],
    "lh": "F3",
-   "lh_finger": 3
+   "lh_finger": 2
   },
   {
    "chord": "G",
@@ -77,8 +77,8 @@
     3,
     5
    ],
-   "lh": "G3",
-   "lh_finger": 2
+   "lh": "G2",
+   "lh_finger": 5
   },
   {
    "chord": "Am",
@@ -92,8 +92,8 @@
     3,
     5
    ],
-   "lh": "A3",
-   "lh_finger": 2
+   "lh": "A2",
+   "lh_finger": 5
   }
  ],
  "sevenths": "The songbook writes Dm7, Em7 and G7 in places. Learn the plain triads first; the 7th is a color you can add later.",
@@ -385,8 +385,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "F",
@@ -401,7 +401,7 @@
       5
      ],
      "lh": "F3",
-     "lh_finger": 3
+     "lh_finger": 2
     },
     {
      "chord": "C",
@@ -415,8 +415,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "Dm",
@@ -431,7 +431,7 @@
       5
      ],
      "lh": "D3",
-     "lh_finger": 5
+     "lh_finger": 4
     },
     {
      "chord": "G",
@@ -445,8 +445,8 @@
       3,
       5
      ],
-     "lh": "G3",
-     "lh_finger": 2
+     "lh": "G2",
+     "lh_finger": 5
     },
     {
      "chord": "F",
@@ -461,7 +461,7 @@
       5
      ],
      "lh": "F3",
-     "lh_finger": 3
+     "lh_finger": 2
     }
    ]
   },
@@ -484,8 +484,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "Dm",
@@ -500,7 +500,7 @@
       5
      ],
      "lh": "D3",
-     "lh_finger": 5
+     "lh_finger": 4
     },
     {
      "chord": "Em",
@@ -515,7 +515,7 @@
       5
      ],
      "lh": "E3",
-     "lh_finger": 4
+     "lh_finger": 3
     },
     {
      "chord": "Dm",
@@ -530,7 +530,7 @@
       5
      ],
      "lh": "D3",
-     "lh_finger": 5
+     "lh_finger": 4
     },
     {
      "chord": "Em",
@@ -545,7 +545,7 @@
       5
      ],
      "lh": "E3",
-     "lh_finger": 4
+     "lh_finger": 3
     }
    ]
   },
@@ -569,6 +569,36 @@
       5
      ],
      "lh": "D3",
+     "lh_finger": 4
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F3",
+     "lh_finger": 2
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
      "lh_finger": 5
     },
     {
@@ -584,37 +614,7 @@
       5
      ],
      "lh": "F3",
-     "lh_finger": 3
-    },
-    {
-     "chord": "G",
-     "rh": [
-      "G4",
-      "B4",
-      "D5"
-     ],
-     "rh_fingers": [
-      1,
-      3,
-      5
-     ],
-     "lh": "G3",
      "lh_finger": 2
-    },
-    {
-     "chord": "F",
-     "rh": [
-      "F4",
-      "A4",
-      "C5"
-     ],
-     "rh_fingers": [
-      1,
-      3,
-      5
-     ],
-     "lh": "F3",
-     "lh_finger": 3
     },
     {
      "chord": "C",
@@ -628,8 +628,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "F",
@@ -644,7 +644,7 @@
       5
      ],
      "lh": "F3",
-     "lh_finger": 3
+     "lh_finger": 2
     },
     {
      "chord": "G",
@@ -658,8 +658,8 @@
       3,
       5
      ],
-     "lh": "G3",
-     "lh_finger": 2
+     "lh": "G2",
+     "lh_finger": 5
     }
    ]
   },
@@ -682,8 +682,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "Am",
@@ -697,8 +697,8 @@
       3,
       5
      ],
-     "lh": "A3",
-     "lh_finger": 2
+     "lh": "A2",
+     "lh_finger": 5
     }
    ]
   },
@@ -721,8 +721,8 @@
       2,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "Dm",
@@ -737,7 +737,7 @@
       5
      ],
      "lh": "D3",
-     "lh_finger": 5
+     "lh_finger": 4
     },
     {
      "chord": "G",
@@ -751,8 +751,8 @@
       3,
       5
      ],
-     "lh": "G3",
-     "lh_finger": 2
+     "lh": "G2",
+     "lh_finger": 5
     },
     {
      "chord": "C",
@@ -766,8 +766,8 @@
       3,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     },
     {
      "chord": "Dm",
@@ -782,7 +782,7 @@
       5
      ],
      "lh": "D3",
-     "lh_finger": 5
+     "lh_finger": 4
     },
     {
      "chord": "G",
@@ -796,8 +796,8 @@
       3,
       5
      ],
-     "lh": "G3",
-     "lh_finger": 2
+     "lh": "G2",
+     "lh_finger": 5
     },
     {
      "chord": "C",
@@ -811,8 +811,8 @@
       3,
       5
      ],
-     "lh": "C4",
-     "lh_finger": 1
+     "lh": "C3",
+     "lh_finger": 5
     }
    ]
   }
