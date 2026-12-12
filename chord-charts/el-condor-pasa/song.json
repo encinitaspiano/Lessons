@@ -1,0 +1,456 @@
+{
+ "song": "El Condor Pasa",
+ "key": "E",
+ "mode": "minor",
+ "scale_fingering": {
+  "rh": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "lh": [
+   5,
+   4,
+   3,
+   2,
+   1,
+   3,
+   2,
+   1
+  ]
+ },
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "G": "III",
+  "Em": "i",
+  "C": "VI"
+ },
+ "chords_in_song": [
+  {
+   "chord": "G",
+   "rh": [
+    "D4",
+    "G4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 3,
+   "roman": "III"
+  },
+  {
+   "chord": "Em",
+   "rh": [
+    "E4",
+    "G4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "E2",
+   "lh_finger": 5,
+   "roman": "i"
+  },
+  {
+   "chord": "C",
+   "rh": [
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C2",
+   "lh_finger": 5,
+   "roman": "VI"
+  }
+ ],
+ "sevenths": "",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Verse 1",
+  "Chorus",
+  "Verse 2",
+  "Chorus (instrumental)"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ]
+   ],
+   "note": "after a short pickup"
+  },
+  {
+   "part": "Verse 1 line",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ]
+   ],
+   "note": "played twice"
+  },
+  {
+   "part": "Chorus line",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ]
+   ],
+   "note": "played twice"
+  },
+  {
+   "part": "Chorus ending",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse 2 line",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Em",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "Em",
+      4
+     ]
+    ]
+   ],
+   "note": "one bar shorter than in verse 1, played twice"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    1
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    4,
+    4
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    2,
+    2,
+    3
+   ],
+   "note": "piano only this time"
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "Minor home, major neighbor",
+   "where": "Intro and verses",
+   "loop": false,
+   "note": "E minor is home. G major shares two of its three notes, so only one note has to move.",
+   "progression": [
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 5,
+     "roman": "i"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "III"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 5,
+     "roman": "i"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The chorus",
+   "where": "Chorus",
+   "loop": false,
+   "note": "C and G take turns, two bars each, then the line settles back on E minor.",
+   "progression": [
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 5,
+     "roman": "VI"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 5,
+     "roman": "VI"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "D4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 1,
+     "roman": "III"
+    },
+    {
+     "chord": "Em",
+     "rh": [
+      "E4",
+      "G4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "E2",
+     "lh_finger": 3,
+     "roman": "i"
+    }
+   ]
+  }
+ ]
+}
