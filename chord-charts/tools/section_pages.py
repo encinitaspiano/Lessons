@@ -144,7 +144,9 @@ class Draw:
 
 
 # ---------------------------------------------------------------- section page A (right hand only)
-def page_right_hand(p, B, key, sec, chords, loop, song):
+def page_right_hand(p, B, key, sec, chords, loop, song, shells=None):
+    """`chords` are the voicings for Step 2. When `shells` is given, `chords` are the full three-note
+    voicings and the two-note shapes (`shells`) get their own Step 3 page."""
     d = Draw(p); c = p.c
     d.text(X0, H - 70, f"{song}  ·  Section {sec['n']}: {sec['title']}", "DVB", 16)
     d.text(X0, H - 88, "RIGHT HAND ONLY on this page. Circled numbers are right-hand fingers.", "DVB", 10, ACCENT)
@@ -190,16 +192,55 @@ def page_right_hand(p, B, key, sec, chords, loop, song):
 
     # ---- Step 2: voice leading
     y2 = ybot - (44 if loop else 30)
-    d.text(X0, y2, "Step 2  ·  Right hand: the shapes you play in the song", "DVB", 12.5)
-    d.text(X0, y2 - 14, "Each voice keeps its own color. The arrow shows where that voice goes next, and the label says how far.", "DV", 9, MUTED)
-    extra = 0
-    if has7:
-        d.text(X0, y2 - 26, "7th chords: the right hand plays only the 3rd and the 7th, so one color rests. The left hand adds the root later.", "DVB", 8.5, HexColor("#7A5C00"))
+    two = all(len(ch["rh"]) == 2 for ch in chords)
+    gold = HexColor("#7A5C00")
+    if shells is not None:
+        d.text(X0, y2, "Step 2  ·  Right hand: voice leading with all three voices", "DVB", 12.5)
+        d.text(X0, y2 - 14, "Each voice keeps its own color. The arrow shows where that voice goes next, and the label says how far.", "DV", 9, MUTED)
+        d.text(X0, y2 - 26, "Here the 7th chords keep three notes, so every voice keeps moving. Dashed box = the note you leave out in Step 3.", "DVB", 7.8, gold)
         extra = 12
-    P2 = y2 - 40 - extra
+    else:
+        d.text(X0, y2, "Step 2  ·  Right hand: the shapes you play in the song", "DVB", 12.5)
+        d.text(X0, y2 - 14, "Each voice keeps its own color. The arrow shows where that voice goes next, and the label says how far.", "DV", 9, MUTED)
+        extra = 0
+        if two:
+            d.text(X0, y2 - 26, "Two voices all the way through: the 3rd and 7th of each 7th chord, the low and high note of the triad.", "DVB", 8.5, gold)
+            extra = 12
+        elif has7:
+            d.text(X0, y2 - 26, "7th chords: the right hand plays only the 3rd and the 7th, so one color rests. The left hand adds the root later.", "DVB", 8.5, gold)
+            extra = 12
+    voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, y2 - 40 - extra)
+    p.footer()
+    if shells is not None:
+        page_shells(p, B, key, sec, shells, loop, song)
+
+
+def page_shells(p, B, key, sec, chords, loop, song):
+    """Step 3 for sections with 7th chords: the two-note shapes, same colors as Step 2."""
+    d = Draw(p)
+    d.text(X0, H - 70, f"Section {sec['n']}: {sec['title']}  ·  Step 3: two-note shapes", "DVB", 16)
+    d.text(X0, H - 88, "RIGHT HAND ONLY on this page. Circled numbers are right-hand fingers.", "DVB", 10, ACCENT)
+    LBLW = 50
+    ncol = len(chords) + (1 if loop else 0)
+    CW = (W - 2 * X0 - LBLW) / ncol
+    colx = lambda j: X0 + LBLW + j * CW
+    cols = [(ch["name"], ch["roman"]) for ch in chords]
+    if loop: cols.append(("(" + chords[0]["name"] + ")", "(" + chords[0]["roman"] + ")"))
+    seq = chords + ([chords[0]] if loop else [])
+    y = H - 112
+    for ln in ["These are the shapes you play in the song. Same shapes and colors as Step 2, without the dashed notes.",
+               "Each 7th chord keeps only its 3rd and its 7th, so one color rests there. The left hand adds the root",
+               "on the next page. Hear the missing voice in your head."]:
+        d.text(X0, y, ln, "DV", 9.5, INK); y -= 13
+    voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, y - 22, cap=30)
+    p.footer()
+
+
+def voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, P2, cap=27):
+    d = Draw(p); c = p.c
     rows2 = d.rows_for(key, [n for ch in seq for n in ch["rh"]])
     bottom_need = 118
-    ch2 = max(17, min(27, (P2 - 48 - bottom_need) / len(rows2)))
+    ch2 = max(17, min(cap, (P2 - 48 - bottom_need) / len(rows2)))
     d.header(P2, cols, colx, CW, loop)
     yc2 = d.frame(P2, rows2, ch2, colx, CW, ncol)
     bw = min(CW * 0.62, 46); bh = min(ch2 - 5, 20)
@@ -207,10 +248,11 @@ def page_right_hand(p, B, key, sec, chords, loop, song):
     place = {}   # (col, slot) -> (note, y)
     for j, chd in enumerate(seq):
         ghost = loop and j == ncol - 1
-        for note, f, s, t in zip(chd["rh"], chd["fingers"], chd["slots"], chd["tone_of"]):
+        for k, (note, f, s, t) in enumerate(zip(chd["rh"], chd["fingers"], chd["slots"], chd["tone_of"])):
+            dropped = k in chd.get("drop", ())
             S, F, T = HexColor(VOICES[s][0]), HexColor(VOICES[s][1]), HexColor(VOICES[s][2])
             y = yc2[note.midi]; x = colx(j) + CW / 2 - bw / 2
-            c.setFillColor(F); c.setStrokeColor(S); c.setLineWidth(1.2); c.setDash(2.5, 2) if ghost else c.setDash()
+            c.setFillColor(white if dropped else F); c.setStrokeColor(S); c.setLineWidth(1.2); c.setDash(2.5, 2) if (ghost or dropped) else c.setDash()
             c.roundRect(x, y - bh / 2, bw, bh, 4, fill=1, stroke=1); c.setDash()
             lab = ("(" + note.name + ")") if ghost else note.name
             d.text(x + bw * 0.34, y - 3.2, lab, "DVB", 9, T, "c")
@@ -249,6 +291,7 @@ def page_right_hand(p, B, key, sec, chords, loop, song):
     for k, kd in enumerate(kinds): d.text(tx + k * 24 + 12, y, kd, "DVB", 8, INK, "c")
     total = {k: 0 for k in kinds}
     for s in (2, 1, 0):
+        if not any(sl == s for (_, sl) in place): continue   # a voice that never plays here
         y -= 15
         S = HexColor(VOICES[s][0])
         c.setFillColor(S); c.roundRect(X0, y - 1.5, 8, 8, 2, fill=1, stroke=0)
@@ -277,7 +320,6 @@ def page_right_hand(p, B, key, sec, chords, loop, song):
         d.text(tx + k * 24 + 12, y, str(total[kd]) if total[kd] else "0", "DVB", 8.5, INK if total[kd] else LINE, "c")
     y -= 15
     d.text(X0, y, "Key:  S same note · H half step · W whole step · m3 minor 3rd · M3 major 3rd · P4 perfect 4th · TT tritone · P5 perfect 5th", "DV", 7.8, MUTED)
-    p.footer()
 
 
 # ---------------------------------------------------------------- section page B (hands together)
@@ -323,10 +365,10 @@ def staff_png(B, key, chords, loop, out, tag):
     return crop
 
 
-def page_hands_together(p, B, key, sec, chords, loop, song, png):
+def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     d = Draw(p); c = p.c
-    d.text(X0, H - 70, f"Section {sec['n']}: {sec['title']}  ·  Step 3: hands together", "DVB", 16)
-    d.text(X0, H - 88, "HANDS TOGETHER. Left hand: the root, down low. Right hand: the shapes from Step 2.", "DVB", 9.5, ACCENT)
+    d.text(X0, H - 70, f"Section {sec['n']}: {sec['title']}  ·  Step {step}: hands together", "DVB", 16)
+    d.text(X0, H - 88, f"HANDS TOGETHER. Left hand: the root, down low. Right hand: the shapes from Step {step - 1}.", "DVB", 9.5, ACCENT)
     d.text(X0, H - 102, f"Roman numerals show which step of the {key.tonic.name} scale each chord is built on. Uppercase is major, lowercase is minor.", "DV", 9, MUTED)
     img = ImageReader(png); iw, ih = img.getSize()
     dw = W - 2 * X0; dh = dw * ih / iw
@@ -393,8 +435,9 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png):
     y -= 24
     d.text(X0, y, "Try it", "DVB", 11.5)
     steps = ["1.  Left hand alone: play the roots in order and say the chord names.",
-             "2.  Hands together, slowly: left hand on the root, right hand on the shape from Step 2.",
-             "3.  Play it again and listen to one color at a time: the red line, then the purple line, then the green line."]
+             f"2.  Hands together, slowly: left hand on the root, right hand on the shape from Step {step - 1}.",
+             "3.  Play it again and listen to one color at a time: "
+             + ", then ".join(f"the {VOICES[v][3]} line" for v in range(3) if any(v in ch["slots"] for ch in chords)) + "."]
     y -= 4
     for ln in steps:
         for k, part in enumerate(simpleSplit(ln, "DV", 9.5, W - 2 * X0 - 14)):

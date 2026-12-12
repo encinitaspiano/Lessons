@@ -203,9 +203,11 @@ def page_sections_intro(p, cfg, num):
     y = p.header(num, "Working in sections",
                  "Instead of learning the whole song at once, learn it in short sections. In each one the right hand "
                  "stays close to home: shared notes stay put and the other notes move by the smallest step. Every "
-                 "section has two pages. The first page is RIGHT HAND ONLY (Steps 1 and 2). The second page is HANDS "
-                 "TOGETHER (Step 3): the left hand adds the root of each chord down low."
-                 + (" In a 7th chord the right hand plays only the 3rd and the 7th." if any(sp.is7(c["chord"]) for s in cfg["sections"] for c in s["progression"]) else ""))
+                 "section starts RIGHT HAND ONLY and ends HANDS TOGETHER, where the left hand adds the root of each "
+                 "chord down low."
+                 + (" In the song a 7th chord is played with only its 3rd and 7th in the right hand, so those sections "
+                    "have one extra right-hand page: first all three voices, then the two-note shapes."
+                    if any("rh_full" in c for s in cfg["sections"] for c in s["progression"]) else ""))
     for s in cfg["sections"]:
         n = s["n"]; bh = 74
         p.c.setFillColor(HexColor(SEC_TINT[n])); p.c.setStrokeColor(HexColor(SEC_EDGE[n])); p.c.setLineWidth(1)
@@ -220,8 +222,9 @@ def page_sections_intro(p, cfg, num):
     y -= 6
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
     for i, t in enumerate(["Step 1, right hand only: play each chord in root position and say its name (triads 1-3-5, 7th chords 1-2-3-5).",
-                           "Step 2, right hand only: play the voice-leading shapes with the circled fingers. These are the shapes you use in the song.",
-                           "Step 3, hands together: add the left-hand root under each right-hand shape.",
+                           "Step 2, right hand only: play the voice-leading shapes with the circled fingers and follow each color.",
+                           "Sections with a dashed note in Step 2 have a Step 3, right hand only: the same shapes without the dashed notes.",
+                           "Last step, hands together: add the left-hand root under each right-hand shape.",
                            "Play the section with the recording. The song map on the page before this one shows how many beats each chord lasts.",
                            "Join it to the next section: play the last chord of one and the first chord of the next until the join is smooth."]):
         y = p.wrap(X0 + 10, y, f"{i + 1}.  {t}", W - 2 * X0 - 10, "DV", 9) - 3
@@ -339,7 +342,17 @@ def main():
     secs, sevs = [], []
     for s in cfg["sections"]:
         chords = sp.assign_slots([sp.analyse(B, key, it) for it in s["progression"]])
-        secs.append((s, chords))
+        full = None
+        if any("rh_full" in it for it in s["progression"]):
+            # three-note voice-leading version; the two-note shapes take their colors from it
+            full = sp.assign_slots([sp.analyse(B, key, dict(it, rh=it.get("rh_full", it["rh"]), rh_fingers=it.get("rh_fingers_full", it["rh_fingers"])))
+                                    for it in s["progression"]])
+            for fc, ch in zip(full, chords):
+                keep = [n.midi for n in ch["rh"]]; allm = [n.midi for n in fc["rh"]]
+                assert all(m in allm for m in keep), f"{ch['sym']}: rh must be part of rh_full"
+                fc["drop"] = [k for k, m in enumerate(allm) if m not in keep]
+                ch["slots"] = [fc["slots"][allm.index(m)] for m in keep]
+        secs.append((s, chords, full))
         for ch in chords:
             if ch["sev"] is not None and ch["sym"] not in [x["sym"] for x in sevs]: sevs.append(ch)
     sevs.sort(key=lambda ch: ch["deg"] if ch["deg"] is not None else 9)
@@ -355,11 +368,12 @@ def main():
         order.append(("file", sp.seventh_runs_pdf(B, key, [c for c in sevs if c["deg"] is not None], next(nums), p.year, out)))
     add(page_song_map_key, p, cfg, str(next(nums)))
     add(page_sections_intro, p, cfg, str(next(nums)))
-    for s, chords in secs:
+    for s, chords, full in secs:
         loop = s.get("loop", False)
-        add(sp.page_right_hand, p, B, key, s, chords, loop, cfg["song"])
+        if full: add(sp.page_right_hand, p, B, key, s, full, loop, cfg["song"], chords)
+        else: add(sp.page_right_hand, p, B, key, s, chords, loop, cfg["song"])
         png = sp.staff_png(B, key, chords, loop, out, f"staff{s['n']}")
-        add(sp.page_hands_together, p, B, key, s, chords, loop, cfg["song"], png)
+        add(sp.page_hands_together, p, B, key, s, chords, loop, cfg["song"], png, 4 if full else 3)
     add(page_together, p, cfg, str(next(nums)))
     p.c.save()
     ex = PdfReader(extra)

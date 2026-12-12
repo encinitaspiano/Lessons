@@ -440,10 +440,20 @@
      ],
      "rh_fingers": [
       1,
-      4
+      3
      ],
      "lh": "G2",
-     "lh_finger": 1
+     "lh_finger": 1,
+     "rh_full": [
+      "F4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "chord": "F",
@@ -467,18 +477,16 @@
    "title": "Rocking back and forth",
    "where": "Verse line 3",
    "loop": false,
-   "note": "After C, Dm7 and Em7 rock back and forth, two beats each. Line 4 starts on Dm.",
+   "note": "Two voices only, low and high. Dm7 and Em7 rock back and forth, two beats each. Line 4 starts on Dm.",
    "progression": [
     {
      "chord": "C",
      "rh": [
       "E4",
-      "G4",
       "C5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "C2",
@@ -643,10 +651,20 @@
      ],
      "rh_fingers": [
       1,
-      4
+      3
      ],
      "lh": "G2",
-     "lh_finger": 1
+     "lh_finger": 1,
+     "rh_full": [
+      "F4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      3,
+      5
+     ]
     }
    ]
   },
@@ -694,7 +712,7 @@
    "title": "The ending",
    "where": "After verse 4",
    "loop": false,
-   "note": "Dm7 to G7 to C, twice. In G7 the F falls to E and the B rises to C.",
+   "note": "Dm7 to G7 to C, twice. The C in Dm7 slides down to B in G7, then G7 pulls home to C.",
    "progression": [
     {
      "chord": "C",
@@ -719,10 +737,20 @@
      ],
      "rh_fingers": [
       1,
-      5
+      4
      ],
      "lh": "D2",
-     "lh_finger": 4
+     "lh_finger": 4,
+     "rh_full": [
+      "F4",
+      "C5",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      4,
+      5
+     ]
     },
     {
      "chord": "G7",
@@ -732,10 +760,20 @@
      ],
      "rh_fingers": [
       1,
-      4
+      3
      ],
      "lh": "G2",
-     "lh_finger": 1
+     "lh_finger": 1,
+     "rh_full": [
+      "F4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "chord": "C",
@@ -760,10 +798,20 @@
      ],
      "rh_fingers": [
       1,
-      5
+      4
      ],
      "lh": "D2",
-     "lh_finger": 4
+     "lh_finger": 4,
+     "rh_full": [
+      "F4",
+      "C5",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      4,
+      5
+     ]
     },
     {
      "chord": "G7",
@@ -773,10 +821,20 @@
      ],
      "rh_fingers": [
       1,
-      4
+      3
      ],
      "lh": "G2",
-     "lh_finger": 1
+     "lh_finger": 1,
+     "rh_full": [
+      "F4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers_full": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "chord": "C",
@@ -866,6 +924,6 @@
   }
  ],
  "left_hand_tip": "Your left hand stays in one place for the whole song: finger 5 on low C, 4 on D, 3 on E, 2 on F and thumb on G. For Am, reach the thumb up one key to A.",
- "beat_map_subtitle": "Paul Simon \u00b7 Key of C \u00b7 Slowly \u00b7 from the Simon and Garfunkel's Greatest Hits songbook",
+ "beat_map_subtitle": "Paul Simon · Key of C · Slowly · from the Simon and Garfunkel's Greatest Hits songbook",
  "beat_map_footnote": "Dm7, Em7 and G7 are 7th chords: left hand on the root, right hand on the 3rd and 7th."
 }
