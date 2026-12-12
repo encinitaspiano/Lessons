@@ -106,14 +106,15 @@ def quality_word(ch):
 def page_inventory(p, cfg, num):
     import beat_blocks as bb
     items = cfg["chords_in_song"]
-    in_key = "romans" not in cfg or all(not r.startswith(("b", "#")) and r in ("I", "ii", "iii", "IV", "V", "vi", "vii°", "V7", "ii7", "iii7", "vi7", "Imaj7", "IVmaj7")
+    in_key = "romans" not in cfg or all(not r.startswith(("b", "#")) and r in (("i", "ii°", "III", "iv", "v", "VI", "VII", "i7", "iv7", "v7", "VII7", "IIImaj7", "VImaj7") if cfg.get("mode") == "minor" else
+                                                   ("I", "ii", "iii", "IV", "V", "vi", "vii°", "V7", "ii7", "iii7", "vi7", "Imaj7", "IVmaj7"))
                                          for r in cfg["romans"].values())
     def head(first):
         if not first:
             return p.header("", f"Every chord in {cfg['song']} (continued)", "") + 6
         y = p.header(num, f"Every chord in {cfg['song']}",
-                     f"{cfg['song']} uses {len(items)} chords" + (f", and every one of them comes from the {cfg['key']} major scale you warmed up with. "
-                     if in_key else f". Most come from the {cfg['key']} major scale you warmed up with, and a few borrow a note from outside it. ")
+                     f"{cfg['song']} uses {len(items)} chords" + (f", and every one of them comes from the {cfg['key']} {cfg.get('mode', 'major')} scale you warmed up with. "
+                     if in_key else f". Most come from the {cfg['key']} {cfg.get('mode', 'major')} scale you warmed up with, and a few borrow a note from outside it. ")
                      + "Both hands are shown. Right hand plays the three colored keys: "
                      "red is the bottom note, purple the middle, green the top. Left hand plays the one gray key, the bass note, down low. "
                      "Finger numbers: 1 is the thumb and 5 is the pinky, in both hands. The small C4 on the keyboard is middle C.")
@@ -391,7 +392,7 @@ def main():
     # key pages (scale, triads, inversion runs) come from the skill's script
     d = os.path.join(out, "whole"); os.makedirs(d, exist_ok=True)
     jp = os.path.join(d, "config.json")
-    json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year") if k in cfg}, loop=False, progression=key_page_chords(cfg, B, key)), open(jp, "w"))
+    json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year", "scale_fingering") if k in cfg}, loop=False, progression=key_page_chords(cfg, B, key)), open(jp, "w"))
     whole = subprocess.run([sys.executable, pbase, jp, d], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
     # analyse every section; collect the 7th chords (first voicing of each)

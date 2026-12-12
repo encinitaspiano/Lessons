@@ -19,7 +19,7 @@ to the one before it. Left hand plays the root (or the slash bass) low, in octav
 import json, sys, importlib.util
 
 LET = "CDEFGAB"; NAT = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-MAJ = [0, 2, 4, 5, 7, 9, 11]
+MAJ = [0, 2, 4, 5, 7, 9, 11]; MIN = [0, 2, 3, 5, 7, 8, 10]
 ROM = ["I", "II", "III", "IV", "V", "VI", "VII"]
 QUALS = {"": (4, 7, None), "m": (3, 7, None), "dim": (3, 6, None), "aug": (4, 8, None),
          "7": (4, 7, 10), "m7": (3, 7, 10), "maj7": (4, 7, 11), "m7b5": (3, 6, 10), "dim7": (3, 6, 9)}
@@ -54,10 +54,10 @@ def tones(sym):
     return out
 
 
-def roman(sym, key):
+def roman(sym, key, mode="major"):
     root, q, _ = split(sym)
     d = (LET.index(root[0]) - LET.index(key[0])) % 7
-    off = (pc(root) - pc(key) - MAJ[d]) % 12
+    off = (pc(root) - pc(key) - (MIN if mode == "minor" else MAJ)[d]) % 12
     if off > 6: off -= 12
     r = ROM[d]
     if q in ("m", "dim", "m7", "m7b5", "dim7"): r = r.lower()
@@ -131,10 +131,12 @@ def place_bass(names):
 
 
 def parse_bars(s, meter=4):
-    bars = []
+    bars = []; row_meter = meter
     for bar in s.split("|"):
         toks = bar.split()
         if not toks: continue
+        meter = row_meter
+        if toks[0].endswith("/"): meter = int(toks[0][:-1]); toks = toks[1:]   # "2/ F" = a two-beat bar
         fixed = [(t.split(":")[0], int(t.split(":")[1]) if ":" in t else None) for t in toks]
         left = meter - sum(b for _, b in fixed if b); free = [1 for _, b in fixed if b is None]
         each = left // len(free) if free else 0
@@ -145,13 +147,16 @@ def parse_bars(s, meter=4):
     return bars
 
 
+MODE = ["major"]
+
+
 def item(sym, notes, key, lh):
     return {"chord": sym, "rh": [n + str(o) for n, o in notes], "rh_fingers": fingers(notes),
-            "lh": bass(sym) + str(lh[0]), "lh_finger": lh[1], "roman": roman(sym, key)}
+            "lh": bass(sym) + str(lh[0]), "lh_finger": lh[1], "roman": roman(sym, key, MODE[0])}
 
 
 def compile_spec(S):
-    key = S["key"]
+    key = S["key"]; MODE[0] = S.get("mode", "major")
     rows = [dict(part=r["part"], section=r["section"], bars=parse_bars(r["bars"], r.get("meter", 4)),
                  **({"note": r["note"]} if r.get("note") else {})) for r in S["rows"]]
     sections = []; first_voicing = {}; first_lhf = {}
@@ -184,8 +189,8 @@ def compile_spec(S):
         notes7 += (" " if notes7 else "") + "A chord written like " + slash[0] + " means: play the chord before the slash, with the note after the slash in the left hand."
     if S.get("extra_note"): notes7 += (" " if notes7 else "") + S["extra_note"]
     full = [dict(label=f[0], rows=f[1], **({"note": f[2]} if len(f) > 2 else {})) for f in S["full"]]
-    out = {"song": S["song"], "key": key, "mode": "major", "year": S.get("year", 2026), "source": S["source"],
-           "romans": {c: roman(c, key) for c in order},
+    out = {"song": S["song"], "key": key, "mode": MODE[0], **({"scale_fingering": S["scale_fingering"]} if S.get("scale_fingering") else {}), "year": S.get("year", 2026), "source": S["source"],
+           "romans": {c: roman(c, key, MODE[0]) for c in order},
            "chords_in_song": inventory, "sevenths": notes7,
            "left_hand_tip": S.get("left_hand_tip", "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. "
                                                  "Where no finger is shown the hand has to move: keep it close and use what is comfortable."),
