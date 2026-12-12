@@ -1,0 +1,27 @@
+SPEC = dict(
+    song="Homeward Bound", key="C",
+    source="Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+    extra_note="The book writes Gm6 in the verse. Here it is shown as plain Gm so the right hand keeps three voices.",
+    form=["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Verse 3", "Chorus", "Ending"],
+    rows=[
+        dict(part="Intro", section=3, bars="C | F | C | C", note="right hand alone, no chord symbols in the book; the same figure comes back at the end"),
+        dict(part="Verse, first half", section=1, bars="C | C | Em | Em | Gm | Gm | A7 | A7"),
+        dict(part="Verse, second half", section=2, bars="Dm | Dm | Bb | Bb | C | C | C/G | G7 | C"),
+        dict(part="Chorus, first half", section=3, bars="C | F | F | C | C | F | F | C"),
+        dict(part="Chorus, second half", section=3, bars="Dm C Bb F | C | Dm C Bb F | C | Dm C Bb F | G7 | C | C", note="one beat on each chord in the walk-down bars"),
+        dict(part="Last chorus, second half", section=4, bars="Dm C Bb F | C | Dm C Bb F | C | Dm C Bb F | G7 | C"),
+        dict(part="Ending", section=4, bars="C | Cmaj7 | Cmaj7 | C7 | C7 | C | F | C | C", note="the intro figure returns for the last four bars"),
+    ],
+    full=[("Intro", [0]), ("Verse 1", [1, 2]), ("Chorus", [3, 4]), ("Verse 2", [1, 2]), ("Chorus", [3, 4]),
+          ("Verse 3", [1, 2]), ("Chorus", [3, 5]), ("Ending", [6])],
+    sections=[
+        dict(title="The verse, first half", where="First 8 bars of every verse", chords="C Em Gm A7 Dm", loop=False,
+             note="Two bars on each chord. Gm and A7 come from outside the key: A7 is the V7 of Dm and pulls straight to it."),
+        dict(title="The verse, second half", where="Last 9 bars of every verse", chords="Dm Bb C C/G G7 C", loop=False,
+             note="Bb is another visitor from outside the key. Then C over a G bass, G7, and home to C: the left hand stays on G while the right hand moves."),
+        dict(title="The chorus", where="Every chorus", chords="C F C Dm C Bb F C", loop=False,
+             note="C and F rock back and forth. Then four chords walk down, one beat each: Dm, C, Bb, F."),
+        dict(title="The ending", where="End of the last chorus", chords="Bb F G7 C Cmaj7 C7 F C", loop=False,
+             note="After G7 comes home to C, one voice slides down: C, then B (Cmaj7), then Bb (C7), and C7 leans into F before the last C."),
+    ],
+)
