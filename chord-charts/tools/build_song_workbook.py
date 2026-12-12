@@ -106,15 +106,15 @@ def quality_word(ch):
 def page_inventory(p, cfg, num):
     import beat_blocks as bb
     items = cfg["chords_in_song"]
-    in_key = "romans" not in cfg or all(not r.startswith(("b", "#")) and r in (("i", "ii°", "III", "iv", "v", "VI", "VII", "i7", "iv7", "v7", "VII7", "IIImaj7", "VImaj7") if cfg.get("mode") == "minor" else
+    in_key = "romans" not in cfg or all(not r.startswith(("b", "#")) and r in (("i", "ii°", "III", "iv", "v", "VI", "VII", "i7", "iv7", "v7", "VII7", "IIImaj7", "VImaj7") if cfg.get("mode") == "minor" else ("i", "ii", "III", "IV", "v", "vi°", "VII", "i7", "ii7", "IV7", "v7", "IIImaj7", "VIImaj7") if cfg.get("mode") == "dorian" else
                                                    ("I", "ii", "iii", "IV", "V", "vi", "vii°", "V7", "ii7", "iii7", "vi7", "Imaj7", "IVmaj7"))
                                          for r in cfg["romans"].values())
     def head(first):
         if not first:
             return p.header("", f"Every chord in {cfg['song']} (continued)", "") + 6
         y = p.header(num, f"Every chord in {cfg['song']}",
-                     f"{cfg['song']} uses {len(items)} chords" + (f", and every one of them comes from the {cfg['key']} {cfg.get('mode', 'major')} scale you warmed up with. "
-                     if in_key else f". Most come from the {cfg['key']} {cfg.get('mode', 'major')} scale you warmed up with, and a few borrow a note from outside it. ")
+                     f"{cfg['song']} uses {len(items)} chords" + (f", and every one of them comes from the {cfg['key']} {cfg.get('mode', 'major').replace('dorian', 'Dorian')} scale you warmed up with. "
+                     if in_key else f". Most come from the {cfg['key']} {cfg.get('mode', 'major').replace('dorian', 'Dorian')} scale you warmed up with, and a few borrow a note from outside it. ")
                      + "Both hands are shown. Right hand plays the three colored keys: "
                      "red is the bottom note, purple the middle, green the top. Left hand plays the one gray key, the bass note, down low. "
                      "Finger numbers: 1 is the thumb and 5 is the pinky, in both hands. The small C4 on the keyboard is middle C.")
@@ -289,16 +289,19 @@ def page_together(p, cfg, num):
     bw = bb.fit_bw([r["bars"] for r in rows_all], W - 2 * X0, 30)
 
     def chips(y):
-        # voicing key: one chip per chord shape used in the sections, right-hand notes bottom to top
+        # chord key: one chip per chord, with the notes the right hand plays (in chord order, not a shape)
         seen, x = [], X0
         for sec in cfg["sections"]:
             for item in sec["progression"]:
-                k = (item["chord"], tuple(item["rh"]))
+                k = item["chord"]
                 if k in seen: continue
                 seen.append(k)
                 ch = item["chord"]; strong, tint, dark = bb.colors(ch)
                 notes = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
-                notes = " ".join(sp.nice(n[:-1]) for n in sorted(item["rh"], key=midi)); wname = max(26, p.c.stringWidth(ch, "DVB", 8.5) + 10)
+                import songkit as _K
+                _t = [x for x in _K.tones(ch.split("/")[0])]; _pc = lambda n: midi(n + "4") % 12
+                _have = {midi(n) % 12 for n in item["rh"]}
+                notes = " ".join(sp.nice(x) for x in _t if _pc(x) in _have); wname = max(26, p.c.stringWidth(ch, "DVB", 8.5) + 10)
                 wch = wname + p.c.stringWidth(notes, "DVB", 8) + 12
                 if x + wch > W - X0: x = X0; y -= 23
                 p.c.setFillColor(tint); p.c.roundRect(x, y - 18, wch, 18, 4, fill=1, stroke=0)
@@ -317,7 +320,7 @@ def page_together(p, cfg, num):
                 y = p.header(num, "Put it together: the whole song",
                              "HANDS TOGETHER. The entire song, bar by bar. Every block is one beat and the number is the count. "
                              "A solid block is a chord change: play the chord there. Lighter blocks mean keep holding. The "
-                             "thick line marks beat 1. Right-hand notes for each chord (bottom to top):")
+                             "thick line marks beat 1. These are the right-hand notes of each chord. Play them in the shape you learned in each section:")
                 y = chips(y + 2); first = False
                 for tip in (cfg.get("left_hand_tip"), cfg.get("sevenths")):
                     if tip: y = p.wrap(X0, y - 3, tip, W - 2 * X0, "DV", 8.5, MUTED) - 8
@@ -363,6 +366,9 @@ def patched_base(base, out):
         ("return m if m.midi >= 28 else n", "return m if n.octave >= 3 and m.midi >= 28 else n"),
         ("    P1 = H - 160", "    P1 = H - 152"),
     ]
+    pairs += [("steps = MAJOR_STEPS if mode == \"major\" else MINOR_STEPS",
+               "steps = MAJOR_STEPS if mode == \"major\" else ([2, 1, 2, 2, 2, 1, 2] if mode == \"dorian\" else MINOR_STEPS)"),
+              ('return self.tonic.name + " " + self.mode', 'return self.tonic.name + " " + self.mode.replace("dorian", "Dorian")')]
     for a, b in pairs:
         assert a in src, "base script changed: " + a[:50]
         src = src.replace(a, b)
