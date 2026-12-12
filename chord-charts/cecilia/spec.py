@@ -1,0 +1,26 @@
+SPEC = dict(
+    song="Cecilia", key="F",
+    source="Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+    form=["Intro", "Chorus x2", "Verse", "Chorus", "Interlude", "Bridge x2", "Outro x2"],
+    rows=[
+        dict(part="Intro", section=1, bars="F | F", note="rhythm only, on the F chord"),
+        dict(part="Chorus, line 1", section=1, bars="F | Bb F | Bb F | C"),
+        dict(part="Chorus, line 2", section=1, bars="Bb F | Bb F | Bb F | C"),
+        dict(part="Verse, line 1", section=2, bars="F | F | Bb | F:1 Bb:1 F:2", note="quick changes in the last bar"),
+        dict(part="Verse, line 2", section=2, bars="C F | F | Bb | F"),
+        dict(part="Verse, line 3", section=2, bars="C F"),
+        dict(part="Interlude", section=3, bars="F | F | Bb | C", note="one chord per bar, climbing"),
+        dict(part="Ending", section=1, bars="F | F", note="hold the last one"),
+    ],
+    full=[("Intro", [0]), ("Chorus", [1, 2]), ("Chorus again", [1, 2]), ("Verse", [3, 4, 5]), ("Chorus", [1, 2]),
+          ("Interlude", [6]), ("Bridge", [2, 2], "the chorus's second line, played twice"),
+          ("Outro", [2, 2], "the same line twice more"), ("Ending", [7])],
+    sections=[
+        dict(title="The chorus", where="Chorus, bridge and outro", chords="F Bb F C", loop=True,
+             note="Three chords: I, IV and V. Bb and F trade places every two beats, then C holds for a whole bar."),
+        dict(title="The verse", where="Verse", chords="F Bb F C F",
+             note="The same three chords, but slower: whole bars of F and Bb, then C to F to finish each line."),
+        dict(title="The climb", where="Interlude", chords="F Bb C", loop=True,
+             note="F, Bb, C: one bar each, stepping up to the V chord before the bridge."),
+    ],
+)
