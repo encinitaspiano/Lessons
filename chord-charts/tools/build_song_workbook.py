@@ -10,6 +10,7 @@ needs: every chord in the song, a song map for finding the harmonic rhythm,
 and a put-it-together page.
 """
 import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -133,42 +134,27 @@ def rn(ch, cfg):
 
 
 def map_rows(p, cfg, y, answers):
-    lblw, chw = 88, 124
-    area = W - 2 * X0 - lblw - chw
-    maxb = max(sum(sum(b for _, b in bar) for bar in row["bars"]) for row in cfg["song_map"])
-    bw = area / maxb; rowh = 44
+    import beat_blocks as bb
+    maxb = max(sum(bb.bar_beats(b) for b in row["bars"]) for row in cfg["song_map"])
+    maxn = max(len(row["bars"]) for row in cfg["song_map"])
+    bw = min(26, (W - 2 * X0 - bb.BAR_GAP * (maxn - 1)) / maxb)
+    prev = None
     for row in cfg["song_map"]:
-        s = row["section"]
-        p.c.setFillColor(HexColor(SEC_TINT[s])); p.c.rect(X0, y - rowh, W - 2 * X0, rowh, fill=1, stroke=0)
-        p.c.setFillColor(HexColor(SEC_EDGE[s])); p.c.rect(X0, y - rowh, 3, rowh, fill=1, stroke=0)
-        p.text(X0 + 8, y - 15, row["part"], "DVB", 9)
-        p.text(X0 + 8, y - 27, f"Section {s}", "DV", 7.5, HexColor(SEC_EDGE[s]))
-        seq = []
-        for bar in row["bars"]:
-            for ch, _ in bar:
-                if not seq or seq[-1] != ch: seq.append(ch)
-        p.text(X0 + lblw, y - 15, "  ".join(seq), "DVB", 9.5)
-        p.text(X0 + lblw, y - 27, "  ".join(rn(c, cfg) for c in seq), "DV", 7.5, MUTED)
-        if row.get("note"):
-            p.text(X0 + 8, y - 38, row["note"], "DV", 6.3, MUTED)
-        bx = X0 + lblw + chw; prev = None
-        for bar in row["bars"]:
-            beats = sum(b for _, b in bar); bwid = beats * bw
-            p.c.setStrokeColor(INK); p.c.setLineWidth(0.6); p.c.line(bx, y - rowh + 7, bx, y - 17)
-            if beats != 4:
-                p.text(bx + bwid / 2, y - rowh + 1, f"{beats}/4 bar", "DVB", 6, HexColor("#B3261E"), "c")
-            k = 0; pb = None
-            for ch, b in bar:
-                for j in range(b):
-                    sx = bx + bw * (k + 0.5)
-                    p.text(sx, y - 34, "/", "DVB", 11, MUTED, "c")
-                    if answers and j == 0 and ch != prev:
-                        p.text(sx - 3, y - (13 if pb == 1 else 23), ch, "DVB", 7.5, INK)
-                    k += 1
-                prev = ch; pb = b
-            bx += bwid
-        p.c.setStrokeColor(INK); p.c.line(bx - 0.5, y - rowh + 7, bx - 0.5, y - 17)
-        y -= rowh + 4
+        s = row["section"]; col = HexColor(SEC_EDGE[s])
+        lab = row["part"]
+        p.c.setFillColor(col); p.c.roundRect(X0, y - 13, p.c.stringWidth(lab, "DVB", 8.5) + 12, 14, 4, fill=1, stroke=0)
+        p.text(X0 + 6, y - 9.5, lab, "DVB", 8.5, white)
+        x2 = X0 + p.c.stringWidth(lab, "DVB", 8.5) + 20
+        info = f"Section {s}" + (f"  ·  {row['note']}" if row.get("note") else "")
+        p.text(x2, y - 9.5, info, "DV", 7.5, MUTED)
+        if not answers:
+            seq = []
+            for bar in row["bars"]:
+                for ch, _ in bar:
+                    if not seq or seq[-1] != ch: seq.append(ch)
+            p.text(W - X0, y - 9.5, "Chords in order:  " + "  ".join(seq), "DVB", 8, INK, "r")
+        prev = bb.draw_row(p.c, X0, y - 12, row["bars"], bw, prev, None, "answer" if answers else "blank")
+        y -= bb.ROW_H + 10
     return y
 
 
@@ -185,11 +171,9 @@ def form_strip(p, cfg, y):
 def page_song_map(p, cfg, num):
     y = p.header(num, "Song map: find the harmonic rhythm",
                  "The chords don't change on every bar. Listen to the recording with this page in front of you. "
-                 "Each slash is one beat. Write each chord name above the beat where it changes. Most bars have four "
-                 "beats. Watch out for the short bar marked 2/4.")
-    y = form_strip(p, cfg, y)
-    p.text(X0, y, "Line by line", "DVB", 10); y -= 8
-    y = map_rows(p, cfg, y, False) - 8
+                 "Every block is one beat, and the number is the count. Write the chord name in the block where the "
+                 "chord changes, and shade in the blocks where it keeps holding. Watch out for the short bars marked 2/4.")
+    y = map_rows(p, cfg, y - 4, False) - 4
     p.text(X0, y, "Listening tips", "DVB", 10); y -= 14
     for t in ["Tap the beat and count 1 2 3 4 out loud. Listen to the bass: it moves when the chord moves.",
               "Write what you hear in pencil first, then check with the answer key on the next page.",
@@ -199,9 +183,10 @@ def page_song_map(p, cfg, num):
 
 
 def page_song_map_key(p, cfg, num):
+    import beat_blocks as bb
     y = p.header(num, "Song map: answer key",
                  "Here's where every chord change falls. " + cfg.get("source", ""))
-    y = form_strip(p, cfg, y)
+    bb.legend(p.c, X0, y + 2, 24); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
         p.text(X0, y, "About the 7ths", "DVB", 10)
