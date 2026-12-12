@@ -21,16 +21,39 @@ ODD = HexColor("#B3261E")
 
 # One color per chord root, the same everywhere (strong, tint, text-on-tint)
 ROOT_COLORS = {
-    "C": ("#2F6DB5", "#DCE8F7", "#1F4F8A"),
-    "D": ("#C27A00", "#FBEBCF", "#7A4D00"),
-    "E": ("#2E8B3E", "#DDF1E1", "#1D5E28"),
-    "F": ("#6A3FB5", "#E8E0F7", "#4A2A85"),
-    "G": ("#C62828", "#F9DEDE", "#8E1B1B"),
-    "A": ("#0E8A8A", "#D5F0F0", "#085C5C"),
+    # kept away from the red / purple / green used for the three right-hand voices
+    "C": ("#2F6DB5", "#DCE8F7", "#1F4F8A"),   # blue
+    "D": ("#D9730D", "#FCE8D2", "#8A4705"),   # orange
+    "E": ("#0E8A8A", "#D5F0F0", "#085C5C"),   # teal
+    "F": ("#C2338B", "#F8DDEE", "#851F5E"),   # pink
+    "G": ("#8A5A2B", "#EFE2D3", "#5C3A18"),   # brown
+    "A": ("#3F4A6B", "#DFE2EC", "#2A3250"),   # navy
     "B": ("#5A5A55", "#E6E5E0", "#3A3A36"),
 }
 BLOCK_H = 32
 BAR_GAP = 9
+TS_W = 13   # room for a stacked time signature
+
+
+def sig_count(bars):
+    """How many time signatures a row shows: one at the start, one at every change."""
+    n, meter = 0, None
+    for b in bars:
+        if bar_beats(b) != meter: n += 1; meter = bar_beats(b)
+    return n
+
+
+def fit_bw(rows, width, cap):
+    """Widest beat block (up to cap) that lets every row fit in width."""
+    return min([cap] + [(width - BAR_GAP * (len(r) - 1) - TS_W * sig_count(r)) / sum(bar_beats(b) for b in r) for r in rows])
+
+
+def time_sig(c, x, top, beats, h=None):
+    """Stacked time signature, as in sheet music: beats over 4."""
+    h = h or BLOCK_H
+    c.setFont("DVB", 12.5); c.setFillColor(INK)
+    c.drawCentredString(x + TS_W / 2 - 1, top - h / 2 + 2.5, str(beats))
+    c.drawCentredString(x + TS_W / 2 - 1, top - h / 2 - 10.5, "4")
 
 
 def colors(ch):
@@ -52,15 +75,14 @@ def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
     mode "answer" fills chords in; mode "blank" leaves every block empty for students.
     Returns the last chord (so the next row knows what is being held)."""
     numbers = numbers or [None] * len(bars)
-    top = y - 13  # block top (room above for bar number and meter)
+    top = y - 13  # block top (room above for the bar number)
+    meter = None
     for bar, num in zip(bars, numbers):
         beats = bar_beats(bar)
+        if beats != meter:   # time signature at the start of the row and at every change
+            time_sig(c, x, top, beats); x += TS_W; meter = beats
         if num is not None:
             c.setFont("DVB", 7.5); c.setFillColor(MUTED); c.drawString(x + 1, y - 9, str(num))
-        if beats != 4:
-            lab = f"{beats}/4"
-            c.setFillColor(ODD); c.roundRect(x + beats * bw - 24, y - 11, 22, 10, 3, fill=1, stroke=0)
-            c.setFont("DVB", 7); c.setFillColor(white); c.drawCentredString(x + beats * bw - 13, y - 8.6, lab)
         # thick marker at the start of the bar
         c.setFillColor(INK); c.roundRect(x - 1.5, top - BLOCK_H, 3, BLOCK_H, 1.2, fill=1, stroke=0)
         k = 0
@@ -97,7 +119,7 @@ def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
 
 
 ROW_H = 13 + BLOCK_H + 10
-KIND = {"verse": HexColor("#2E6B3A"), "chorus": HexColor("#6A3FB5"), "break": HexColor("#6B6A64")}
+KIND = {}   # section labels stay neutral: color only ever means a chord
 
 
 METER_WORDS = {1: "one beat", 2: "two beats", 3: "three beats", 5: "five beats", 6: "six beats"}
@@ -120,20 +142,17 @@ def legend(c, x, y, bw, meters=()):
     c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x2 + bw + 6, y - 11, "keep holding")
     x3 = x2 + bw + 76
     for m in meters:
-        c.setFillColor(ODD); c.roundRect(x3, y - 12, 22, 10, 3, fill=1, stroke=0)
-        c.setFont("DVB", 7); c.setFillColor(white); c.drawCentredString(x3 + 11, y - 9.6, f"{m}/4")
+        time_sig(c, x3, y + 2, m, 18)
         lab = f"this bar has {METER_WORDS.get(m, str(m) + ' beats')}"
-        c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x3 + 27, y - 11, lab)
-        x3 += 27 + c.stringWidth(lab, "DV", 8.5) + 12
+        c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x3 + TS_W + 4, y - 11, lab)
+        x3 += TS_W + 4 + c.stringWidth(lab, "DV", 8.5) + 14
 
 
 def build_beat_map(cfg, out):
     W, H = letter; M = 40
     c = canvas.Canvas(out, pagesize=letter)
     c.setTitle(cfg["title"]); c.setAuthor("Rod Contreras Piano Studio")
-    maxb = max(sum(bar_beats(b["segs"]) for b in r) + 0 for p in cfg["parts"] for r in p["rows"])
-    maxn = max(len(r) for p in cfg["parts"] for r in p["rows"])
-    bw = min(26, (W - 2 * M - BAR_GAP * (maxn - 1)) / maxb)
+    bw = fit_bw([[b["segs"] for b in r] for p in cfg["parts"] for r in p["rows"]], W - 2 * M, 26)
     page = [1]
 
     def footer():

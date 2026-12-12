@@ -23,8 +23,8 @@ pdfmetrics.registerFont(TTFont("DVB", "/usr/share/fonts/truetype/dejavu/DejaVuSa
 INK = HexColor("#2C2C2A"); MUTED = HexColor("#7A7972"); LINE = HexColor("#C9C7BE")
 FAINT = HexColor("#E4E2DA"); ACCENT = HexColor("#6A3FB5")
 VOICE = [HexColor("#C62828"), HexColor("#6A3FB5"), HexColor("#2E8B3E")]  # bottom, middle, top
-SEC_TINT = {1: "#EAF2FB", 2: "#FDF3E3", 3: "#E7F5EA", 4: "#F0EAFB", 5: "#FCEBEB"}
-SEC_EDGE = {1: "#2F6DB5", 2: "#C27A00", 3: "#2E8B3E", 4: "#6A3FB5", 5: "#B3261E"}
+SEC_TINT = {i: "#F1EFE8" for i in range(1, 13)}   # sections are neutral: color only ever means a chord
+SEC_EDGE = {i: "#3A3A36" for i in range(1, 13)}
 W, H = letter
 X0 = 54
 
@@ -139,9 +139,7 @@ def rn(ch, cfg):
 
 def map_rows(p, cfg, y, answers):
     import beat_blocks as bb
-    maxb = max(sum(bb.bar_beats(b) for b in row["bars"]) for row in cfg["song_map"])
-    maxn = max(len(row["bars"]) for row in cfg["song_map"])
-    bw = min(26, (W - 2 * X0 - bb.BAR_GAP * (maxn - 1)) / maxb)
+    bw = bb.fit_bw([row["bars"] for row in cfg["song_map"]], W - 2 * X0, 26)
     prev = None
     for row in cfg["song_map"]:
         s = row["section"]; col = HexColor(SEC_EDGE[s])
@@ -232,9 +230,7 @@ def page_together(p, cfg, num):
     import beat_blocks as bb
     fs = cfg["full_song"]
     rows_all = [cfg["song_map"][i] for part in fs for i in part["rows"]]
-    maxb = max(sum(bb.bar_beats(b) for b in r["bars"]) for r in rows_all)
-    maxn = max(len(r["bars"]) for r in rows_all)
-    bw = min(30, (W - 2 * X0 - bb.BAR_GAP * (maxn - 1)) / maxb)
+    bw = bb.fit_bw([r["bars"] for r in rows_all], W - 2 * X0, 30)
 
     def chips(y):
         # voicing key: one chip per chord, right-hand notes bottom to top
