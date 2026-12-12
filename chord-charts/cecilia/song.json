@@ -1,0 +1,601 @@
+{
+ "song": "Cecilia",
+ "key": "F",
+ "mode": "major",
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "F": "I",
+  "Bb": "IV",
+  "C": "V"
+ },
+ "chords_in_song": [
+  {
+   "chord": "F",
+   "rh": [
+    "F4",
+    "A4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F2",
+   "lh_finger": 5,
+   "roman": "I"
+  },
+  {
+   "chord": "Bb",
+   "rh": [
+    "F4",
+    "Bb4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Bb2",
+   "lh_finger": 2,
+   "roman": "IV"
+  },
+  {
+   "chord": "C",
+   "rh": [
+    "E4",
+    "G4",
+    "C5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "C3",
+   "lh_finger": 1,
+   "roman": "V"
+  }
+ ],
+ "sevenths": "",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Chorus x2",
+  "Verse",
+  "Chorus",
+  "Interlude",
+  "Bridge x2",
+  "Outro x2"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ]
+   ],
+   "note": "rhythm only, on the F chord"
+  },
+  {
+   "part": "Chorus, line 1",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Chorus, line 2",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "Bb",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 1",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      1
+     ],
+     [
+      "Bb",
+      1
+     ],
+     [
+      "F",
+      2
+     ]
+    ]
+   ],
+   "note": "quick changes in the last bar"
+  },
+  {
+   "part": "Verse, line 2",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "C",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, line 3",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "C",
+      2
+     ],
+     [
+      "F",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Interlude",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "C",
+      4
+     ]
+    ]
+   ],
+   "note": "one chord per bar, climbing"
+  },
+  {
+   "part": "Ending",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "F",
+      4
+     ]
+    ],
+    [
+     [
+      "F",
+      4
+     ]
+    ]
+   ],
+   "note": "hold the last one"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Chorus again",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse",
+   "rows": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Interlude",
+   "rows": [
+    6
+   ]
+  },
+  {
+   "label": "Bridge",
+   "rows": [
+    2,
+    2
+   ],
+   "note": "the chorus's second line, played twice"
+  },
+  {
+   "label": "Outro",
+   "rows": [
+    2,
+    2
+   ],
+   "note": "the same line twice more"
+  },
+  {
+   "label": "Ending",
+   "rows": [
+    7
+   ]
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "The chorus",
+   "where": "Chorus, bridge and outro",
+   "loop": true,
+   "note": "Three chords: I, IV and V. Bb and F trade places every two beats, then C holds for a whole bar.",
+   "progression": [
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "V"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The verse",
+   "where": "Verse",
+   "loop": false,
+   "note": "The same three chords, but slower: whole bars of F and Bb, then C to F to finish each line.",
+   "progression": [
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "V"
+    },
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The climb",
+   "where": "Interlude",
+   "loop": true,
+   "note": "F, Bb, C: one bar each, stepping up to the V chord before the bridge.",
+   "progression": [
+    {
+     "chord": "F",
+     "rh": [
+      "F4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "I"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 2,
+     "roman": "IV"
+    },
+    {
+     "chord": "C",
+     "rh": [
+      "E4",
+      "G4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "V"
+    }
+   ]
+  }
+ ]
+}
