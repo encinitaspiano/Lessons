@@ -47,12 +47,14 @@ def is7(sym):
 
 
 def nice(sym):
-    return sym[0] + sym[1:].replace("b", "♭", 1).replace("#", "♯", 1) if len(sym) > 1 and sym[1] in "b#" else sym
+    def one(s):
+        return s[0] + s[1:].replace("b", "♭", 1).replace("#", "♯", 1) if len(s) > 1 and s[1] in "b#" else s
+    return "/".join(one(x) for x in sym.split("/"))
 
 
 def analyse(B, key, item):
     """Everything the pages need to know about one chord of a progression."""
-    sym = item["chord"]; tri, semi = split7(sym)
+    sym = item["chord"]; tri, semi = split7(sym.split("/")[0])
     root, q = B.parse_chord(tri)
     tones = B.chord_tones(root, q)
     if semi is not None:
@@ -64,6 +66,7 @@ def analyse(B, key, item):
     for n in rh:
         assert n.pc in pcs, f"{item['rh']} has a note outside {sym}"
     return dict(sym=sym, name=nice(sym), root=root, q=q, sev=semi, tones=tones, deg=deg, roman=roman,
+                slash=("/" in sym), in_key=all(p in key.pcs for p in pcs),
                 rh=rh, fingers=item["rh_fingers"], lh=B.Note.parse(item["lh"]), lh_finger=item.get("lh_finger", 1),
                 tone_of=[pcs.index(n.pc) for n in rh],
                 quality=(SEV_WORD.get((q, semi), "7th") if semi is not None else QUAL_WORD[q]))
@@ -109,6 +112,13 @@ class Draw:
     def text(self, x, y, s, font="DV", size=10, color=INK, anchor="l"):
         self.p.text(x, y, s, font, size, color, anchor)
 
+    def title(self, s, alt=None):
+        """Page title at 16pt; falls back to a shorter wording, then to a smaller size, to stay on the page."""
+        c = self.c; fs = 16
+        if alt and c.stringWidth(s, "DVB", fs) > W - 2 * X0: s = alt
+        while c.stringWidth(s, "DVB", fs) > W - 2 * X0 and fs > 10: fs -= 0.5
+        self.text(X0, H - 70, s, "DVB", fs)
+
     def rows_for(self, key, notes):
         lo = min(n.dn for n in notes); hi = max(n.dn for n in notes)
         rows = {}
@@ -148,7 +158,7 @@ def page_right_hand(p, B, key, sec, chords, loop, song, shells=None):
     """`chords` are the voicings for Step 2. When `shells` is given, `chords` are the full three-note
     voicings and the two-note shapes (`shells`) get their own Step 3 page."""
     d = Draw(p); c = p.c
-    d.text(X0, H - 70, f"{song}  ·  Section {sec['n']}: {sec['title']}", "DVB", 16)
+    d.title(f"{song}  ·  Section {sec['n']}: {sec['title']}", f"Section {sec['n']}: {sec['title']}")
     d.text(X0, H - 88, "RIGHT HAND ONLY on this page. Circled numbers are right-hand fingers.", "DVB", 10, ACCENT)
     has7 = any(ch["sev"] is not None for ch in chords)
     LBLW = 50
@@ -166,7 +176,7 @@ def page_right_hand(p, B, key, sec, chords, loop, song, shells=None):
            + (" A 7th chord has four notes: the gold one is the 7th." if has7 else ""), "DV", 9, MUTED)
     stacks = [root_stack(B, ch, mid) for ch in seq]
     rows = d.rows_for(key, [n for st in stacks for n in st])
-    ch1 = 11 if len(rows) <= 11 else 9.5
+    ch1 = 11 if len(rows) <= 11 else (9.5 if len(rows) <= 15 else 8)
     P1 = H - 152
     d.header(P1, cols, colx, CW, loop)
     yc = d.frame(P1, rows, ch1, colx, CW, ncol)
@@ -242,7 +252,7 @@ def voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, P2, cap=27):
     d = Draw(p); c = p.c
     rows2 = d.rows_for(key, [n for ch in seq for n in ch["rh"]])
     bottom_need = 118
-    ch2 = max(17, min(cap, (P2 - 48 - bottom_need) / len(rows2)))
+    ch2 = max(12.5, min(cap, (P2 - 48 - bottom_need) / len(rows2)))
     d.header(P2, cols, colx, CW, loop)
     yc2 = d.frame(P2, rows2, ch2, colx, CW, ncol)
     bw = min(CW * 0.62, 46); bh = min(ch2 - 5, 20)
@@ -328,7 +338,7 @@ def voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, P2, cap=27):
 def staff_png(B, key, chords, loop, out, tag):
     rh, lh, top, bot = [], [], [], []
     def rhc(ch): return B.ly_chord(ch["rh"], ch["fingers"], "1", [VOICES[s][0] for s in ch["slots"]])
-    def lhc(ch): return f"<{ch['lh'].ly}-{ch['lh_finger']}>1"
+    def lhc(ch): return f"<{ch['lh'].ly}-{ch['lh_finger']}>1" if ch.get("lh_finger") else f"<{ch['lh'].ly}>1"
     for ch in chords:
         rh.append(rhc(ch)); lh.append(lhc(ch))
         top.append((f'\\markup \\bold "{B.ly_markup_text(ch["name"])}"', "1")); bot.append((f'\\markup \\bold "{ch["roman"]}"', "1"))
@@ -340,7 +350,7 @@ def staff_png(B, key, chords, loop, out, tag):
     else:
         rh_s = " ".join(rh) + ' \\bar "|."'; lh_s = " ".join(lh) + ' \\bar "|."'
     nb = len(chords) + (1 if loop else 0)
-    size = 27 if nb <= 5 else (23 if nb <= 7 else 19)
+    size = 27 if nb <= 5 else (23 if nb <= 7 else (19 if nb <= 8 else 16))
     ly = rf"""\version "2.24.0"
 #(set-global-staff-size {size})
 \paper {{
@@ -369,8 +379,8 @@ def staff_png(B, key, chords, loop, out, tag):
 
 def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     d = Draw(p); c = p.c
-    d.text(X0, H - 70, f"Section {sec['n']}: {sec['title']}  ·  Step {step}: hands together", "DVB", 16)
-    d.text(X0, H - 88, f"HANDS TOGETHER. Left hand: the root, down low. Right hand: the shapes from Step {step - 1}.", "DVB", 9.5, ACCENT)
+    d.title(f"Section {sec['n']}: {sec['title']}  ·  Step {step}: hands together")
+    d.text(X0, H - 88, f"HANDS TOGETHER. Left hand: the {'bass note' if any(ch['slash'] for ch in chords) else 'root'}, down low. Right hand: the shapes from Step {step - 1}.", "DVB", 9.5, ACCENT)
     d.text(X0, H - 102, f"Roman numerals show which step of the {key.tonic.name} scale each chord is built on. Uppercase is major, lowercase is minor.", "DV", 9, MUTED)
     img = ImageReader(png); iw, ih = img.getSize()
     dw = W - 2 * X0; dh = dw * ih / iw
@@ -407,8 +417,15 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     for ch in chords:
         if ch["sym"] not in [u["sym"] for u in uniq]: uniq.append(ch)
     notes = []
-    if all(ch["deg"] is not None for ch in uniq):
+    if all(ch["in_key"] for ch in uniq):
         notes.append(f"Every chord here is built from notes of the {key.name} scale.")
+    else:
+        out = [u for u in uniq if not u["in_key"]]
+        notes.append(("Borrowed colors: " + ", ".join(u["name"] for u in out) + (" use" if len(out) > 1 else " uses")
+                      + f" a note from outside the {key.name} scale. Find that note and listen for the new color it brings."))
+    sl = [u for u in uniq if u["slash"]]
+    if sl:
+        notes.append(f"{sl[0]['name']} is a slash chord: the right hand plays {sl[0]['name'].split('/')[0]} while the left hand plays {sl[0]['lh'].name}, not the root.")
     sevs = [u for u in uniq if u["sev"] is not None]
     if sevs:
         names = " and ".join([", ".join(u["name"] for u in sevs[:-1]), sevs[-1]["name"]]) if len(sevs) > 1 else sevs[0]["name"]
@@ -438,8 +455,8 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
         y -= 3
     y -= 24
     d.text(X0, y, "Try it", "DVB", 11.5)
-    steps = ["1.  Left hand alone: play the roots in order and say the chord names.",
-             f"2.  Hands together, slowly: left hand on the root, right hand on the shape from Step {step - 1}.",
+    steps = ["1.  Left hand alone: play the bass notes in order and say the chord names.",
+             f"2.  Hands together, slowly: left hand on the bass note, right hand on the shape from Step {step - 1}.",
              "3.  Play it again and listen to one color at a time: "
              + ", then ".join(f"the {VOICES[v][3]} line" for v in range(3) if any(v in ch["slots"] for ch in chords)) + "."]
     y -= 4
@@ -482,7 +499,9 @@ def page_add_seventh(p, B, key, sevs, num, lh_tip=""):
     gap = 14; w1 = 132; w3 = W - 2 * X0 - 2 * w1 - 2 * gap
     cardh = 140
     for ch in sevs:
-        tri_name = nice(split7(ch["sym"])[0])
+        tri_name = nice(split7(ch["sym"].split("/")[0])[0])
+        if y - cardh < 110:
+            p.footer(); y = p.header("", "From triad to 7th chord (continued)", "") + 6
         c.setFillColor(EMPTY); c.setStrokeColor(LINE); c.setLineWidth(0.8)
         c.roundRect(X0, y - cardh, W - 2 * X0, cardh, 8, fill=1, stroke=1)
         d.text(X0 + 12, y - 20, f"{tri_name}  →  {ch['name']}", "DVB", 14)
@@ -548,7 +567,8 @@ def page_fifth_optional(p, B, key, sevs, num):
     d.text(X0, y, "HANDS TOGETHER. Left hand holds the low root. Right hand plays the chord both ways. Listen.", "DVB", 9, ACCENT); y -= 14
     DARK = "#77756E"; LIGHT = "#B4B1A6"
     cardh = 98; gap = 18; kw_ = (W - 2 * X0 - 24 - gap) / 2
-    for ch in sevs:
+    more = len(sevs) > 3
+    for ch in sevs[:3]:
         c.setFillColor(EMPTY); c.setStrokeColor(LINE); c.setLineWidth(0.8)
         c.roundRect(X0, y - cardh, W - 2 * X0, cardh, 8, fill=1, stroke=1)
         d.text(X0 + 12, y - 18, ch["name"], "DVB", 13)
@@ -568,7 +588,8 @@ def page_fifth_optional(p, B, key, sevs, num):
         y -= cardh + 8
     y -= 6
     d.text(X0, y, "What to listen for", "DVB", 11.5); y -= 16
-    for t in ["Does the chord still sound complete without the 5th? Does it sound clearer, or thinner?",
+    for t in (["Try the same thing with the other 7th chords in this song."] if more else []) + [
+              "Does the chord still sound complete without the 5th? Does it sound clearer, or thinner?",
               "Try both ways in the whole song on the next pages, and in other songs you learn. Neither one is wrong. Choose with your ears.",
               "If you leave the 5th out, the other two notes keep their colors and their paths. One voice simply rests on that chord."]:
         y = p.wrap(X0 + 10, y, "•  " + t, W - 2 * X0 - 10, "DV", 9.5) - 4
@@ -588,12 +609,18 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
     """One line per 7th chord: root, 1st, 2nd, 3rd inversion, root an octave up, then back down."""
     rh3, lh3, top3, bot3 = [], [], [], []
     for idx, ch in enumerate(sevs):
-        dd = ch["deg"]
+        def stack(o):
+            r = B.Note(ch["tones"][0][0], ch["tones"][0][1], o)
+            return [r] + [B.Note(t[0], t[1], (r.dn + step) // 7) for step, t in zip((2, 4, 6), ch["tones"][1:])]
+        def up(n): return B.Note(n.letter, n.acc, n.octave + 1)
+        def position(st, i):
+            return [up(n) for n in st] if i == 4 else st[i:] + [up(n) for n in st[:i]]
         best = None
-        for r in (dd - 7, dd):
-            pen = sum(B.ledger_penalty([key.note(r + o) for o in INV7[i][0]], *B.TREBLE) for i in RUN7)
-            if best is None or pen < best[0]: best = (pen, r)
-        r = best[1]
+        for o in (3, 4):
+            st = stack(o)
+            pen = sum(B.ledger_penalty(position(st, i), *B.TREBLE) for i in RUN7)
+            if best is None or pen < best[0]: best = (pen, st)
+        st0 = best[1]
         rh, lh = [], []
         # left hand: the root in octaves, low (four-note chords in both hands sound muddy)
         low = B.Note(ch["root"].letter, ch["root"].acc, 2); high = B.Note(ch["root"].letter, ch["root"].acc, 3)
@@ -605,14 +632,14 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
             inv_m = f'\\small "{lab}"'
             top3.append(((f'\\markup \\column {{ \\line {{ \\bold "{B.ly_markup_text(ch["name"])}" \\hspace #0.6 "({ch["roman"]})" }} {inv_m} }}'
                           if n == 0 else f'\\markup \\column {{ \\transparent \\bold "X" {inv_m} }}'), dur)); bot3.append((None, dur))
-            rh.append(B.ly_chord([key.note(r + o) for o in offs], frh, dur))
+            rh.append(B.ly_chord(position(st0, inv), frh, dur))
             lh.append(B.ly_chord([low, high], [5, 1], dur))
         last = idx == len(sevs) - 1
         end = ' \\bar "|."' if last else ' \\bar "||"'
         rh3.append(" ".join(rh) + end + ("" if last else " \\break")); lh3.append(" ".join(lh) + end)
     score = B.ly_staff(key, " ".join(rh3), " ".join(lh3), top3, bot3)
     doc = rf"""\version "2.24.0"
-#(set-global-staff-size 18)
+#(set-global-staff-size {18 if len(sevs) <= 5 else 15.5})
 \paper {{
   #(set-paper-size "letter")
   top-margin = 12\mm bottom-margin = 10\mm left-margin = 16\mm right-margin = 16\mm
