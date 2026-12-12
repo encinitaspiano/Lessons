@@ -490,18 +490,19 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
         dd = ch["deg"]
         best = None
         for r in (dd - 7, dd):
-            pen = sum(B.ledger_penalty([key.note(r + o) for o in INV7[i][0]], *B.TREBLE)
-                      + B.ledger_penalty([key.note(r - 14 + o) for o in INV7[i][0]], *B.BASS) for i in RUN7)
+            pen = sum(B.ledger_penalty([key.note(r + o) for o in INV7[i][0]], *B.TREBLE) for i in RUN7)
             if best is None or pen < best[0]: best = (pen, r)
         r = best[1]
         rh, lh = [], []
+        # left hand: the root in octaves, low (four-note chords in both hands sound muddy)
+        low = B.Note(ch["root"].letter, ch["root"].acc, 2); high = B.Note(ch["root"].letter, ch["root"].acc, 3)
         for n, inv in enumerate(RUN7):
             offs, frh, flh, lab = INV7[inv]
             dur = "1" if n == len(RUN7) - 1 else "2"
             lbl = f'\\markup {{ \\bold "{B.ly_markup_text(ch["name"])}" \\hspace #0.6 "({ch["roman"]})" }}' if n == 0 else None
             top3.append((lbl, dur)); bot3.append((f'\\markup \\small "{lab}"', dur))
             rh.append(B.ly_chord([key.note(r + o) for o in offs], frh, dur))
-            lh.append(B.ly_chord([key.note(r - 14 + o) for o in offs], flh, dur))
+            lh.append(B.ly_chord([low, high], [5, 1], dur))
         last = idx == len(sevs) - 1
         end = ' \\bar "|."' if last else ' \\bar "||"'
         rh3.append(" ".join(rh) + end + ("" if last else " \\break")); lh3.append(" ".join(lh) + end)
@@ -528,7 +529,8 @@ def seventh_runs_pdf(B, key, sevs, num, year, out):
 """
     doc += B.ly_heading(num, "7th chord inversion runs",
                         "HANDS TOGETHER. A 7th chord has four notes, so it has four positions: root, 1st, 2nd and 3rd inversion. "
-                        "Climb through all four to the root an octave higher, then come back down. Fingering is to the left of each note.")
+                        "The right hand climbs through all four to the root an octave higher, then comes back down. The left hand "
+                        "plays the root in octaves under every chord. Fingering is to the left of each note.")
     doc += score
     base = os.path.join(out, "seventh_runs"); open(base + ".ly", "w").write(doc)
     subprocess.run(["lilypond", "-s", "-o", base, base + ".ly"], check=True)
