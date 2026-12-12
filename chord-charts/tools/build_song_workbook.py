@@ -17,6 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor, white
 from pypdf import PdfReader, PdfWriter
+import section_pages as sp
 
 pdfmetrics.registerFont(TTFont("DV", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("DVB", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
@@ -47,6 +48,7 @@ class Pages:
         self.c = canvas.Canvas(path, pagesize=letter)
         self.c.setTitle(cfg["song"] + " - Chord Journey"); self.c.setAuthor("Rod Contreras Piano Studio")
         self.year = cfg.get("year", 2026)
+        self.n = 0   # pages finished so far
 
     def text(self, x, y, s, font="DV", size=10, color=INK, anchor="l"):
         c = self.c; c.setFont(font, size); c.setFillColor(color)
@@ -68,7 +70,7 @@ class Pages:
         c = self.c; c.setStrokeColor(FAINT); c.setLineWidth(0.6); c.line(X0, 36, W - X0, 36)
         self.text(W / 2, 24, f"© {self.year} Rod Contreras Piano Studio · All rights reserved", "DV", 8.5, MUTED, "c")
         self.text(W / 2, 13, "For more info visit www.encinitaspiano.com", "DV", 8.5, MUTED, "c")
-        c.showPage()
+        c.showPage(); self.n += 1
 
     def keyboard(self, x, y, w, rh, lh, lo="C2", hi="E5"):
         """Small keyboard. RH notes in voice colors (bottom→top), LH note in gray."""
@@ -123,7 +125,7 @@ def page_inventory(p, cfg, num):
         p.text(bx + 12, by + 12, f"Found in: {where}", "DV", 8, MUTED)
     y = y - 3 * bh - 2 * gap - 22
     if cfg.get("sevenths"):
-        p.text(X0, y, "What about Dm7, Em7 and G7?", "DVB", 9.5)
+        p.text(X0, y, "7th chords in this song", "DVB", 9.5)
         p.wrap(X0, y - 13, cfg["sevenths"], W - 2 * X0, "DV", 9, MUTED)
     p.footer()
 
@@ -192,7 +194,7 @@ def page_song_map_key(p, cfg, num):
     bb.legend(p.c, X0, y + 2, 24, bb.odd_meters([r["bars"] for r in cfg["song_map"]])); y -= 26
     y = map_rows(p, cfg, y, True) - 8
     if cfg.get("sevenths"):
-        p.text(X0, y, "About the 7ths", "DVB", 10)
+        p.text(X0, y, "7th chords in this song", "DVB", 10)
         p.wrap(X0, y - 14, cfg["sevenths"], W - 2 * X0, "DV", 8.5, MUTED)
     p.footer()
 
@@ -202,7 +204,8 @@ def page_sections_intro(p, cfg, num):
                  "Instead of learning the whole song at once, learn it in short sections. In each one the right hand "
                  "stays close to home: shared notes stay put and the other notes move by the smallest step. Every "
                  "section has two pages. The first page is RIGHT HAND ONLY (Steps 1 and 2). The second page is HANDS "
-                 "TOGETHER (Step 3): the left hand adds the root of each chord down low.")
+                 "TOGETHER (Step 3): the left hand adds the root of each chord down low."
+                 + (" In a 7th chord the right hand plays only the 3rd and the 7th." if any(sp.is7(c["chord"]) for s in cfg["sections"] for c in s["progression"]) else ""))
     for s in cfg["sections"]:
         n = s["n"]; bh = 74
         p.c.setFillColor(HexColor(SEC_TINT[n])); p.c.setStrokeColor(HexColor(SEC_EDGE[n])); p.c.setLineWidth(1)
@@ -211,12 +214,12 @@ def page_sections_intro(p, cfg, num):
         p.text(W - X0 - 14, y - 22, s["where"], "DV", 9, MUTED, "r")
         chs = [c["chord"] for c in s["progression"]]
         p.text(X0 + 14, y - 42, "   ".join(chs) + ("   (back to " + chs[0] + ")" if s.get("loop") else ""), "DVB", 11)
-        p.text(X0 + 14, y - 56, "   ".join(roman(c, cfg) for c in chs), "DV", 9, MUTED)
+        p.text(X0 + 14, y - 56, "   ".join(rn(c, cfg) for c in chs), "DV", 9, MUTED)
         p.wrap(X0 + 14, y - 68, s["note"], W - 2 * X0 - 28, "DV", 8.5, INK)
         y -= bh + 9
     y -= 6
     p.text(X0, y, "How to practice each section", "DVB", 10); y -= 15
-    for i, t in enumerate(["Step 1, right hand only: play each chord in root position (fingers 1-3-5) and say its name.",
+    for i, t in enumerate(["Step 1, right hand only: play each chord in root position and say its name (triads 1-3-5, 7th chords 1-2-3-5).",
                            "Step 2, right hand only: play the voice-leading shapes with the circled fingers. These are the shapes you use in the song.",
                            "Step 3, hands together: add the left-hand root under each right-hand shape.",
                            "Play the section with the recording. The song map on the page before this one shows how many beats each chord lasts.",
@@ -233,17 +236,23 @@ def page_together(p, cfg, num):
     bw = bb.fit_bw([r["bars"] for r in rows_all], W - 2 * X0, 30)
 
     def chips(y):
-        # voicing key: one chip per chord, right-hand notes bottom to top
-        x = X0
-        for item in cfg["chords_in_song"]:
-            ch = item["chord"]; strong, tint, dark = bb.colors(ch)
-            notes = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
-            wch = 78
-            p.c.setFillColor(tint); p.c.roundRect(x, y - 18, wch, 18, 4, fill=1, stroke=0)
-            p.c.setFillColor(strong); p.c.roundRect(x, y - 18, 26, 18, 4, fill=1, stroke=0)
-            p.text(x + 13, y - 12.5, ch, "DVB", 8.5, white, "c")
-            p.text(x + 31, y - 12.5, notes, "DVB", 8, dark)
-            x += wch + 7.2
+        # voicing key: one chip per chord shape used in the sections, right-hand notes bottom to top
+        seen, x = [], X0
+        for sec in cfg["sections"]:
+            for item in sec["progression"]:
+                k = (item["chord"], tuple(item["rh"]))
+                if k in seen: continue
+                seen.append(k)
+                ch = item["chord"]; strong, tint, dark = bb.colors(ch)
+                notes = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
+                wname = max(26, p.c.stringWidth(ch, "DVB", 8.5) + 10)
+                wch = wname + p.c.stringWidth(notes, "DVB", 8) + 12
+                if x + wch > W - X0: x = X0; y -= 23
+                p.c.setFillColor(tint); p.c.roundRect(x, y - 18, wch, 18, 4, fill=1, stroke=0)
+                p.c.setFillColor(strong); p.c.roundRect(x, y - 18, wname, 18, 4, fill=1, stroke=0)
+                p.text(x + wname / 2, y - 12.5, ch, "DVB", 8.5, white, "c")
+                p.text(x + wname + 6, y - 12.5, notes, "DVB", 8, dark)
+                x += wch + 7
         return y - 30
 
     first = True; y = None; prev = None; n = 1
@@ -316,31 +325,52 @@ def main():
                              capture_output=True, text=True).stdout.strip().splitlines()[-1])
         return
     pbase = patched_base(base, out)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cjbase", pbase); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+    key = B.Key(cfg["key"], cfg.get("mode", "major"))
 
-    def run(sub, c):
-        d = os.path.join(out, sub); os.makedirs(d, exist_ok=True)
-        jp = os.path.join(d, "config.json"); json.dump(c, open(jp, "w"))
-        return subprocess.run([sys.executable, pbase, jp, d], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
+    # key pages (scale, triads, inversion runs) come from the skill's script
+    d = os.path.join(out, "whole"); os.makedirs(d, exist_ok=True)
+    jp = os.path.join(d, "config.json")
+    json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year") if k in cfg}, loop=False, progression=cfg["chords_in_song"]), open(jp, "w"))
+    whole = subprocess.run([sys.executable, pbase, jp, d], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-    common = {k: cfg[k] for k in ("song", "key", "mode", "year") if k in cfg}
-    whole = run("whole", dict(common, loop=False, progression=cfg["chords_in_song"]))
-    secs = [run(f"section{s['n']}", dict(common, loop=s.get("loop", False), progression=s["progression"],
-                                          page_title=f"Section {s['n']}: {s['title']}"))
-            for s in cfg["sections"]]
+    # analyse every section; collect the 7th chords (first voicing of each)
+    secs, sevs = [], []
+    for s in cfg["sections"]:
+        chords = sp.assign_slots([sp.analyse(B, key, it) for it in s["progression"]])
+        secs.append((s, chords))
+        for ch in chords:
+            if ch["sev"] is not None and ch["sym"] not in [x["sym"] for x in sevs]: sevs.append(ch)
+    sevs.sort(key=lambda ch: ch["deg"] if ch["deg"] is not None else 9)
 
+    nums = iter(range(4, 20))
     extra = os.path.join(out, "extra.pdf"); p = Pages(extra, cfg)
-    page_inventory(p, cfg, "4"); page_song_map_key(p, cfg, "5"); page_sections_intro(p, cfg, "6"); page_together(p, cfg, "7")
+    order = []                     # ("extra", page index) or ("file", path)
+    def add(fn, *a):
+        start = p.n; fn(*a); order.extend(("extra", i) for i in range(start, p.n))
+    add(page_inventory, p, cfg, str(next(nums)))
+    if sevs:
+        add(sp.page_add_seventh, p, B, key, sevs, str(next(nums)))
+        order.append(("file", sp.seventh_runs_pdf(B, key, [c for c in sevs if c["deg"] is not None], next(nums), p.year, out)))
+    add(page_song_map_key, p, cfg, str(next(nums)))
+    add(page_sections_intro, p, cfg, str(next(nums)))
+    for s, chords in secs:
+        loop = s.get("loop", False)
+        add(sp.page_right_hand, p, B, key, s, chords, loop, cfg["song"])
+        png = sp.staff_png(B, key, chords, loop, out, f"staff{s['n']}")
+        add(sp.page_hands_together, p, B, key, s, chords, loop, cfg["song"], png)
+    add(page_together, p, cfg, str(next(nums)))
     p.c.save()
     ex = PdfReader(extra)
 
     w = PdfWriter()
     wr = PdfReader(whole)
     for i in (0, 1): w.add_page(wr.pages[i])           # key: scale, triads, inversion runs
-    for i in range(3): w.add_page(ex.pages[i])         # chords, song map, sections
-    for f in secs:
-        r = PdfReader(f)
-        w.add_page(r.pages[2]); w.add_page(r.pages[3])  # grid + harmonic analysis
-    for i in range(3, len(ex.pages)): w.add_page(ex.pages[i])   # put it together: the whole song
+    for kind, v in order:
+        if kind == "extra": w.add_page(ex.pages[v])
+        else:
+            for pg in PdfReader(v).pages: w.add_page(pg)
     w.add_metadata({"/Title": f"{cfg['song']} - Chord Journey Workbook (Full Song)", "/Author": "Rod Contreras Piano Studio"})
     final = os.path.join(out, f"{cfg['song']} - Chord Journey Workbook (Full Song).pdf")
     w.write(final); print(final)

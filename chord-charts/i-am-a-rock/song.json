@@ -96,7 +96,7 @@
    "lh_finger": 1
   }
  ],
- "sevenths": "The songbook writes Dm7, Em7 and G7 in places. When you see them, play the plain Dm, Em and G shapes you learned here. The 7th is a color you can add later.",
+ "sevenths": "Dm7, Em7 and G7 are 7th chords. Left hand plays the root. Right hand plays only the 3rd and the 7th, with no 5th.",
  "form": [
   "Intro",
   "Verse 1 + Turnaround",
@@ -433,16 +433,14 @@
      "lh_finger": 4
     },
     {
-     "chord": "G",
+     "chord": "G7",
      "rh": [
-      "G4",
-      "B4",
-      "D5"
+      "F4",
+      "B4"
      ],
      "rh_fingers": [
       1,
-      3,
-      5
+      4
      ],
      "lh": "G2",
      "lh_finger": 1
@@ -469,7 +467,7 @@
    "title": "Rocking back and forth",
    "where": "Verse line 3",
    "loop": false,
-   "note": "After C, Dm and Em rock back and forth, two beats each. Line 4 starts on Dm.",
+   "note": "After C, Dm7 and Em7 rock back and forth, two beats each. Line 4 starts on Dm.",
    "progression": [
     {
      "chord": "C",
@@ -487,60 +485,52 @@
      "lh_finger": 5
     },
     {
-     "chord": "Dm",
+     "chord": "Dm7",
      "rh": [
       "F4",
-      "A4",
-      "D5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "D2",
      "lh_finger": 4
     },
     {
-     "chord": "Em",
+     "chord": "Em7",
      "rh": [
       "G4",
-      "B4",
-      "E5"
+      "D5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "E2",
      "lh_finger": 3
     },
     {
-     "chord": "Dm",
+     "chord": "Dm7",
      "rh": [
       "F4",
-      "A4",
-      "D5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "D2",
      "lh_finger": 4
     },
     {
-     "chord": "Em",
+     "chord": "Em7",
      "rh": [
       "G4",
-      "B4",
-      "E5"
+      "D5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "E2",
@@ -553,7 +543,7 @@
    "title": "I am a rock",
    "where": "Verse line 4",
    "loop": false,
-   "note": "Chords change every two beats here, so the hand has to stay close. It lands on G and leads to C.",
+   "note": "Chords change every two beats here, so the hand has to stay close. It lands on G7, which leads to C.",
    "progression": [
     {
      "chord": "Dm",
@@ -646,16 +636,14 @@
      "lh_finger": 2
     },
     {
-     "chord": "G",
+     "chord": "G7",
      "rh": [
-      "G4",
-      "B4",
-      "D5"
+      "F4",
+      "B4"
      ],
      "rh_fingers": [
       1,
-      3,
-      5
+      4
      ],
      "lh": "G2",
      "lh_finger": 1
@@ -706,7 +694,7 @@
    "title": "The ending",
    "where": "After verse 4",
    "loop": false,
-   "note": "Dm to G to C twice. The last C has E on top for a warm finish.",
+   "note": "Dm7 to G7 to C, twice. In G7 the F falls to E and the B rises to C.",
    "progression": [
     {
      "chord": "C",
@@ -724,31 +712,27 @@
      "lh_finger": 5
     },
     {
-     "chord": "Dm",
+     "chord": "Dm7",
      "rh": [
       "F4",
-      "A4",
-      "D5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "D2",
      "lh_finger": 4
     },
     {
-     "chord": "G",
+     "chord": "G7",
      "rh": [
-      "G4",
-      "B4",
-      "D5"
+      "F4",
+      "B4"
      ],
      "rh_fingers": [
       1,
-      3,
-      5
+      4
      ],
      "lh": "G2",
      "lh_finger": 1
@@ -756,44 +740,40 @@
     {
      "chord": "C",
      "rh": [
+      "E4",
       "G4",
-      "C5",
-      "E5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      3,
+      2,
       5
      ],
      "lh": "C2",
      "lh_finger": 5
     },
     {
-     "chord": "Dm",
+     "chord": "Dm7",
      "rh": [
       "F4",
-      "A4",
-      "D5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      2,
       5
      ],
      "lh": "D2",
      "lh_finger": 4
     },
     {
-     "chord": "G",
+     "chord": "G7",
      "rh": [
-      "G4",
-      "B4",
-      "D5"
+      "F4",
+      "B4"
      ],
      "rh_fingers": [
       1,
-      3,
-      5
+      4
      ],
      "lh": "G2",
      "lh_finger": 1
@@ -801,13 +781,13 @@
     {
      "chord": "C",
      "rh": [
+      "E4",
       "G4",
-      "C5",
-      "E5"
+      "C5"
      ],
      "rh_fingers": [
       1,
-      3,
+      2,
       5
      ],
      "lh": "C2",
@@ -882,11 +862,10 @@
    "rows": [
     6,
     7
-   ],
-   "note": "last C: G C E, with E on top"
+   ]
   }
  ],
  "left_hand_tip": "Your left hand stays in one place for the whole song: finger 5 on low C, 4 on D, 3 on E, 2 on F and thumb on G. For Am, reach the thumb up one key to A.",
  "beat_map_subtitle": "Paul Simon \u00b7 Key of C \u00b7 Slowly \u00b7 from the Simon and Garfunkel's Greatest Hits songbook",
- "beat_map_footnote": "Dm7, Em7 and G7: play the plain Dm, Em and G shapes. The 7th is a color you can add later."
+ "beat_map_footnote": "Dm7, Em7 and G7 are 7th chords: left hand on the root, right hand on the 3rd and 7th."
 }
