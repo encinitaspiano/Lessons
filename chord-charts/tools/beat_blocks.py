@@ -189,5 +189,21 @@ def build_beat_map(cfg, out):
     footer(); c.save()
 
 
+def from_song(cfg):
+    """Turn a full-song workbook file (song.json) into a beat map, so both always agree."""
+    parts, n = [], 1
+    for part in cfg["full_song"]:
+        rows = []
+        for i in part["rows"]:
+            row = []
+            for bar in cfg["song_map"][i]["bars"]:
+                row.append({"n": n, "segs": bar}); n += 1
+            rows.append(row)
+        parts.append({"name": part["label"], "rows": rows})
+    return {"title": cfg["song"] + " · Complete Beat Map", "subtitle": cfg.get("beat_map_subtitle", ""),
+            "footnote": cfg.get("beat_map_footnote", ""), "parts": parts}
+
+
 if __name__ == "__main__":
-    build_beat_map(json.load(open(sys.argv[1])), sys.argv[2])
+    cfg = json.load(open(sys.argv[1]))
+    build_beat_map(from_song(cfg) if "full_song" in cfg else cfg, sys.argv[2])
