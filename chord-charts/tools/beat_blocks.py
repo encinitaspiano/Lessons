@@ -29,7 +29,7 @@ ROOT_COLORS = {
     "A": ("#0E8A8A", "#D5F0F0", "#085C5C"),
     "B": ("#5A5A55", "#E6E5E0", "#3A3A36"),
 }
-BLOCK_H = 34
+BLOCK_H = 32
 BAR_GAP = 9
 
 
@@ -48,6 +48,7 @@ def row_width(bars, bw):
 
 def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
     """Draw one row of bars with its top edge at y. bars: list of [[chord, beats], ...].
+    Each bar starts with a thick marker and has its number above, one block per beat.
     mode "answer" fills chords in; mode "blank" leaves every block empty for students.
     Returns the last chord (so the next row knows what is being held)."""
     numbers = numbers or [None] * len(bars)
@@ -55,16 +56,18 @@ def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
     for bar, num in zip(bars, numbers):
         beats = bar_beats(bar)
         if num is not None:
-            c.setFont("DV", 7); c.setFillColor(MUTED); c.drawString(x + 1, y - 9, str(num))
+            c.setFont("DVB", 7.5); c.setFillColor(MUTED); c.drawString(x + 1, y - 9, str(num))
         if beats != 4:
             lab = f"{beats}/4"
             c.setFillColor(ODD); c.roundRect(x + beats * bw - 24, y - 11, 22, 10, 3, fill=1, stroke=0)
             c.setFont("DVB", 7); c.setFillColor(white); c.drawCentredString(x + beats * bw - 13, y - 8.6, lab)
+        # thick marker at the start of the bar
+        c.setFillColor(INK); c.roundRect(x - 1.5, top - BLOCK_H, 3, BLOCK_H, 1.2, fill=1, stroke=0)
         k = 0
         for ch, b in bar:
             strong, tint, dark = colors(ch)
             for j in range(b):
-                bx = x + k * bw + 1.2; w = bw - 2.4
+                bx = x + k * bw + (3.2 if k == 0 else 1.2); w = bw - (4.4 if k == 0 else 2.4)
                 change = (j == 0 and ch != prev)
                 if mode == "blank":
                     c.setFillColor(white); c.setStrokeColor(LINE); c.setLineWidth(0.8)
@@ -76,19 +79,19 @@ def draw_row(c, x, y, bars, bw, prev=None, numbers=None, mode="answer"):
                 else:
                     c.setFillColor(tint); c.roundRect(bx, top - BLOCK_H, w, BLOCK_H, 4, fill=1, stroke=0)
                     num_col = dark
-                if change and mode != "blank":
-                    fs = 9 if len(ch) <= 2 else 7.2
-                    while c.stringWidth(ch, "DVB", fs) > w - 2: fs -= 0.4
-                    c.setFont("DVB", fs); c.setFillColor(white); c.drawCentredString(bx + w / 2, top - 13, ch)
+                if mode != "blank" and (change or k == 0):
+                    # chord name: bold white on a change, dimmed at a bar start while holding
+                    fs = min(12, BLOCK_H * 0.36)
+                    while c.stringWidth(ch, "DVB", fs) > w - 3: fs -= 0.4
+                    c.setFont("DVB", fs); c.setFillColor(white if change else dark)
+                    if not change: c.setFillAlpha(0.45)
+                    c.drawCentredString(bx + w / 2, top - BLOCK_H * 0.46, ch)
+                    c.setFillAlpha(1)
                 cnt = str(k + 1)
-                c.setFont("DVB" if k == 0 else "DV", 9.5 if k == 0 else 8.5); c.setFillColor(num_col)
-                c.drawCentredString(bx + w / 2, top - BLOCK_H + 6, cnt)
+                c.setFont("DVB" if k == 0 else "DV", 8.5 if k == 0 else 7.5); c.setFillColor(num_col)
+                c.drawCentredString(bx + w / 2, top - BLOCK_H + 4.5, cnt)
                 k += 1
             prev = ch
-        # bar line after the bar
-        c.setStrokeColor(INK); c.setLineWidth(1)
-        bl = x + beats * bw + BAR_GAP / 2
-        c.line(bl, top - BLOCK_H - 2, bl, top + 2)
         x += beats * bw + BAR_GAP
     return prev
 
@@ -101,7 +104,7 @@ def legend(c, x, y, bw):
     """A small key: one change block, one held block, an odd-length badge."""
     s, t, d = colors("C")
     c.setFillColor(s); c.roundRect(x, y - 16, bw, 18, 3, fill=1, stroke=0)
-    c.setFont("DVB", 7); c.setFillColor(white); c.drawString(x + 3, y - 6, "C")
+    c.setFont("DVB", 9); c.setFillColor(white); c.drawCentredString(x + bw / 2, y - 10.5, "C")
     c.setFont("DV", 8.5); c.setFillColor(INK); c.drawString(x + bw + 6, y - 11, "chord changes on this beat")
     x2 = x + bw + 136
     c.setFillColor(t); c.roundRect(x2, y - 16, bw, 18, 3, fill=1, stroke=0)

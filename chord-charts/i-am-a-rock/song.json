@@ -816,5 +816,75 @@
     }
    ]
   }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Turnaround",
+   "rows": [
+    5
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Turnaround",
+   "rows": [
+    5
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Turnaround",
+   "rows": [
+    5
+   ]
+  },
+  {
+   "label": "Verse 4",
+   "rows": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Ending",
+   "rows": [
+    6,
+    7
+   ],
+   "note": "last C: G C E, with E on top"
+  }
  ]
 }

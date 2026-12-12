@@ -221,43 +221,50 @@ def page_sections_intro(p, cfg, num):
 
 
 def page_together(p, cfg, num):
-    y = p.header(num, "Put it together: the whole song",
-                 "Every line with the right-hand voicing from its section. Each box is one bar. Play intro, then "
-                 "verse and turnaround three times, then verse 4 and the ending. Top, middle and bottom notes are in the voice colors.")
-    ptr = {s["n"]: 0 for s in cfg["sections"]}
-    prog = {s["n"]: s["progression"] for s in cfg["sections"]}
-    last = None
-    lblw = 92; area = W - 2 * X0 - lblw
-    maxbars = max(len(r["bars"]) for r in cfg["song_map"])
-    bw = area / maxbars; rh = 60
-    for row in cfg["song_map"]:
-        s = row["section"]
-        p.c.setFillColor(HexColor(SEC_TINT[s])); p.c.rect(X0, y - rh, W - 2 * X0, rh, fill=1, stroke=0)
-        p.c.setFillColor(HexColor(SEC_EDGE[s])); p.c.rect(X0, y - rh, 3, rh, fill=1, stroke=0)
-        p.text(X0 + 10, y - 15, row["part"], "DVB", 9)
-        p.text(X0 + 10, y - 27, f"Section {s}", "DV", 7.5, HexColor(SEC_EDGE[s]))
-        bx = X0 + lblw
-        for bar in row["bars"]:
-            p.c.setStrokeColor(LINE); p.c.setLineWidth(0.6); p.c.line(bx, y - rh + 4, bx, y - 4)
-            sub = bw / len(bar)
-            for i, (ch, b) in enumerate(bar):
-                cx = bx + 4 + i * sub
-                if ch == last:
-                    p.text(cx, y - 15, "%", "DV", 9, MUTED); continue
-                pr = prog[s]; v = pr[ptr[s] % len(pr)]; ptr[s] += 1; last = ch
-                p.text(cx, y - 15, ch, "DVB", 9.5)
-                notes = sorted(v["rh"], key=midi)
-                for k, n in enumerate(reversed(notes)):
-                    p.text(cx, y - 27 - k * 9, n[:-1], "DVB", 7.5, VOICE[2 - k])
-                p.text(cx + 11, y - 36, f"LH {v['lh'][:-1]}", "DV", 6, MUTED)
-            bx += bw
-        y -= rh + 4
-    y -= 6
-    p.text(X0, y, "Before you play it through", "DVB", 10); y -= 14
-    for t in ["Join the sections two at a time (1 into 2, 2 into 3, and so on) before playing everything.",
-              "% means keep holding the same chord. Use your song map for the beats.",
-              "When it feels easy, play along with the recording all the way through."]:
-        y = p.wrap(X0 + 10, y, "•  " + t, W - 2 * X0 - 10, "DV", 8.5) - 2
+    """Final pages: the entire song as beat blocks, bar by bar, color-coded by chord."""
+    import beat_blocks as bb
+    fs = cfg["full_song"]
+    rows_all = [cfg["song_map"][i] for part in fs for i in part["rows"]]
+    maxb = max(sum(bb.bar_beats(b) for b in r["bars"]) for r in rows_all)
+    maxn = max(len(r["bars"]) for r in rows_all)
+    bw = min(30, (W - 2 * X0 - bb.BAR_GAP * (maxn - 1)) / maxb)
+
+    def chips(y):
+        # voicing key: one chip per chord, right-hand notes bottom to top
+        x = X0
+        for item in cfg["chords_in_song"]:
+            ch = item["chord"]; strong, tint, dark = bb.colors(ch)
+            notes = " ".join(n[:-1] for n in sorted(item["rh"], key=midi))
+            wch = 78
+            p.c.setFillColor(tint); p.c.roundRect(x, y - 18, wch, 18, 4, fill=1, stroke=0)
+            p.c.setFillColor(strong); p.c.roundRect(x, y - 18, 26, 18, 4, fill=1, stroke=0)
+            p.text(x + 13, y - 12.5, ch, "DVB", 8.5, white, "c")
+            p.text(x + 31, y - 12.5, notes, "DVB", 8, dark)
+            x += wch + 7.2
+        return y - 30
+
+    first = True; y = None; prev = None; n = 1
+    for part in fs:
+        need = 22 + (bb.ROW_H + 2) * len(part["rows"])
+        if y is None or y - need < 48:
+            if y is not None: p.footer()
+            if first:
+                y = p.header(num, "Put it together: the whole song",
+                             "The entire song, bar by bar. Every block is one beat and the number is the count. A solid "
+                             "block is a chord change, and lighter blocks mean keep holding. The thick line marks beat 1. "
+                             "Right-hand notes for each chord (bottom to top):")
+                y = chips(y + 2); first = False
+            else:
+                y = p.header("", f"{cfg['song']}: the whole song (continued)", "") + 10
+        p.text(X0, y - 10, " ".join(part["label"].upper()), "DVB", 8.5, MUTED)
+        if part.get("note"):
+            p.text(X0 + p.c.stringWidth(" ".join(part["label"].upper()), "DVB", 8.5) + 12, y - 10, part["note"], "DV", 7.5, MUTED)
+        y -= 16
+        for i in part["rows"]:
+            bars = cfg["song_map"][i]["bars"]
+            prev = bb.draw_row(p.c, X0, y, bars, bw, prev, list(range(n, n + len(bars))))
+            n += len(bars); y -= bb.ROW_H + 2
+        y -= 6
     p.footer()
 
 
@@ -293,7 +300,7 @@ def main():
     for f in secs:
         r = PdfReader(f)
         w.add_page(r.pages[2]); w.add_page(r.pages[3])  # grid + harmonic analysis
-    w.add_page(ex.pages[4])                             # put it together
+    for i in range(4, len(ex.pages)): w.add_page(ex.pages[i])   # put it together: the whole song
     w.add_metadata({"/Title": f"{cfg['song']} - Chord Journey Workbook (Full Song)", "/Author": "Rod Contreras Piano Studio"})
     final = os.path.join(out, f"{cfg['song']} - Chord Journey Workbook (Full Song).pdf")
     w.write(final); print(final)
