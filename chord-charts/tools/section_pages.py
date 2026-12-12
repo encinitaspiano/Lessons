@@ -335,13 +335,16 @@ def voice_grid(p, B, key, seq, cols, colx, CW, ncol, loop, P2, cap=27):
 
 
 # ---------------------------------------------------------------- section page B (hands together)
+METER = [4]   # beats per bar of the song (set by the builder)
+
 def staff_png(B, key, chords, loop, out, tag):
     rh, lh, top, bot = [], [], [], []
-    def rhc(ch): return B.ly_chord(ch["rh"], ch["fingers"], "1", [VOICES[s][0] for s in ch["slots"]])
-    def lhc(ch): return f"<{ch['lh'].ly}-{ch['lh_finger']}>1" if ch.get("lh_finger") else f"<{ch['lh'].ly}>1"
+    D = "2." if METER[0] == 3 else "1"; TS = "3/4" if METER[0] == 3 else "4/4"
+    def rhc(ch): return B.ly_chord(ch["rh"], ch["fingers"], D, [VOICES[s][0] for s in ch["slots"]])
+    def lhc(ch): return f"<{ch['lh'].ly}-{ch['lh_finger']}>{D}" if ch.get("lh_finger") else f"<{ch['lh'].ly}>{D}"
     for ch in chords:
         rh.append(rhc(ch)); lh.append(lhc(ch))
-        top.append((f'\\markup \\bold "{B.ly_markup_text(ch["name"])}"', "1")); bot.append((f'\\markup \\bold "{ch["roman"]}"', "1"))
+        top.append((f'\\markup \\bold "{B.ly_markup_text(ch["name"])}"', D)); bot.append((f'\\markup \\bold "{ch["roman"]}"', D))
     if loop:
         f = chords[0]
         rh_s = "\\repeat volta 2 { " + " ".join(rh) + " } " + rhc(f) + ' \\bar "|."'
@@ -361,8 +364,8 @@ def staff_png(B, key, chords, loop, out, tag):
 \score {{ <<
   \new Lyrics {B.lyr(top)}
   \new PianoStaff <<
-    \new Staff {{ \clef treble {key.ly} \time 4/4 \set fingeringOrientations = #'(left) {rh_s} }}
-    \new Staff {{ \clef bass {key.ly} \time 4/4 \set fingeringOrientations = #'(left) {lh_s} }}
+    \new Staff {{ \clef treble {key.ly} \time {TS} \set fingeringOrientations = #'(left) {rh_s} }}
+    \new Staff {{ \clef bass {key.ly} \time {TS} \set fingeringOrientations = #'(left) {lh_s} }}
   >>
   \new Lyrics {B.lyr(bot)}
 >>
@@ -427,6 +430,10 @@ def page_hands_together(p, B, key, sec, chords, loop, song, png, step=3):
     if sl:
         notes.append(f"{sl[0]['name']} is a slash chord: the right hand plays {sl[0]['name'].split('/')[0]} while the left hand plays {sl[0]['lh'].name}, not the root.")
     sevs = [u for u in uniq if u["sev"] is not None]
+    slash7 = [u for u in sevs if u["slash"]]
+    sevs = [u for u in sevs if not u["slash"]]
+    for u in slash7:
+        notes.append(f"{u['name']} is a 7th chord with {u['lh'].name} in the left hand instead of the root, so the right hand keeps the root: three voices, and no note of the chord goes missing.")
     if sevs:
         names = " and ".join([", ".join(u["name"] for u in sevs[:-1]), sevs[-1]["name"]]) if len(sevs) > 1 else sevs[0]["name"]
         notes.append(f"{names} {'are 7th chords' if len(sevs) > 1 else 'is a 7th chord'}. The left hand has the root, so the right hand "
