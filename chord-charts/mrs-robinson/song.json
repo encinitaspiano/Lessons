@@ -1,0 +1,958 @@
+{
+ "song": "Mrs. Robinson",
+ "key": "Bb",
+ "mode": "major",
+ "year": 2026,
+ "source": "Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "romans": {
+  "Bb": "I",
+  "Eb": "IV",
+  "Gm": "vi",
+  "F7": "V7",
+  "Cm": "ii",
+  "G": "VI",
+  "G7": "VI7",
+  "C7": "II7"
+ },
+ "chords_in_song": [
+  {
+   "chord": "Bb",
+   "rh": [
+    "F4",
+    "Bb4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "Bb2",
+   "lh_finger": 1,
+   "roman": "I"
+  },
+  {
+   "chord": "Eb",
+   "rh": [
+    "G4",
+    "Bb4",
+    "Eb5"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "Eb2",
+   "lh_finger": 5,
+   "roman": "IV"
+  },
+  {
+   "chord": "Gm",
+   "rh": [
+    "G4",
+    "Bb4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 3,
+   "roman": "vi"
+  },
+  {
+   "chord": "F7",
+   "rh": [
+    "A4",
+    "C5",
+    "Eb5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "F2",
+   "lh_finger": 4,
+   "roman": "V7"
+  },
+  {
+   "chord": "Cm",
+   "rh": [
+    "G4",
+    "C5",
+    "Eb5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "C2",
+   "lh_finger": 2,
+   "roman": "ii"
+  },
+  {
+   "chord": "G",
+   "rh": [
+    "G4",
+    "B4",
+    "D5"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "G1",
+   "lh_finger": 5,
+   "roman": "VI"
+  },
+  {
+   "chord": "G7",
+   "rh": [
+    "D4",
+    "F4",
+    "B4"
+   ],
+   "rh_fingers": [
+    1,
+    2,
+    5
+   ],
+   "lh": "G2",
+   "lh_finger": 4,
+   "roman": "VI7"
+  },
+  {
+   "chord": "C7",
+   "rh": [
+    "E4",
+    "G4",
+    "Bb4"
+   ],
+   "rh_fingers": [
+    1,
+    3,
+    5
+   ],
+   "lh": "C3",
+   "lh_finger": 1,
+   "roman": "II7"
+  }
+ ],
+ "sevenths": "F7, G7 and C7 are 7th chords. Left hand plays the root. Right hand plays the 3rd, 5th and 7th, with no root. The book writes C9 for two bars of the verse and G7add6 on the very last chord. Here they are shown as plain C7 and G7 so the right hand keeps three voices.",
+ "left_hand_tip": "Left hand plays one low note per chord. Where a section fits under one hand position, the fingers are shown. Where no finger is shown the hand has to move: keep it close and use what is comfortable.",
+ "form": [
+  "Intro",
+  "Chorus",
+  "Verse 1",
+  "Chorus",
+  "Verse 2",
+  "Chorus",
+  "Verse 3",
+  "Chorus"
+ ],
+ "song_map": [
+  {
+   "part": "Intro",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ]
+   ],
+   "note": "no chord symbols in the book here; these follow the bass line"
+  },
+  {
+   "part": "Chorus, first half",
+   "section": 1,
+   "bars": [
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Chorus, second half",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Verse, first half",
+   "section": 3,
+   "bars": [
+    [
+     [
+      "G7",
+      4
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ],
+    [
+     [
+      "C7",
+      4
+     ]
+    ],
+    [
+     [
+      "C7",
+      4
+     ]
+    ],
+    [
+     [
+      "C7",
+      4
+     ]
+    ],
+    [
+     [
+      "C7",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ]
+   ],
+   "note": "five bars of G7, then four of C7"
+  },
+  {
+   "part": "Verse, second half",
+   "section": 4,
+   "bars": [
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ],
+    [
+     [
+      "F7",
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "part": "Last chorus, second half",
+   "section": 2,
+   "bars": [
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Bb",
+      4
+     ]
+    ],
+    [
+     [
+      "Gm",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Eb",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "Cm",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G",
+      4
+     ]
+    ],
+    [
+     [
+      "G7",
+      4
+     ]
+    ]
+   ],
+   "note": "hold the last chord"
+  }
+ ],
+ "full_song": [
+  {
+   "label": "Intro",
+   "rows": [
+    0
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse 1",
+   "rows": [
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "rows": [
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    2
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "rows": [
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Chorus",
+   "rows": [
+    1,
+    5
+   ],
+   "note": "ends on a held G7"
+  }
+ ],
+ "beat_map_subtitle": "Every block is one beat. A solid block is a chord change. Chords and bars follow the Simon and Garfunkel's Greatest Hits piano-vocal book.",
+ "beat_map_footnote": "",
+ "sections": [
+  {
+   "n": 1,
+   "title": "The chorus, first half",
+   "where": "First 8 bars of every chorus, and the intro",
+   "loop": false,
+   "note": "Bb and its relative minor Gm trade places, then Eb and F7 (the IV and V7) set up the second half.",
+   "progression": [
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Gm",
+     "rh": [
+      "G4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "vi"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Gm",
+     "rh": [
+      "G4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "vi"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "IV"
+    },
+    {
+     "chord": "F7",
+     "rh": [
+      "A4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 4,
+     "roman": "V7"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The chorus, second half",
+   "where": "Last 12 bars of every chorus",
+   "loop": false,
+   "note": "It starts the same, but Eb falls to Cm and then lands on G major, a chord from outside the key. That surprise G is the doorway to the verse.",
+   "progression": [
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb1",
+     "lh_finger": 3,
+     "roman": "I"
+    },
+    {
+     "chord": "Gm",
+     "rh": [
+      "G4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G1",
+     "lh_finger": 5,
+     "roman": "vi"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 1,
+     "roman": "IV"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "G4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C2",
+     "lh_finger": 2,
+     "roman": "ii"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G1",
+     "lh_finger": 5,
+     "roman": "VI"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The verse: a chain of 7ths",
+   "where": "First half of every verse",
+   "loop": false,
+   "note": "G7 pulls to C7, C7 pulls to F7, and F7 pulls home to Bb. Each chord is the V7 of the next one.",
+   "progression": [
+    {
+     "chord": "G7",
+     "rh": [
+      "D4",
+      "F4",
+      "B4"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 4,
+     "roman": "VI7"
+    },
+    {
+     "chord": "C7",
+     "rh": [
+      "E4",
+      "G4",
+      "Bb4"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "II7"
+    },
+    {
+     "chord": "F7",
+     "rh": [
+      "Eb4",
+      "A4",
+      "C5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 5,
+     "roman": "V7"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 2,
+     "roman": "I"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The verse, second half",
+   "where": "Second half of every verse",
+   "loop": false,
+   "note": "Eb and Cm again, the surprise G again, and then F7 leads back into the chorus.",
+   "progression": [
+    {
+     "chord": "Bb",
+     "rh": [
+      "F4",
+      "Bb4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    },
+    {
+     "chord": "Eb",
+     "rh": [
+      "G4",
+      "Bb4",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      2,
+      5
+     ],
+     "lh": "Eb2",
+     "lh_finger": 5,
+     "roman": "IV"
+    },
+    {
+     "chord": "Cm",
+     "rh": [
+      "G4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "C3",
+     "lh_finger": 1,
+     "roman": "ii"
+    },
+    {
+     "chord": "G",
+     "rh": [
+      "G4",
+      "B4",
+      "D5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "G2",
+     "lh_finger": 3,
+     "roman": "VI"
+    },
+    {
+     "chord": "F7",
+     "rh": [
+      "A4",
+      "C5",
+      "Eb5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "F2",
+     "lh_finger": 4,
+     "roman": "V7"
+    },
+    {
+     "chord": "Bb",
+     "rh": [
+      "Bb4",
+      "D5",
+      "F5"
+     ],
+     "rh_fingers": [
+      1,
+      3,
+      5
+     ],
+     "lh": "Bb2",
+     "lh_finger": 1,
+     "roman": "I"
+    }
+   ]
+  }
+ ]
+}
