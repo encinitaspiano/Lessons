@@ -140,8 +140,14 @@ def page_inventory(p, cfg, num):
         p.text(bx + 12, by + bh - 24, nm, "DVB", 18)
         p.text(bx + 12 + p.c.stringWidth(nm, "DVB", 18) + 8, by + bh - 24, f"{roman(ch, cfg)}  ·  {quality_word(ch)}", "DVB", 11, ACCENT)
         names = " ".join(sp.nice(n[:-1]) for n in sorted(item["rh"], key=midi))
-        p.text(bx + 12, by + bh - 42, f"Right hand: {names}   fingers {'-'.join(map(str, item['rh_fingers']))}", "DV", 8.5)
-        p.text(bx + 12, by + bh - 54, f"Left hand: low {sp.nice(item['lh'][:-1])}" + (f"   finger {item['lh_finger']}" if item.get("lh_finger") else ""), "DV", 8.5)
+        uses = [(s_["n"], q) for s_ in cfg["sections"] for q in s_["progression"] if q["chord"] == ch]
+        many_rh = len({tuple(q["rh"]) for _, q in uses}) > 1
+        many_lh = len({(q["lh"], q.get("lh_finger")) for _, q in uses}) > 1
+        first_sec = next((n_ for n_, q in uses if q["rh"] == item["rh"]), None)
+        p.text(bx + 12, by + bh - 42, f"Right hand: {names}   fingers {'-'.join(map(str, item['rh_fingers']))}"
+               + (f"  (Section {first_sec} shape)" if many_rh and first_sec else ""), "DV", 8.5)
+        p.text(bx + 12, by + bh - 54, f"Left hand: low {sp.nice(item['lh'][:-1])}"
+               + ("   finger: see each section" if many_lh else f"   finger {item['lh_finger']}" if item.get("lh_finger") else ""), "DV", 8.5)
         lo = "C2" if midi(item["lh"]) >= midi("C2") else "C1"
         hi = "E5" if max(midi(n) for n in item["rh"]) <= midi("E5") else "C6"
         p.keyboard(bx + 12, by + 26, bw - 24, item["rh"], item["lh"], lo, hi)
@@ -395,6 +401,7 @@ def main():
     json.dump(dict({k: cfg[k] for k in ("song", "key", "mode", "year", "scale_fingering") if k in cfg}, loop=False, progression=key_page_chords(cfg, B, key)), open(jp, "w"))
     whole = subprocess.run([sys.executable, pbase, jp, d], check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
+    sp.METER[0] = 3 if all(sum(b for _, b in bar) == 3 for r in cfg["song_map"] for bar in r["bars"]) else 4
     # analyse every section; collect the 7th chords (first voicing of each)
     secs, sevs = [], []
     for s in cfg["sections"]:

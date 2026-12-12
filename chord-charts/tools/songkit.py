@@ -73,6 +73,11 @@ def candidates(sym):
     """Every close three-note right-hand position of the chord between C4 and A5."""
     t = tones(sym)
     use = t[1:] if len(t) == 4 else t          # 7th chords: 3rd, 5th, 7th
+    if len(t) == 4 and "/" in sym:             # 7th chord over another chord tone: the right hand keeps the root instead
+        b = sym.split("/")[1]
+        pcs = lambda n: (NAT[n[0]] + n[1:].count("#") - n[1:].count("b")) % 12
+        if pcs(b) != pcs(t[0]) and any(pcs(b) == pcs(x) for x in t):
+            use = [x for x in t if pcs(x) != pcs(b)]
     out = []
     for rot in range(3):
         order = use[rot:] + use[:rot]
@@ -185,6 +190,9 @@ def compile_spec(S):
         notes7 = (", ".join(sev[:-1]) + " and " + sev[-1] if len(sev) > 1 else sev[0]) + \
                  (" are 7th chords." if len(sev) > 1 else " is a 7th chord.") + \
                  " Left hand plays the root. Right hand plays the 3rd, 5th and 7th, with no root."
+    s7 = [c for c in sev if split(c)[2]]
+    if s7:
+        notes7 += f" In {s7[0]} the left hand takes the note after the slash, so the right hand keeps the root."
     if slash:
         notes7 += (" " if notes7 else "") + "A chord written like " + slash[0] + " means: play the chord before the slash, with the note after the slash in the left hand."
     if S.get("extra_note"): notes7 += (" " if notes7 else "") + S["extra_note"]
