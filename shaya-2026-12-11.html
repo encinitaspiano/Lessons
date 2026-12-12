@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Shaya - Lesson Challenge - 2026-12-11</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Shaya&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Friday, December 11, 2026</p>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> We started a Chord Journey with I Am a Rock - the scale builds the chords, and optimized voice leading moves them smoothly. See below for how it works!</li>
+      <li><b>C major triads:</b> Play the triad on every note of the C major scale, up and back down (C, Dm, Em, F, G, Am, B dim). Keep them up out of the muddy low register.</li>
+      <li><b>I Am a Rock, chord path:</b> C (1st inversion) to D minor (1st inversion) to G (root) to F (root) and back to C. Left hand plays the root of each chord.</li>
+      <li><b>I Am a Rock, harmonic rhythm:</b> Using the arrangement on your iPad, listen and figure out how many beats or measures each chord lasts. Try writing it out yourself, like C C F.</li>
+      <li><b>Bach Minuet:</b> Start at the downbeat of measure 5, not the beginning. Find the weakest spot and micro-practice it with Seed, Sprout and Bloom - three pennies, three clean times.</li>
+      <li><b>Bach Minuet, right hand:</b> Measure 5 to the downbeat of 8 with the metronome at quarter note 62, counting every sixteenth (1 e and a 2...), three times.</li>
+      <li><b>Bach Minuet, hands together:</b> Two measures plus the downbeat at a time, three times without the metronome, then three times with it on the slow eighth-note pulse (about 72-75). Add measures 7-8, then put together all of measures 1-8.</li>
+      <li><b>Bach every day:</b> 10 minutes of Bach every day between now and next Friday. Count out loud, and don&#x27;t let the speed monkey rush you.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Chord Journey</span><span class="lang">English (Rod&#x27;s term)</span>
+      <div>Rod&#x27;s name for the path from a scale, to the triads built on that scale, to the chords of a real song played with smooth voice leading. The hidden architecture of the scale builds the chords.</div></div>
+    <div class="term"><span class="tname">Triad</span><span class="lang">English (from Greek/Latin &#x27;trias&#x27;, a group of three)</span>
+      <div>A three-note chord built in stacked thirds: root, third and fifth.</div></div>
+    <div class="term"><span class="tname">Diatonic</span><span class="lang">English (from Greek &#x27;diatonikos&#x27;, through the tones)</span>
+      <div>Using only the notes of the scale you are in. The diatonic triads of C major use only white keys.</div></div>
+    <div class="term"><span class="tname">Chord numbers (1, 2, 4, 5)</span><span class="lang">English</span>
+      <div>Chords are numbered by the scale note they are built on. In C major: 1 = C major, 2 = D minor, 3 = E minor, 4 = F major, 5 = G major, 6 = A minor, 7 = B diminished. Often written in Roman numerals (I, ii, iii, IV, V, vi, vii).</div></div>
+    <div class="term"><span class="tname">Major / Minor / Diminished</span><span class="lang">English (from Latin: greater / lesser / made smaller)</span>
+      <div>The three kinds of triads you find in a major scale. Major sounds bright, minor sounds darker, diminished sounds tense.</div></div>
+    <div class="term"><span class="tname">Root position</span><span class="lang">English</span>
+      <div>A chord with its root (letter name) on the bottom, like G-B-D for G major.</div></div>
+    <div class="term"><span class="tname">First inversion</span><span class="lang">English</span>
+      <div>A chord with its third on the bottom, like E-G-C for C major or F-A-D for D minor.</div></div>
+    <div class="term"><span class="tname">Inversion</span><span class="lang">English (from Latin &#x27;invertere&#x27;, to turn over)</span>
+      <div>Rearranging the notes of a chord so a different note is on the bottom.</div></div>
+    <div class="term"><span class="tname">Optimized voice leading</span><span class="lang">English</span>
+      <div>Choosing the inversion of each chord so your fingers move as little as possible from one chord to the next - smooth steps instead of big jumps.</div></div>
+    <div class="term"><span class="tname">Common tone</span><span class="lang">English</span>
+      <div>A note that two chords share. D is the common tone between D minor (D-F-A) and G major (G-B-D), so it can stay put.</div></div>
+    <div class="term"><span class="tname">Parallel motion</span><span class="lang">English</span>
+      <div>When all the notes of a chord move the same direction by the same amount, like C first inversion stepping up to D minor first inversion.</div></div>
+    <div class="term"><span class="tname">Harmonic rhythm</span><span class="lang">English</span>
+      <div>How often the chords change - how many beats or measures each chord lasts.</div></div>
+    <div class="term"><span class="tname">Register</span><span class="lang">English</span>
+      <div>How high or low on the piano you are playing. Triads played too low sound muddy.</div></div>
+    <div class="term"><span class="tname">Ottava (8va)</span><span class="lang">Italian</span>
+      <div>Means &quot;octave.&quot; 8va over the notes means play them an octave higher. The dotted line shows how long it lasts.</div></div>
+    <div class="term"><span class="tname">Ottava bassa (8vb)</span><span class="lang">Italian</span>
+      <div>Means &quot;low octave.&quot; 8vb under the notes means play them an octave lower, until the dotted line ends.</div></div>
+    <div class="term"><span class="tname">Minuet</span><span class="lang">French (menuet)</span>
+      <div>From &quot;menu,&quot; meaning small or delicate - an elegant dance with small steps, in 3/4 time.</div></div>
+    <div class="term"><span class="tname">Tempo</span><span class="lang">Italian</span>
+      <div>Means &quot;time.&quot; The speed of the music, measured in beats per minute (BPM).</div></div>
+    <div class="term"><span class="tname">Metronome</span><span class="lang">Greek (metron + nomos)</span>
+      <div>Means &quot;measure&quot; + &quot;rule.&quot; The clicking tool that keeps a steady beat - your scientific measuring device.</div></div>
+    <div class="term"><span class="tname">Downbeat</span><span class="lang">English</span>
+      <div>Beat 1 of a measure. Practice sections end on the next downbeat so they connect.</div></div>
+    <div class="term"><span class="tname">Sixteenth note</span><span class="lang">English</span>
+      <div>Four of them fit in one quarter-note beat. Count them 1 e and a, 2 e and a.</div></div>
+    <div class="term"><span class="tname">Phrase</span><span class="lang">English (from Greek &#x27;phrasis&#x27;, a way of speaking)</span>
+      <div>A musical sentence. Measure 5 of the Minuet begins a new phrase.</div></div>
+    <div class="term"><span class="tname">Micro-practice</span><span class="lang">English (Rod&#x27;s term)</span>
+      <div>Finding the weakest spot and practicing just that tiny section until it is solid.</div></div>
+    <div class="term"><span class="tname">Seed, Sprout and Bloom</span><span class="lang">English (Rod&#x27;s term)</span>
+      <div>Three clean times in a row through a tricky spot, moving one penny (or Lego) over each time.</div></div>
+    <div class="term"><span class="sym">&#9675;</span><span class="tname">C, D, E, F, G, A, B (naturals)</span><span class="lang">English</span>
+      <div>The white-key notes of the C major scale - every triad in today&#x27;s Chord Journey uses only these.</div>
+      <span class="cs"><b>Color-shape:</b> Circles in each letter&#x27;s color: C red, D orange, E yellow, F green, G blue, A purple, B pink.</span></div>
+  </div>
+
+  <h3>1. The Chord Journey: from scale to chords</h3>
+  <p>We started a new adventure I&#x27;m calling a Chord Journey, using I Am a Rock. The idea is to see the hidden architecture of music: the scale builds the chords, and the song is made from those chords.</p>
+  <p>First you played the C major scale, then played a triad on every note of the scale, up and back down. If you cover the scale from the octave up through the fifth above, you have every triad - it&#x27;s still the same collection of notes. I asked you to move the left hand up an octave, because chords played that low sound muddy. The low end of the piano is the power area; keep triads up out of the mud.</p>
+  <p>Going down, the pattern is: 7 is B diminished, 6 is A minor, 5 is G major, 4 is F major, 3 is E minor, 2 is D minor, and 1 is C major. You started to call the 6 chord B minor - remember, it&#x27;s A minor, and B is the diminished one.</p>
+  <ul>
+    <li>Major chords in a major scale: 1, 4, 5 (C, F, G)</li>
+    <li>Minor chords: 2, 3, 6 (D minor, E minor, A minor)</li>
+    <li>Diminished: 7 (B diminished)</li>
+    <li>Hardcore option: play every one of these triads in every inversion, using the same fingering logic each time, so you really know them</li>
+  </ul>
+
+  <h3>2. I Am a Rock: 1-2-5-4 and optimized voice leading</h3>
+  <p>The progression for I Am a Rock goes 1-2-5-4: C major, D minor, G major, F major, then back to C. The starred triads on your chart are the ones in the song. The song also uses A minor, the 6 chord.</p>
+  <p>First you played the four chords in root position. That works, but it jumps around. The true secret sauce is optimized voice leading: picking the inversion that moves your hand the least.</p>
+  <p>Start on C major in first inversion - thumb on E, 2 on G, 5 on C. The smoothest way to D minor is not to jump to root position; just move everything up in parallel to D minor in first inversion (F-A-D). From there, G major in root position (G-B-D) is right next door - and D is the common tone shared by D minor and G major, so it can stay. Then F major just drops down a whole step to root position (F-A-C), and you flow back to C.</p>
+  <p>Notice that C to D minor shares no notes, and G to F shares no notes - so it isn&#x27;t all common tones. But there is a lot of parallel motion, and that&#x27;s what makes it flow.</p>
+  <div class="note">Path: C (E-G-C) -&gt; D minor (F-A-D) -&gt; G (G-B-D) -&gt; F (F-A-C) -&gt; back to C (E-G-C). The left hand plays the root of each chord underneath.</div>
+
+  <h3>3. Reading 8va and 8vb</h3>
+  <p>On the chord grid you saw 8vb. 8va (ottava) means play an octave higher; 8vb (ottava bassa) means play an octave lower. It can be a little confusing: you play the right hand as written and it looks like you&#x27;re going up, but where 8vb appears underneath you actually continue down. When the dotted line stops, you&#x27;re back to playing as written, which lands you back where you started.</p>
+  <p>Because of how these four chords fit together, you sometimes have to break the voice leading to move to a lower spot. That&#x27;s fine - just do it the same way in every set, so the pattern stays consistent.</p>
+
+  <h3>4. Harmonic rhythm: hearing when the chord moves</h3>
+  <p>I asked you what harmonic rhythm means. It&#x27;s not the rhythm of the melody - it&#x27;s how often the chords change. How many beats or measures does each chord last? Some chords in this song last less than four beats.</p>
+  <p>I sent the simpler arrangement to your iPad. The verse, chorus and ending are laid out there. Your challenge is to figure out the harmonic rhythm yourself, by ear - write out the chord for each measure, like C, C, F. If a chord seems shorter than four beats, mark it. This is how you develop the ability to hear when the chord is moving.</p>
+
+  <h3>5. Bach Minuet: start where it&#x27;s weakest</h3>
+  <p>Bach is the ultimate humbling machine. If you haven&#x27;t had much time to practice, it can feel like you&#x27;re seeing it for the first time - and that&#x27;s okay. Really.</p>
+  <p>Instead of starting from the beginning, we started at the downbeat of measure 5, the beginning of a new phrase, right hand alone. The tricky rhythm is the sixteenths: 1 e and a 2, 1 e and a 2. It sneaks up on you because it comes right as you start a new line. In measure 7, after the F you cross over with finger 2 and come right back - describe that to your musical brain as you play it.</p>
+  <p>Two habits to build: avoid always starting at the same spot, and once you&#x27;re in a later section (like measures 5 to 8), identify the weakest part and micro-practice just that.</p>
+
+  <h3>6. Seed, Sprout and Bloom with the metronome</h3>
+  <p>When you find a tricky part, grab three pennies, three Legos, three anything. Each clean time, move one over: seed, sprout, bloom. The goal is to get it into your body.</p>
+  <p>We set the metronome to quarter note 62, counting all the sixteenths out loud. At first you were falling a little behind it, then you got it three times. Then we played measure 5 to the downbeat of 8, three times with the metronome.</p>
+  <p>I call this paying your dues. Think of the old toll booth: you can&#x27;t get through without paying. In Bach, you pay your dues in the hard part, and then everything else starts to blossom. Play with passion, love and honesty - and honesty means being humble enough to admit where your weak spot is. Security and confidence lead to creativity, but you have to build them first.</p>
+
+  <h3>7. Hands together, the speed monkey, and giving yourself grace</h3>
+  <p>Next step: bring in the left hand. With Bach, work in small landscapes - two to four measures max - with the metronome. The metronome is a scientific tool: it tells you the exact speed you can process. Quarter note at 62, not 63, not 59.</p>
+  <p>When you played hands together without the metronome, you were about 10 clicks slower than the right hand alone. So give yourself grace by slowing down. I&#x27;d rather you anticipate - &#x27;here it comes&#x27; - pause, and hit the right note.</p>
+  <p>We set the eighth note at 75 (not the quarter). That makes the quarter note about 37 or 38 - roughly half the speed of your right hand alone. Could you hear the speed monkey kicking and screaming? He tricks you into believing slow is wrong. It&#x27;s a lie. When you went for it hands together, you thought you had all the time in the world - then suddenly there was no time at all.</p>
+  <p>So we started at the downbeat of measure 6 without the metronome, three times, and you naturally slowed down to what you needed. Then three times with the metronome. Then measures 5 and 6 to the downbeat of 7 - and you had it. That only took about four minutes.</p>
+  <div class="note">Why count out loud? Counting gives your body a constant grid. Every count registers an action or a non-action - even the moments when nothing is played or only one hand plays. That builds the music deeper than you consciously notice.</div>
+
+  <h3>8. Repetition becomes music</h3>
+  <p>You said it perfectly - it&#x27;s like learning lines in acting. Until you know them, you&#x27;re tense; once you know them, you&#x27;re free to be creative. And the only way there is repetition.</p>
+  <p>The mind is tenaciously anti-repetition, but when you loop something, it becomes music. The notes on the page don&#x27;t change - see the beauty, wonder and curiosity in them. Your challenge: 10 minutes of Bach every day between now and next Friday. Learn two measures at a time hands together with the metronome, aim to add measures 7 and 8, and then put the first eight measures together as a whole.</p>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> triad, diatonic, root position, first inversion, inversion, optimized voice leading, common tone, parallel motion, harmonic rhythm, register, 8va, 8vb, ottava, minuet, tempo, metronome, downbeat, sixteenth note, phrase, micro-practice, seed, sprout, bloom, speed monkey<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Shaya";
+var LESSON_DATE = "2026-12-11";
+var LESSON_LABEL = "Friday, December 11, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "In C major, which chord is the 2 chord?",
+  "o": [
+   "D minor",
+   "D major",
+   "E minor",
+   "G major"
+  ],
+  "a": 0,
+  "e": "Build a triad on the second note of the C major scale, D, using only white keys: D-F-A. That's D minor."
+ },
+ {
+  "q": "Which triad in C major is diminished?",
+  "o": [
+   "B diminished (the 7 chord)",
+   "A diminished (the 6 chord)",
+   "E diminished (the 3 chord)",
+   "D diminished (the 2 chord)"
+  ],
+  "a": 0,
+  "e": "Only the 7 chord, B-D-F, is diminished. The 6 chord is A minor - that's the one you almost called B minor."
+ },
+ {
+  "q": "The I Am a Rock progression is 1-2-5-4. In C major, which chords are those?",
+  "o": [
+   "C major, D minor, G major, F major",
+   "C major, D minor, F major, G major",
+   "C major, E minor, G major, F major",
+   "C major, D major, G major, F major"
+  ],
+  "a": 0,
+  "e": "1 = C, 2 = D minor, 5 = G, 4 = F - in that order."
+ },
+ {
+  "q": "In the voice-leading path, C major starts in first inversion. Which notes are those, from the bottom up?",
+  "o": [
+   "E - G - C",
+   "C - E - G",
+   "G - C - E",
+   "E - C - G"
+  ],
+  "a": 0,
+  "e": "First inversion puts the third (E) on the bottom: thumb on E, 2 on G, 5 on C."
+ },
+ {
+  "q": "From C major in first inversion, what is the smoothest way to get to D minor?",
+  "o": [
+   "Move everything up a step to D minor in first inversion",
+   "Jump down to D minor in root position",
+   "Jump up to D minor in second inversion",
+   "Keep the E and move only the top note"
+  ],
+  "a": 0,
+  "e": "E-G-C steps up in parallel to F-A-D. No jump needed."
+ },
+ {
+  "q": "What is the name for choosing chord inversions so your hand moves as little as possible from chord to chord?",
+  "o": [
+   "Optimized voice leading",
+   "Harmonic rhythm",
+   "Parallel octaves",
+   "Ottava bassa"
+  ],
+  "a": 0,
+  "e": "Optimized voice leading - the secret sauce of the Chord Journey."
+ },
+ {
+  "q": "Which note do D minor (D-F-A) and G major (G-B-D) share - the common tone that can stay put?",
+  "o": [
+   "D",
+   "F",
+   "A",
+   "G"
+  ],
+  "a": 0,
+  "e": "D is in both chords. In the path F-A-D to G-B-D, the D stays and the other two notes step up."
+ },
+ {
+  "q": "In the path, how do you get from G major (G-B-D) to F major?",
+  "o": [
+   "Every note drops down a whole step to F-A-C",
+   "Every note jumps up to A-C-F",
+   "Keep G and B, move only the D",
+   "Jump down an octave to F-A-C"
+  ],
+  "a": 0,
+  "e": "G-B-D slides down a whole step to F-A-C - all parallel motion, no shared notes."
+ },
+ {
+  "q": "Why did Rod ask you to move your triads up an octave instead of playing them low?",
+  "o": [
+   "Triads played that low sound muddy",
+   "Low notes are harder to reach with the thumb",
+   "Low triads always sound out of tune",
+   "The low keys are only for the right hand"
+  ],
+  "a": 0,
+  "e": "The low end is the power area of the piano. Stacked triads down there turn to mud, so keep them higher and let the left hand play the root."
+ },
+ {
+  "q": "You see 8vb under some notes. What do you do?",
+  "o": [
+   "Play them one octave lower until the dotted line ends",
+   "Play them one octave higher until the dotted line ends",
+   "Play them eight times",
+   "Play them eight beats long"
+  ],
+  "a": 0,
+  "e": "8vb means one octave lower; 8va means one octave higher. The dotted line shows how far it lasts."
+ },
+ {
+  "q": "What is the Italian term behind the markings 8va and 8vb?",
+  "o": [
+   "Ottava",
+   "Tempo",
+   "Legato",
+   "Fermata"
+  ],
+  "a": 0,
+  "e": "Ottava means octave. 8vb is ottava bassa - the low octave."
+ },
+ {
+  "q": "What does harmonic rhythm mean?",
+  "o": [
+   "How often the chords change",
+   "The rhythm of the melody notes",
+   "How loudly the chords are played",
+   "The speed of the metronome"
+  ],
+  "a": 0,
+  "e": "Harmonic rhythm is how long each chord lasts before the next one - beats or measures per chord."
+ },
+ {
+  "q": "In the Bach Minuet, once you are working on a later section, what did Rod ask you to do first?",
+  "o": [
+   "Find the weakest part and micro-practice just that spot",
+   "Always restart from measure 1",
+   "Play the whole piece faster to warm up",
+   "Practice only the left hand for a week"
+  ],
+  "a": 0,
+  "e": "Avoid always starting at the same spot. Find the weakest part and micro-practice it - that's paying your dues."
+ },
+ {
+  "q": "The metronome is set to the eighth note at 75. About what is the quarter note?",
+  "o": [
+   "About 37 or 38",
+   "About 150",
+   "About 75",
+   "About 62"
+  ],
+  "a": 0,
+  "e": "Two eighths fit in one quarter, so the quarter is half of 75 - roughly 37 or 38. About half the speed of the right hand alone at 62."
+ },
+ {
+  "q": "Why count the sixteenths out loud while playing hands together?",
+  "o": [
+   "It gives your body a steady grid, even for moments when nothing is played",
+   "It lets you skip the metronome for good",
+   "It makes the speed monkey play faster",
+   "It replaces learning the finger numbers"
+  ],
+  "a": 0,
+  "e": "Counting gives a constant grid. Every count registers an action or a non-action, which builds the music deeper than you consciously notice."
+ }
+];
+
+var WRITTEN = [
+ "Explain optimized voice leading as if you were teaching a friend. Use the I Am a Rock path (C, D minor, G, F) and describe how your hand moves compared with playing every chord in root position.",
+ "What is harmonic rhythm? Describe how you plan to figure out the harmonic rhythm of I Am a Rock by ear, and what you'll listen for to know the chord is changing.",
+ "Rod compared Bach practice to paying a toll. In your own words, what does 'paying your dues' mean in practice, and why does it make the rest of the piece blossom?",
+ "Describe what happened when you went hands together with the eighth note at 75. What was the speed monkey telling you, and why did starting at measure 6 without the metronome help?",
+ "You compared learning music to learning lines for acting. How do security and confidence lead to creativity - in acting and at the piano?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+</body>
+</html>
