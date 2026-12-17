@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Curtis - Lesson Challenge - 2026-12-16</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Curtis&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Wednesday, December 16, 2026</p>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> The clamshell! It is the third and the seventh of a chord, and those two notes alone tell you what kind of seventh chord you have. See below for the three kinds and where Guaraldi uses them.</li>
+      <li><b>New this week:</b> Seed, Sprout and Bloom. Take two measures and a downbeat and play it three times in a row, more expressive each time. See below for how to bring it into your practice!</li>
+      <li><b>O Tannenbaum, straight then swing:</b> Keep the first part straight, counting 1 and 2 and 3 and (it is in 3/4, not 4/4). Save the swing for where Guaraldi breaks into it.</li>
+      <li><b>O Tannenbaum, measures 5 to 7:</b> Measure 5 to the downbeat of 7. Seed, sprout and bloom without the metronome, then three more with the quarter note at 62. Then the next two measures, then join all four.</li>
+      <li><b>Clamshell hunt:</b> In measure 6 find the tritone G and D-flat, then F-sharp and C a half step lower. At the piano, play the clamshells of C7, C major 7 and C minor 7 over a low C and G.</li>
+      <li><b>Christmas Time Is Here (page 24):</b> Count 1 and 2 and 3 and out loud. Roll the left-hand tenth so the low note comes early and the top note lands with the right hand: a-1, 2, 3. Then eyes closed.</li>
+      <li><b>Pattern hunt on page 24:</b> Find the tenths in the left hand (F to A, E-flat to G), then follow the minor seventh chords as they slide down by half steps from B minor 7 flat 5.</li>
+      <li><b>Research your composers:</b> Whenever you start a piece, look up a quick summary of the composer&#x27;s life. Listen to Guaraldi&#x27;s Cast Your Fate to the Wind. I&#x27;ll send the sheet music as a possible next piece.</li>
+      <li><b>Note Rush, Level 3:</b> Three rounds each time. Name each note out loud first, then play it. Write down your times.</li>
+      <li><b>Practice goal:</b> 5 to 7 days a week, 30 to 45 minutes minimum. Keep the Christmas pieces going through next week, then bring this same process back to the Bach Partita.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Clamshell</span><span class="lang">English</span>
+      <div>The third and the seventh of a chord, played as a pair. The third and the seventh determine everything, so the clamshell alone is enough to imply the chord.</div></div>
+    <div class="term"><span class="tname">Tritone</span><span class="lang">Latin / Greek</span>
+      <div>Means &quot;three tones&quot;: an interval of three whole steps. Think triangle. It is nicknamed the devil&#x27;s interval because it is so dissonant. It is the clamshell of every dominant seventh chord.</div>
+      <span class="cs"><b>Color-shape:</b> In measure 6: G (blue circle) up to D-flat (orange down-triangle).</span></div>
+    <div class="term"><span class="tname">Dominant seventh chord</span><span class="lang">English</span>
+      <div>Written with just a 7, like C7 (C, E, G, B-flat). A major third with a minor seventh, and those two notes always form a tritone.</div></div>
+    <div class="term"><span class="tname">Major seventh chord</span><span class="lang">English</span>
+      <div>Written maj7, like C major 7 (C, E, G, B). A major third, a perfect fifth and a major seventh. Its clamshell, E and B, is a perfect fifth.</div></div>
+    <div class="term"><span class="tname">Minor seventh chord</span><span class="lang">English</span>
+      <div>Written m7, like C minor 7 (C, E-flat, G, B-flat). A minor third and a minor seventh. Its clamshell, E-flat and B-flat, is also a perfect fifth.</div></div>
+    <div class="term"><span class="tname">Extensions</span><span class="lang">English</span>
+      <div>The chord tones above the seventh: the 9, the 11 and the 13. Subtract seven to find them inside the octave: the 9 is the 2nd, the 11 is the 4th and the 13 is the 6th.</div></div>
+    <div class="term"><span class="sym">&#9839;</span><span class="tname">Sharp 11</span><span class="lang">English</span>
+      <div>The 11th raised a half step. It is a tritone above the root, just an octave higher. In E-flat the 11 is A-flat, so the sharp 11 is A natural.</div></div>
+    <div class="term"><span class="sym">&#9837;</span><span class="tname">Flat 9</span><span class="lang">English</span>
+      <div>The 9th lowered a half step. In D7 flat 9 the 9th would be E, so the flat 9 is E-flat.</div></div>
+    <div class="term"><span class="tname">Straight and swing</span><span class="lang">English</span>
+      <div>Straight eighth notes are even. Swing gives them a long-short lilt. One of Guaraldi&#x27;s signatures is to start straight and then break into swing.</div></div>
+    <div class="term"><span class="tname">Voice leading</span><span class="lang">English</span>
+      <div>Thinking of each note of a chord as a singer, and moving each singer to the next chord as smoothly as possible. Bach started it all, and Guaraldi does it too.</div></div>
+    <div class="term"><span class="tname">Tenth</span><span class="lang">English</span>
+      <div>A third plus an octave, like low F up to the A above the next F. Bach was obsessed with this interval.</div></div>
+    <div class="term"><span class="tname">Arpeggiato</span><span class="lang">Italian</span>
+      <div>Means &quot;like a harp&quot;: a rolled chord, played from the bottom note up instead of all at once. It is how we play a tenth that the hand cannot reach.</div></div>
+    <div class="term"><span class="tname">Downbeat</span><span class="lang">English</span>
+      <div>Beat 1 of a measure. A practice section ends ON a downbeat, and you stop right there.</div></div>
+    <div class="term"><span class="tname">Tempo</span><span class="lang">Italian</span>
+      <div>Means &quot;time&quot;. The speed of the beat. Today&#x27;s metronome rounds were with the quarter note at 62.</div></div>
+    <div class="term"><span class="tname">Overtone series</span><span class="lang">English</span>
+      <div>The natural spacing of sound in nature: wide at the bottom, closer together higher up. Root and fifth down low with the third up a tenth follows it.</div></div>
+  </div>
+
+  <h3>Know your composer: Vince Guaraldi</h3>
+  <p>You have been living in the Charlie Brown Christmas book, so we started with the man behind it. Whenever you learn a piece by anybody, whether it is Guaraldi, Bach or Chopin, take a minute to look up a quick summary of the composer&#x27;s life. It opens a little window.</p>
+  <p>Here is what we found. Vince Guaraldi was a San Francisco pianist, born in 1928, nicknamed Dr. Funk. He got his start playing with Cal Tjader, which is where the Latin jazz in his hands comes from. In 1962 he had a surprise hit, Cast Your Fate to the Wind, which won a Grammy. A TV producer heard it on the radio and thought, that is the sound for Charlie Brown, and that led to A Charlie Brown Christmas in 1965. He died in 1976 at just 47.</p>
+  <p>We listened to Cast Your Fate to the Wind, and you loved it. Notice what he does: it starts straight, with that Latin feel, and then he breaks into swing. That is exactly what happens in O Tannenbaum. Research leads to other avenues. This is the beauty of going deeper than just playing the song.</p>
+
+  <h3>O Tannenbaum: straight first, then swing</h3>
+  <p>You played the first page for me and it is sounding good. The one thing: the first part is straight, and you were adding swing whether you knew it or not. It is hard to play it straight! Keep those opening eighth notes even, and let the swing arrive where Guaraldi breaks into it. That contrast is one of his signature things.</p>
+
+  <h3>Measure 6 and the clamshell</h3>
+  <p>Neither of our copies has measure numbers, so we counted: the beginning of the second system is measure 5. Measure 6 has three chords written above it: A minor 7, E-flat 9 sharp 11, and D7 flat 9.</p>
+  <p>A minor 7 in root position is A, C, E, G. But look at what he actually plays: A, C and A. Just the root and the third. The seventh is implied, and the fifth is not there either.</p>
+  <p>The next symbol really should say E-flat 7, 9, sharp 11. Editors are very inconsistent in how they write these chords, and here they left out the 7. A plain E-flat 7 is E-flat, G, B-flat, D-flat. The 9 is F. The regular 11 is A-flat, so the sharp 11 is A natural, a tritone from the root. All six notes from low to high: E-flat, G, B-flat, D-flat, F, A. Guaraldi plays only four of the six, and it still sounds like the chord.</p>
+  <p>Why? Because of the clamshell: the third and the seventh. In E-flat 7 that is G and D-flat, and the interval between them is a tritone. Then those two notes slide down a half step to F-sharp and C, another tritone, and that is the third and seventh of the next chord, D7. You do not need the root and the fifth. The clamshell is enough to imply the chord, so he cuts out everything unnecessary.</p>
+  <div class="note">A dominant seventh chord has a major third and a minor seventh, and those two notes form a tritone every time. In G7 the clamshell is B and F. In C7 it is E and B-flat.</div>
+
+  <h3>The three main clamshells</h3>
+  <p>We used C because C is always friendly. Keep the root and the fifth, C and G, low in the left hand. They never change. Only the clamshell changes.</p>
+  <ul>
+    <li>C7 (dominant): E and B-flat. A tritone. That is all you need for the dominant sound.</li>
+    <li>C major 7: the B-flat rises to B natural, so the clamshell is E and B. Now it is a perfect fifth, with a beautiful resonance.</li>
+    <li>C minor 7: both notes move down a half step to E-flat and B-flat. A perfect fifth again, but now a minor third and a minor seventh.</li>
+  </ul>
+  <div class="note">Guaraldi does this right away. On beat 2 of measure 1, over G minor 7, the left hand has the root and the fifth and the right hand has the third and the seventh: a minor seventh clamshell.</div>
+
+  <h3>Seed, Sprout and Bloom</h3>
+  <p>I used to call this diamond practice, and now it lives in the garden. Choose a small section: two measures and a downbeat. We used measure 5 to the downbeat of measure 7. Play it three times in a row. The first time is the seed, the second is the sprout and the third is the bloom. Each time, see if you can be more expressive, moving out of the thinking mind and into the heart.</p>
+  <p>It is really hard to give the brain an exact beginning and an exact end. The first time, you kept going a little past the downbeat of 7. Stop right on it.</p>
+  <p>For you, the plan is two bars three times, then the next two bars three times, then join them into four. The mind will say this is going to take forever. It is faster than you think, and there is a refinement that happens when you sit in a small section. Those two measures will shimmer with clarity next to the others. This is paying your dues.</p>
+
+  <h3>Metronome rounds at 62</h3>
+  <p>After the three free rounds we did three more with the quarter note at 62. Two things came up.</p>
+  <p>First, the time signature. This arrangement is in 3/4, and you were trying to fit a four-four peg into a three-four hole. Count 1 and 2 and 3 and. Shifting between sixteenth notes and eighth notes inside that count is very advanced rhythm training, and it goes way beyond this one song.</p>
+  <p>Second, when you repeated it, you sped up. I do not think that is nerves. When we do something over and over, the brain assumes we know it, and unconsciously we speed up and sabotage the very process. The metronome keeps us honest.</p>
+  <div class="note">No rush. On the outside, do everything you can, one step at a time. On the inside, stay calm and let it unfold. Inch by inch, the mountain gets conquered.</div>
+
+  <h3>Christmas Time Is Here (page 24): what is in that first chord?</h3>
+  <p>The first chord is F, A, C, E, G. That is an F major triad, plus E, the major seventh, plus G, the ninth: F major 9, which is really F major 7 with a 9. Different publishers write it in different ways, which is part of why jazz looks so confusing.</p>
+  <p>Then we talked about voice leading. Think of the notes as four people singing. As the chord changes, most of the voices move by a step and one voice stays right where it is. And hiding inside the second chord there is a tritone: the clamshell again.</p>
+
+  <h3>Why the numbers are odd: 9, 11, 13</h3>
+  <p>Musicians are oddballs, so we like odd numbers: 1, 3, 5, 7, 9, 11, 13. It is every other white note, stacked in thirds. Play a C seventh chord in the left hand and a D minor triad in the right hand, and you are holding every extension available. The 13 is another name for the sixth, A. The 11 is the fourth. The 15 would just be C again, so 9, 11 and 13 are all the extensions there are. Spreading them out in thirds is much easier to manage than clustering every note inside one octave.</p>
+
+  <h3>Rolling the left-hand tenth</h3>
+  <p>The left hand has F up to A, and that is not a third the way it is voiced. It is a tenth. If you cannot reach it, roll it. The rule: the highest note of the left-hand roll lands together with the right hand. So the low F comes first, a little ahead, and the A arrives with the right hand on the beat. In a way, that low F lives outside the structure of time.</p>
+  <p>You do not need to scramble or rush to the A. We practiced it as a-1, 2, 3, a-1, 2, 3, and then you did it with your eyes closed. That is embodying it: going beyond the thinking mind and letting your body be the instrument.</p>
+
+  <h3>Tenths everywhere, and the chromatic slide</h3>
+  <p>F to A is a tenth. Then E-flat to G: another tenth. Back to F and A, back to E-flat and G. You noticed that every measure on the page has one. Bach was obsessed with this interval too. If you want to sound like Bach, play tenths.</p>
+  <p>Here is why it sounds so good. An F major triad down low is way too muddy. Keep the root and the fifth down low and put the third up a tenth, and it rings. That spacing is the overtone series. It is in nature.</p>
+  <p>Then look at the B minor 7 flat 5. The left hand has B and A, the root and the minor seventh. The right hand has D and A on the downbeat: D is the third, a tenth above the bass, and D to A is our perfect fifth clamshell. The one note missing, the flat five, is in the melody, completing the harmony. From there everything moves down by half steps: B, B-flat minor 7, A minor 7, A-flat minor 7, and on to G. It is just chromatic.</p>
+  <p>When you spend the time discovering the patterns behind the notes instead of memorizing the notes, the music comes alive. You have turned what was just ink on a page into a living, breathing musical being.</p>
+
+  <h3>Looking ahead</h3>
+  <p>Note Rush Level 3 is back on your list: three rounds, and name each note out loud before you play it. Your practice goal is 5 to 7 days, 30 to 45 minutes minimum.</p>
+  <p>Enjoy the Christmas pieces through next week. After that, take everything from today, the small sections, the three rounds and the patient metronome, back to the Bach Partita so we can wrap it up. It is about the process more than which song it is. And I will send you Cast Your Fate to the Wind. That would be a fun one to start. Super fun session, Curtis!</p>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> clamshell, third, seventh, tritone, perfect fifth, dominant, major seventh, minor seventh, extensions, 9, sharp 11, 13, voice leading, tenth, roll, downbeat, straight, swing, 3/4, metronome, seed, sprout, bloom, overtone series, chromatic<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Curtis";
+var LESSON_DATE = "2026-12-16";
+var LESSON_LABEL = "Wednesday, December 16, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "Which two chord tones make up the clamshell?",
+  "o": [
+   "The third and the seventh",
+   "The root and the fifth",
+   "The ninth and the thirteenth",
+   "The root and the octave"
+  ],
+  "a": 0,
+  "e": "The clamshell is the third and the seventh. Those two notes determine the kind of seventh chord."
+ },
+ {
+  "q": "In jazz, what do we call the third and seventh of a chord played as a pair?",
+  "o": [
+   "The clamshell",
+   "The downbeat",
+   "The pickup",
+   "The partita"
+  ],
+  "a": 0,
+  "e": "That pair is the clamshell, and it is enough on its own to imply the chord."
+ },
+ {
+  "q": "In a dominant seventh chord, what interval do the third and seventh form?",
+  "o": [
+   "A tritone",
+   "A perfect fifth",
+   "An octave",
+   "A tenth"
+  ],
+  "a": 0,
+  "e": "A major third with a minor seventh creates a tritone every time."
+ },
+ {
+  "q": "What is the clamshell of C7?",
+  "o": [
+   "E and B-flat",
+   "C and G",
+   "E and B natural",
+   "E-flat and B-flat"
+  ],
+  "a": 0,
+  "e": "C7 is C, E, G, B-flat. The third is E and the seventh is B-flat: a tritone."
+ },
+ {
+  "q": "You change C7 into C major 7. What happens to the clamshell?",
+  "o": [
+   "B-flat rises to B natural, making a perfect fifth with E",
+   "E drops to E-flat, making an octave",
+   "Both notes rise a whole step, making a tritone",
+   "Nothing changes, only the bass note moves"
+  ],
+  "a": 0,
+  "e": "The seventh becomes B natural. E up to B is a perfect fifth, so the tritone is gone."
+ },
+ {
+  "q": "What is the clamshell of C minor 7?",
+  "o": [
+   "E-flat and B-flat",
+   "E and B-flat",
+   "E and B natural",
+   "C and G"
+  ],
+  "a": 0,
+  "e": "Minor third and minor seventh: E-flat and B-flat, a perfect fifth."
+ },
+ {
+  "q": "Across C7, C major 7 and C minor 7, which two notes never change?",
+  "o": [
+   "The root and the fifth, C and G",
+   "The third and the seventh",
+   "The ninth and the eleventh",
+   "E and B-flat"
+  ],
+  "a": 0,
+  "e": "C and G stay put in the left hand. Only the clamshell changes."
+ },
+ {
+  "q": "What is the sharp 11 of E-flat?",
+  "o": [
+   "A natural",
+   "A-flat",
+   "F",
+   "D-flat"
+  ],
+  "a": 0,
+  "e": "The 11 is the fourth, A-flat. Raise it a half step and you get A natural, a tritone from E-flat."
+ },
+ {
+  "q": "The 13th of a C chord is the same note as which simpler scale degree?",
+  "o": [
+   "The sixth, A",
+   "The fourth, F",
+   "The second, D",
+   "The seventh, B"
+  ],
+  "a": 0,
+  "e": "Subtract seven: 13 minus 7 is 6. The 13 is A."
+ },
+ {
+  "q": "In measure 6 of O Tannenbaum, the clamshell G and D-flat moves down a half step to which two notes?",
+  "o": [
+   "F-sharp and C",
+   "F and B",
+   "A and E-flat",
+   "G and D"
+  ],
+  "a": 0,
+  "e": "F-sharp and C, another tritone: the third and seventh of D7."
+ },
+ {
+  "q": "In Seed, Sprout and Bloom, how long is the section you repeat?",
+  "o": [
+   "Two measures and a downbeat",
+   "A whole page",
+   "One beat",
+   "The entire piece from the top"
+  ],
+  "a": 0,
+  "e": "Two measures and a downbeat, like measure 5 to the downbeat of 7. Stop right on that downbeat."
+ },
+ {
+  "q": "What do we tend to do unconsciously when we repeat a passage over and over?",
+  "o": [
+   "Speed up",
+   "Slow down",
+   "Play softer",
+   "Change the key"
+  ],
+  "a": 0,
+  "e": "The brain assumes we know it, so we speed up. The metronome keeps us honest."
+ },
+ {
+  "q": "What is the time signature of this O Tannenbaum arrangement?",
+  "o": [
+   "3/4",
+   "4/4",
+   "6/8",
+   "5/4"
+  ],
+  "a": 0,
+  "e": "It is in 3/4: count 1 and 2 and 3 and."
+ },
+ {
+  "q": "When you roll a left-hand tenth, which note lands together with the right hand?",
+  "o": [
+   "The highest note of the roll",
+   "The lowest note of the roll",
+   "Neither one, both come before the beat",
+   "Whichever note you reach first"
+  ],
+  "a": 0,
+  "e": "The low note comes first, a little early, and the top note of the roll lands with the right hand."
+ },
+ {
+  "q": "Low F up to the A above the next F: what is that interval called?",
+  "o": [
+   "A tenth",
+   "A sixth",
+   "A tritone",
+   "A thirteenth"
+  ],
+  "a": 0,
+  "e": "It is a third plus an octave: a tenth. Bach loved it, and Guaraldi uses it in every measure of that page."
+ }
+];
+
+var WRITTEN = [
+ "In your own words, what is the clamshell, and why are the third and the seventh enough to imply a whole chord?",
+ "Compare the clamshells of C7, C major 7 and C minor 7. Which notes change, and what interval does each one make?",
+ "Describe Seed, Sprout and Bloom. How will you apply it to a tricky spot in the Bach Partita?",
+ "Why do we tend to speed up when we repeat a passage, and what can you do about it?",
+ "Explain how to roll a left-hand tenth you cannot reach. Where does each note fall in relation to the beat?",
+ "What did you learn about Vince Guaraldi, and how does it change the way you hear or play O Tannenbaum?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+</body>
+</html>
