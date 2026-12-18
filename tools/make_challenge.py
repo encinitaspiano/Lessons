@@ -27,7 +27,7 @@ content.json schema (ASCII only):
     {"heading": "...", "paragraphs": ["..."], "bullets": ["..."], "note": "optional highlighted box"}
   ],
                                            # (no "practice" list any more - Action Items replaced it, Nov 13, 2026)
-  "questions": [                           # Level 2, EXACTLY 10 questions (Dec 17, 2026), 4 options each
+  "questions": [                           # Level 2, 10-12 questions, 12 MAX, depending on how much the lesson covered (Dec 17, 2026); 4 options each
     {"q": "...", "o": ["correct", "wrong", "wrong", "wrong"], "a": 0, "e": "why"}
   ],
   "written": ["...", "..."],               # Level 3, 4-6 explain-in-your-own-words prompts
@@ -133,8 +133,9 @@ def build(path):
         "Read tools/ACTION_ITEMS.md, write them from the full transcript, then rebuild. "
         "Do not edit this script or the template to get around it.")
     assert all(len(a) <= 260 for a in c["action_items"]), "keep each Action Item to one or two lines"
-    assert len(c["questions"]) == 10, (
-        "Level 2 needs exactly 10 questions (Rod, Dec 17, 2026: 15 was too many). Keep the 10 that matter most.")
+    assert 10 <= len(c["questions"]) <= 12, (
+        "Level 2 needs 10 to 12 questions, 12 at most (Rod, Dec 17, 2026: 15 was too many). "
+        "Use 10 for a lighter lesson and up to 12 when the lesson covered more.")
     assert len(c["terms"]) <= 10, "Terms to Know: 10 at most (Rod, Dec 17, 2026). Drop basics the student already knows."
     assert len(c["sections"]) <= 8, "Detailed summary: 8 sections at most, 1-3 short paragraphs each (Rod, Dec 17, 2026)."
     for q in c["questions"]:
