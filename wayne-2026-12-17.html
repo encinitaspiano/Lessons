@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Wayne - Lesson Challenge - 2026-12-17</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.opt-tag { font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.detail { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; }
+.detail > h3 { margin-top: 0; }
+.finder { display: flex; gap: 6px; margin: 8px 0 10px; flex-wrap: wrap; }
+.finder input { flex: 1; min-width: 180px; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid var(--border); border-radius: 8px; }
+.mini { font: inherit; font-size: 14px; font-weight: bold; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--head); cursor: pointer; }
+.mini.big { background: var(--accent); color: #fff; font-size: 16px; padding: 10px 14px; }
+details.sec { border-top: 1px solid var(--border); }
+details.sec > summary { cursor: pointer; font-size: 18px; font-weight: bold; color: var(--head); padding: 11px 2px; list-style-position: outside; margin-left: 18px; }
+details.sec[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 6px; }
+details.sec.flash { background: var(--panel); }
+a.more { font-size: 14px; white-space: nowrap; color: var(--head); }
+mark { background: #ffe58a; color: inherit; }
+.printbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; font-size: 15px; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.55in 0.6in; }
+@media print {
+  html, body { font-size: 11.5pt; line-height: 1.38; }
+  .wrap { max-width: none; padding: 0; }
+  .screen-only, .levels, .btn, .linkbtn, #welcomeBack, #level2, #level3, #startOver, #level1 > p:first-of-type { display: none !important; }
+  .print-only { display: block; }
+  section.card { border: none; padding: 0; margin: 0; }
+  h1 { font-size: 19pt; } h2 { display: none; }
+  .sub { margin-bottom: 8pt; }
+  .actions, .terms, .detail { border: 1.2pt solid #555; border-radius: 6pt; padding: 9pt 12pt; margin: 0 0 10pt; }
+  .actions li { margin-bottom: 7pt; }
+  .terms { break-before: page; }
+  .terms .term { break-inside: avoid; padding: 5pt 0; }
+  .terms.two { columns: 2; column-gap: 22pt; } .terms.two h3, .terms.two .hint { column-span: all; }
+  .detail { break-before: page; border: none; padding: 0; }
+  body:not(.with-detail) .detail { display: none; }
+  details.sec { border: none; break-inside: avoid-page; }
+  details.sec > summary { list-style: none; margin-left: 0; padding: 8pt 0 2pt; font-size: 12.5pt; border-bottom: 0.8pt solid #777 !important; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  .note { break-inside: avoid; }
+  body.with-quiz #printQuiz { display: block; break-before: page; }
+  #printQuiz { display: none; } #printQuiz li { margin-bottom: 8pt; break-inside: avoid; } #printQuiz .o { margin-left: 14pt; }
+  footer { border-top: 0.8pt solid #777; font-size: 9pt; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Wayne&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Thursday, December 17, 2026</p>
+
+<div class="printbar screen-only"><button class="mini big" id="printBtn">Print or save as PDF</button><label><input type="checkbox" id="withDetail"> include the detailed summary</label><label><input type="checkbox" id="withQuiz"> include the quiz questions</label></div>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> Weak spot first. When you add Sergeant Metronome to an exercise, start with the trickiest measures, not the beginning. See below for how we did it on Exercise 2.</li>
+      <li><b>Finger Power page 3:</b> Exercises 1 and 2 are checked off. No need to go back and push the tempo. 70 to 75 is your range for now, and steady beats the speed monkey every time. <a class="more screen-only" href="#sec4" data-sec="sec4">more details</a></li>
+      <li><b>Finger Power page 4:</b> Exercises 3 and 4. Draw the arrows first, warm up at 70 naming the notes out loud, then try 75. Isolate any tricky measures before you play the whole exercise. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
+      <li><b>Record and send:</b> Record Exercise 3 (and then 4) with the metronome at 75 and send it to me. Listen back before you send it. The recording is your check-off.</li>
+      <li><b>Written counts:</b> Space the counts evenly under the beats, and write an X for every silent beat: below the staff for the left hand, above it for the right hand. <a class="more screen-only" href="#sec3" data-sec="sec3">more details</a></li>
+      <li><b>Colored pencils:</b> Starting on page 6 of Finger Power, draw a big circle around each note in its color, one note at a time, saying the note name as you circle it. <a class="more screen-only" href="#sec6" data-sec="sec6">more details</a></li>
+      <li><b>Hand cover:</b> A little holiday project. Build a cover for your keyboard at home that stands up by itself and hides your hands without touching your wrists. <a class="more screen-only" href="#sec7" data-sec="sec7">more details</a></li>
+      <li><b>Keep it interesting:</b> Dabble in O Holy Night, 10,000 Reasons and your color-coded major scale sheets (C, F and B-flat). Bring the arrows, X&#x27;s, counting and colors into those too.</li>
+      <li><b>Practice log:</b> Print both weeks, write in your minutes every day, and use the journal page: date, song, tricky section, the main challenge and the solution you found.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Tempo</span><span class="lang">Italian</span>
+      <div>Means &quot;time&quot;. The speed of the music in beats per minute. Your range right now is 70 to 75. You have been holding everything at 70, and today 75 was the right fit for page 3.</div></div>
+    <div class="term"><span class="tname">Time signature</span><span class="lang">English</span>
+      <div>The two numbers at the start of the music. The top number tells you how many beats are in each measure. Exercise 1 has two beats in every measure, and Exercise 2 has three.</div></div>
+    <div class="term"><span class="tname">Three-four time</span><span class="lang">English</span>
+      <div>Three beats in every measure, with the quarter note getting the beat. It can feel a little wonky because we are so used to feeling music in twos and fours. Exercise 2 on page 3 is in three-four.</div></div>
+    <div class="term"><span class="tname">Count-in</span><span class="lang">English</span>
+      <div>The beats you count out loud before you start, so you begin already inside the pulse. You count in one full measure: &quot;1, 2&quot; for Exercise 1 and &quot;1, 2, 3&quot; for Exercise 2.</div></div>
+    <div class="term"><span class="tname">Middle C position</span><span class="lang">English</span>
+      <div>The hand position for page 3 of Finger Power, with both hands meeting at middle C. From there the right hand plays C and D, and the left hand plays C and B.</div></div>
+    <div class="term"><span class="tname">Hold</span><span class="lang">English</span>
+      <div>A beat where you keep a note down, or stay silent, instead of playing something new. We mark each one with an X in the written counts, and you say it out loud: &quot;hold&quot;, or the beat numbers, like &quot;2, 3, off&quot;.</div></div>
+    <div class="term"><span class="tname">Hand-shift arrow</span><span class="lang">English</span>
+      <div>A little arrow you draw in the music wherever the notes pass from one hand to the other. It takes about a minute to add them, and Exercise 2 flowed as soon as you did.</div></div>
+    <div class="term"><span class="tname">Color-coded notes</span><span class="lang">English</span>
+      <div>Each letter name has its own color, in rainbow order starting from C. Draw a big circle around the note so you can still read the note head.</div>
+      <span class="cs"><b>Color-shape:</b> C red, D orange, E yellow, F green, G blue, A purple, B pink. A natural (white) note is a circle.</span></div>
+    <div class="term"><span class="tname">Reticular activating system</span><span class="lang">English</span>
+      <div>The filter in your brain that decides what is worth noticing. When you write something down, like an arrow or an X, you are telling your brain: pay attention to this one. In your words, it is also visual guidance.</div></div>
+    <div class="term"><span class="tname">Self-assessment</span><span class="lang">English</span>
+      <div>Judging your own playing honestly: is this tempo too slow, just right, or too fast? It is hard to do while you are busy playing, which is why recording yourself and listening back helps so much.</div></div>
+  </div>
+  <div class="detail" id="detail">
+    <h3>Detailed Lesson Summary <span class="opt-tag">optional reference</span></h3>
+    <p class="hint screen-only">You do not need to read all of this. Tap a topic to open it, or search by song, book or assignment.</p>
+    <div class="finder screen-only"><input id="find" type="search" placeholder="Search: a song, a book, a word..." autocomplete="off"><button class="mini" id="openAll">Open all</button><button class="mini" id="closeAll">Close all</button></div>
+    <p class="hint hidden" id="noHit">Nothing matches that search.</p>
+
+  <details class="sec" id="sec0"><summary>Where your practice has been going</summary>
+  <p>Wayne, you told me that most of your practice time, about 80 percent, has gone into Finger Power, and I think that is a deep insight. You chose it because it works on the two big things for you: reading the music, and not looking at your hands. You worked all the way up to Exercise 10 on page 7, and instead of racing one or two exercises up to a fast tempo like you would have a year ago, you kept every one of them at 70. That is real discipline.</p>
+  <p>You also noticed what is missing from your list: scales and primary triads, the core work. I agree. Core exercises are the musical planks and sit-ups. They feel rudimentary and part of you will rebel, but they pay off. Finger Power is one of your core exercises already, and I am putting together a packet of worksheets on rhythm, note reading, harmony, triads and scales that will give the rest of that core work a home.</p>
+  </details>
+
+  <details class="sec" id="sec1"><summary>Finger Power page 3, Exercise 1: name the notes</summary>
+  <p>With my humble Amazon-box cover over your hands, you played Exercise 1 at 70, counting out loud and saying the holds. Excellent. Then we changed one thing: instead of saying &quot;1, 2&quot;, you named the notes. The right hand only plays C and D, and the left hand only plays C and B, so it became &quot;C, D, C, D, C, D, C, hold&quot; and then &quot;C, B, C, B, C, B, C, hold&quot;.</p>
+  <p>Without the metronome you naturally landed around 73 to 75, so I sided with the speed monkey for once and we set Sergeant Metronome to 75. That run was 100 percent. If you can rinse and repeat exactly what you did there, you are in great shape.</p>
+  </details>
+
+  <details class="sec" id="sec2"><summary>Finger Power page 3, Exercise 2: weak spot first</summary>
+  <p>Exercise 2 is in three-four time, so we count in three beats. For the holds here you usually say &quot;2, 3, off&quot;, and that is the more advanced way to do it, so keep it consistent.</p>
+  <p>You said the second line is trickier, because the notes move between the right and left hands in a less predictable way, especially in the second-to-last measure. Most people would add the metronome and start from the beginning. Instead we leaned into the weak part first. Starting at the easy part lets you get into a flow before the hard part arrives. Starting at the hard part takes more effort, and that is why it is more fruitful in the long run.</p>
+  <ul>
+    <li>Run 1: the whole exercise, no metronome.</li>
+    <li>Run 2: measure 5 to the end, no metronome.</li>
+    <li>Run 3: measure 5 to the end with the metronome at 75.</li>
+    <li>Run 4: you drew in the hand-shift arrows, then measure 5 to the end again. It flowed.</li>
+    <li>Run 5: the whole exercise from the top at 75. That was security and confidence in the flesh.</li>
+  </ul>
+  <div class="note">Weak spot first: play it through once, find the trickiest measures, isolate them, add the metronome THERE first, mark what helps, and only then play the whole thing with the metronome.</div>
+  </details>
+
+  <details class="sec" id="sec3"><summary>Written counts, X&#x27;s and arrows</summary>
+  <p>I am detail oriented, so here is the picky part. Write each count right where its beat happens, evenly spaced, so the page looks as even as the metronome sounds. One of my teachers used to say: write the beats so clearly that even a monkey could read them. If a count is squeezed off to one side, your brain senses that something looks off, whether you notice it or not. When the seeing and the listening agree, everything gets easier.</p>
+  <p>Write an X for every silent beat. For the left hand the X&#x27;s go below the staff, and for the right hand they go above. In the last measure of Exercise 3 on page 4 there are three X&#x27;s. And any time the music shifts from one hand to the other, draw an arrow. Writing it down switches on the reticular activating system, and it gives you visual guidance too.</p>
+  </details>
+
+  <details class="sec" id="sec4"><summary>What comes next in Finger Power: page 4 and your tempo</summary>
+  <p>You are done with page 3. Going back to push it faster would be like finishing multiplication and then doing another workbook of addition. The exercises get harder gradually: the range widens and the hands trade off in more intricate ways, so what you learned on page 3 comes with you.</p>
+  <p>Next up is page 4, Exercises 3 and 4. Add the arrows, play through at 70, and ask yourself: was that too slow? Is 75 manageable? If you hit a snag, isolate those measures first. Then record yourself with the metronome at 75, listen back, and send it to me. Pressing record wakes up the part of the mind that overthinks, so it is also good practice in staying detached.</p>
+  <p>You asked about the 104 printed in the book. Those numbers are fairly arbitrary. That is the speed monkey and the measure muncher creeping in: one wants to go faster and the other wants to eat more measures. For you, being in harmony with a steady beat, following the music with your eyes and not looking at your hands matter more than how fast your fingers go.</p>
+  </details>
+
+  <details class="sec" id="sec5"><summary>No rush: effort on the outside, calm on the inside</summary>
+  <p>I showed you a short video about Wu Wei, an idea from Chinese Taoist thought. It does not mean sitting on the couch. On the outside you do everything you can, one step at a time. On the inside you are calm: not anxious, not grasping, not impatient about when the results will show up. A tree does not rush and it does not rest. It just keeps growing. Inch by inch, the mountain gets conquered.</p>
+  <p>You summed it up well: you want to keep progressing without being anxious about it. That is exactly the spirit for the metronome. Put in the effort, let the tempo unfold in its own time, and stay at 70 to 75.</p>
+  </details>
+
+  <details class="sec" id="sec6"><summary>Colored pencils in Finger Power, starting on page 6</summary>
+  <p>Page 3 only uses C and D in the right hand and C and B in the left. The following pages widen the range a note at a time, and by page 6 the right hand goes all the way up from C to G. That is where I want you to start circling the notes in color.</p>
+  <p>Draw a nice big circle around each note instead of coloring in the note head, so you can still read it. Do not grab the red and hunt down every C on the page. Go note by note, in order, and say the name as you circle it. It is slower, and that is the point: it is delayed gratification, and it asks more of your brain now so that reading gets easier later. Eventually we will phase the colors out.</p>
+  <ul>
+    <li>C red, D orange, E yellow, F green, G blue, A purple, B pink.</li>
+  </ul>
+  </details>
+
+  <details class="sec" id="sec7"><summary>Hand cover, other pieces and the practice log</summary>
+  <p>You practice mostly on the keyboard at home, so here is a side project: build a hand cover that stays up without you holding it, and that does not get in the way of your hands or touch your wrists. Cardboard with a couple of holes and rubber bands or string has worked for other students.</p>
+  <p>So that Finger Power is not the only thing you play, dabble in O Holy Night, 10,000 Reasons and the major scales. Your color-coded C major sheet, the one that looks a bit like a Christmas tree, is a good catalyst, along with F major and B-flat major, and the sharp-key sheet behind tab 2. Work them out with your ear and with the colors. Wherever you can, bring in what we did today: the counts, the X&#x27;s for silent beats, the arrows and the colors.</p>
+  <p>On the practice log, print both weeks, write in your minutes each day, and use the journal page: the date, the song, the tricky section, the main challenge and the solution you came up with. You do not have to do everything on the list every day.</p>
+  </details>
+  </div>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> tempo, metronome, steady beat, time signature, three-four time, count-in, measure, hold, silent beat, arrow, weak spot, isolate, record, self-assessment, circle, color, middle C position, speed monkey, measure muncher<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<div id="printQuiz"></div>
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Wayne";
+var LESSON_DATE = "2026-12-17";
+var LESSON_LABEL = "Thursday, December 17, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "In Finger Power page 3, Exercise 1, which two notes does the right hand play?",
+  "o": [
+   "C and D",
+   "C and B",
+   "E and F",
+   "G and A"
+  ],
+  "a": 0,
+  "e": "The right hand only plays C and D in Exercise 1. The left hand plays C and B."
+ },
+ {
+  "q": "In Exercise 1, which two notes does the left hand play?",
+  "o": [
+   "C and B",
+   "C and D",
+   "F and G",
+   "A and E"
+  ],
+  "a": 0,
+  "e": "The left hand plays C and the B just below it."
+ },
+ {
+  "q": "What did you say out loud in Exercise 1 instead of \"1, 2\"?",
+  "o": [
+   "The names of the notes, plus \"hold\"",
+   "The finger numbers",
+   "The colors of the notes",
+   "Nothing at all"
+  ],
+  "a": 0,
+  "e": "You named the notes: \"C, D, C, D, C, D, C, hold\"."
+ },
+ {
+  "q": "Exercise 2 on page 3 has three beats in every measure. What is that time signature called?",
+  "o": [
+   "Three-four time",
+   "Two-four time",
+   "Four-four time",
+   "Six-eight time"
+  ],
+  "a": 0,
+  "e": "Three beats per measure with the quarter note getting the beat is three-four time."
+ },
+ {
+  "q": "How many beats do you count in before starting Exercise 2?",
+  "o": [
+   "Three",
+   "Two",
+   "Four",
+   "One"
+  ],
+  "a": 0,
+  "e": "You count in one full measure, and a measure of three-four time has three beats."
+ },
+ {
+  "q": "When we added the metronome to Exercise 2, where did we start first?",
+  "o": [
+   "Measure 5, the trickier second line",
+   "Measure 1, the very beginning",
+   "The last measure only",
+   "Exercise 1 again"
+  ],
+  "a": 0,
+  "e": "Weak spot first: we added the metronome to measure 5 through the end before playing the whole exercise."
+ },
+ {
+  "q": "What does a hand-shift arrow drawn in your music show?",
+  "o": [
+   "Where the notes pass from one hand to the other",
+   "Where to play louder",
+   "Where to speed up",
+   "Where the exercise ends"
+  ],
+  "a": 0,
+  "e": "The arrows remind you which hand is about to take over."
+ },
+ {
+  "q": "What do we call the brain's filter that switches on when you write an arrow or an X in your music?",
+  "o": [
+   "The reticular activating system",
+   "The speed monkey",
+   "The metronome",
+   "The time signature"
+  ],
+  "a": 0,
+  "e": "Writing something down tells the reticular activating system that it matters."
+ },
+ {
+  "q": "What does an X in your written counts stand for?",
+  "o": [
+   "A silent beat or hold",
+   "A wrong note",
+   "A note to play twice",
+   "A black key"
+  ],
+  "a": 0,
+  "e": "Every silent beat gets its own X, so you can see exactly how many there are."
+ },
+ {
+  "q": "What tempo range is right for you on Finger Power for now?",
+  "o": [
+   "70 to 75",
+   "50 to 55",
+   "90 to 100",
+   "104 to 126"
+  ],
+  "a": 0,
+  "e": "You have been steady at 70 and today 75 fit well. A steady beat matters more than speed."
+ },
+ {
+  "q": "Starting on page 6, how should you mark the notes with your colored pencils?",
+  "o": [
+   "A big circle around each note, one at a time, saying its name",
+   "Color in every note head completely",
+   "Circle all the C's first, then all the D's",
+   "Underline the finger numbers"
+  ],
+  "a": 0,
+  "e": "A circle around the note keeps the note head readable, and going note by note while naming it is the real exercise."
+ },
+ {
+  "q": "In our color system, which color is the note G?",
+  "o": [
+   "Blue",
+   "Purple",
+   "Green",
+   "Orange"
+  ],
+  "a": 0,
+  "e": "C red, D orange, E yellow, F green, G blue, A purple, B pink."
+ }
+];
+
+var WRITTEN = [
+ "Explain \"weak spot first\" in your own words. Why did we add the metronome at measure 5 of Exercise 2 before playing from the beginning?",
+ "Why does it matter where you write the counts and the X's on the page? What happens when the seeing and the listening agree?",
+ "You asked about the 104 printed in the book. In your own words, what matters more for you right now than finger speed, and why?",
+ "How will you decide whether Exercises 3 and 4 on page 4 belong at 70 or at 75? Describe the steps you will take, including the recording.",
+ "Describe how you will circle the notes in color starting on page 6, and why doing it slowly, one note at a time, is worth it."
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var raw = secs.map(function (s) { return s.innerHTML; });
+  function setAll(v) { secs.forEach(function (s) { s.open = v; }); }
+  document.getElementById('openAll').onclick = function () { setAll(true); };
+  document.getElementById('closeAll').onclick = function () { setAll(false); };
+  var find = document.getElementById('find');
+  find.addEventListener('input', function () {
+    var q = find.value.trim().toLowerCase(), hits = 0;
+    secs.forEach(function (s, i) {
+      s.innerHTML = raw[i];
+      if (!q) { s.classList.remove('hidden'); s.open = false; hits++; return; }
+      var ok = s.textContent.toLowerCase().indexOf(q) >= 0;
+      s.classList.toggle('hidden', !ok); s.open = ok;
+      if (ok) { hits++; mark(s, q); }
+    });
+    document.getElementById('noHit').classList.toggle('hidden', hits > 0);
+  });
+  function mark(node, q) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (tn) {
+      var i = tn.nodeValue.toLowerCase().indexOf(q); if (i < 0) return;
+      var m = tn.splitText(i); m.splitText(q.length);
+      var k = document.createElement('mark'); k.textContent = m.nodeValue; m.parentNode.replaceChild(k, m);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.more'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var s = document.getElementById(a.getAttribute('data-sec'));
+      s.classList.remove('hidden'); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 1600);
+    });
+  });
+  // printing: action items on page 1, terms on page 2, the rest only if asked for
+  var terms = document.querySelector('.terms');
+  if (terms && terms.querySelectorAll('.term').length > 9) terms.classList.add('two');
+  var pq = document.getElementById('printQuiz');
+  if (typeof QUESTIONS !== 'undefined') {
+    var h = '<h3>Level 2 quiz (take it online to unlock Level 3)</h3><ol>';
+    QUESTIONS.forEach(function (q) {
+      h += '<li><b>' + esc(q.q) + '</b>' + q.o.slice().sort().map(function (o) { return '<div class="o">&#9744; ' + esc(o) + '</div>'; }).join('') + '</li>';
+    });
+    pq.innerHTML = h + '</ol>';
+  }
+  var wd = document.getElementById('withDetail'), wq = document.getElementById('withQuiz');
+  function sync() { document.body.classList.toggle('with-detail', wd.checked); document.body.classList.toggle('with-quiz', wq.checked); }
+  wd.onchange = sync; wq.onchange = sync; sync();
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = secs.map(function (s) { return s.open; }); setAll(true); });
+  window.addEventListener('afterprint', function () { secs.forEach(function (s, i) { s.open = was[i]; }); });
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+})();
+</script>
+</body>
+</html>
