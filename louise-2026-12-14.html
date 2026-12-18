@@ -90,6 +90,46 @@ textarea:focus { outline: 3px solid var(--accent); }
 .signoff { font-style: italic; margin-top: 14px; }
 .linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
 footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.opt-tag { font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.detail { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; }
+.detail > h3 { margin-top: 0; }
+.finder { display: flex; gap: 6px; margin: 8px 0 10px; flex-wrap: wrap; }
+.finder input { flex: 1; min-width: 180px; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid var(--border); border-radius: 8px; }
+.mini { font: inherit; font-size: 14px; font-weight: bold; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--head); cursor: pointer; }
+.mini.big { background: var(--accent); color: #fff; font-size: 16px; padding: 10px 14px; }
+details.sec { border-top: 1px solid var(--border); }
+details.sec > summary { cursor: pointer; font-size: 18px; font-weight: bold; color: var(--head); padding: 11px 2px; list-style-position: outside; margin-left: 18px; }
+details.sec[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 6px; }
+details.sec.flash { background: var(--panel); }
+a.more { font-size: 14px; white-space: nowrap; color: var(--head); }
+mark { background: #ffe58a; color: inherit; }
+.printbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; font-size: 15px; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.55in 0.6in; }
+@media print {
+  html, body { font-size: 11.5pt; line-height: 1.38; }
+  .wrap { max-width: none; padding: 0; }
+  .screen-only, .levels, .btn, .linkbtn, #welcomeBack, #level2, #level3, #startOver, #level1 > p:first-of-type { display: none !important; }
+  .print-only { display: block; }
+  section.card { border: none; padding: 0; margin: 0; }
+  h1 { font-size: 19pt; } h2 { display: none; }
+  .sub { margin-bottom: 8pt; }
+  .actions, .terms, .detail { border: 1.2pt solid #555; border-radius: 6pt; padding: 9pt 12pt; margin: 0 0 10pt; }
+  .actions li { margin-bottom: 7pt; }
+  .terms { break-before: page; }
+  .terms .term { break-inside: avoid; padding: 5pt 0; }
+  .terms.two { columns: 2; column-gap: 22pt; } .terms.two h3, .terms.two .hint { column-span: all; }
+  .detail { break-before: page; border: none; padding: 0; }
+  body:not(.with-detail) .detail { display: none; }
+  details.sec { border: none; break-inside: avoid-page; }
+  details.sec > summary { list-style: none; margin-left: 0; padding: 8pt 0 2pt; font-size: 12.5pt; border-bottom: 0.8pt solid #777 !important; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  .note { break-inside: avoid; }
+  body.with-quiz #printQuiz { display: block; break-before: page; }
+  #printQuiz { display: none; } #printQuiz li { margin-bottom: 8pt; break-inside: avoid; } #printQuiz .o { margin-left: 14pt; }
+  footer { border-top: 0.8pt solid #777; font-size: 9pt; }
+}
 </style>
 </head>
 <body>
@@ -98,6 +138,7 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
 <h1>Louise&#x27;s Lesson Challenge</h1>
 <p class="sub">Lesson of Monday, December 14, 2026</p>
 
+<div class="printbar screen-only"><button class="mini big" id="printBtn">Print or save as PDF</button><label><input type="checkbox" id="withDetail"> include the detailed summary</label><label><input type="checkbox" id="withQuiz"> include the quiz questions</label></div>
 <div class="levels">
   <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
   <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
@@ -116,11 +157,11 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
     <p class="hint">Key points we covered.</p>
     <ol>
       <li><b>New this week:</b> The Snowball Method. Get two small sections solid, then roll them together into one bigger section. See the summary for how we used it on the Bach.</li>
-      <li><b>Finger Power, Level 1:</b> Page 13, number 20. Count the eighth notes out loud (1 and 2 and 3 and) as you play, then play it again with Sergeant Metronome at about 115 for the eighth note. A great warm-up when you have a little extra time.</li>
-      <li><b>Hanon, exercise 3:</b> Fix the left-hand fingering in your book first, then play just the first measure, hands together, counting sixteenths out loud. Repeat it until it is in your body, then try it with your eyes closed.</li>
-      <li><b>Bach Minuet, two-measure sections:</b> Measure 11 to the downbeat of 13, three times. Then measure 13 to the downbeat of 15, three times. Sergeant Metronome at 85 for the eighth note.</li>
-      <li><b>Bach Minuet, snowball:</b> Connect the two sections into one four-bar section, measure 11 to the downbeat of 15, with the metronome at 85 for the eighth note. Practice the page turn as its own little skill.</li>
-      <li><b>Bach Minuet, looking ahead:</b> Look through the measures after 15 and find the ones that are replicas of measures you already know. You are further along than you realize.</li>
+      <li><b>Finger Power, Level 1:</b> Page 13, number 20. Count the eighth notes out loud (1 and 2 and 3 and) as you play, then play it again with Sergeant Metronome at about 115 for the eighth note. A great warm-up when you have a little extra time. <a class="more screen-only" href="#sec0" data-sec="sec0">more details</a></li>
+      <li><b>Hanon, exercise 3:</b> Fix the left-hand fingering in your book first, then play just the first measure, hands together, counting sixteenths out loud. Repeat it until it is in your body, then try it with your eyes closed. <a class="more screen-only" href="#sec1" data-sec="sec1">more details</a></li>
+      <li><b>Bach Minuet, two-measure sections:</b> Measure 11 to the downbeat of 13, three times. Then measure 13 to the downbeat of 15, three times. Sergeant Metronome at 85 for the eighth note. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
+      <li><b>Bach Minuet, snowball:</b> Connect the two sections into one four-bar section, measure 11 to the downbeat of 15, with the metronome at 85 for the eighth note. Practice the page turn as its own little skill. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
+      <li><b>Bach Minuet, looking ahead:</b> Look through the measures after 15 and find the ones that are replicas of measures you already know. You are further along than you realize. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
       <li><b>Recording:</b> Send me a recording of what you have so far. Once you press record, let it roll. Do not stop for mistakes, and keep the metronome at 85 for the eighth note.</li>
       <li><b>Listening:</b> Listen to Ella Fitzgerald&#x27;s Christmas album all the way through, and notice how hard it swings.</li>
     </ol>
@@ -150,39 +191,39 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
     <div class="term"><span class="sym">&#9839;</span><span class="tname">C-sharp</span><span class="lang">English</span>
       <div>The black note just above C. It is the middle note of the A major triad, the note that makes the chord major.</div>
       <span class="cs"><b>Color-shape:</b> a red triangle pointing UP (red for C, pointing up because a sharp raises the note).</span></div>
-  </div>
-
-  <h3>Finger Power: building a tempo with your voice</h3>
+<div class="detail" id="detail">
+<h3>Detailed Lesson Summary <span class="opt-tag">optional reference</span></h3>
+<p class="hint screen-only">You do not need to read all of this. Tap a topic to open it, or search by song, book or assignment.</p>
+<div class="finder screen-only"><input id="find" type="search" placeholder="Search: a song, a book, a word..." autocomplete="off"><button class="mini" id="openAll">Open all</button><button class="mini" id="closeAll">Close all</button></div>
+<p class="hint hidden" id="noHit">Nothing matches that search.</p>
+<details class="sec" id="sec0"><summary>Finger Power: building a tempo with your voice</summary>
   <p>We went back to Finger Power, Level 1, page 13, number 20. These are very simple songs in one contained hand position, and that is exactly why they work: the pattern is easy, so your attention is free to build pulse and counting into your body.</p>
   <p>Do not say the finger numbers here. Say the counts: 1 and 2 and 3 and. You are developing the skill of creating a tempo with your own voice. Then play it again with Sergeant Metronome at about 115 for the eighth note, relaxed and conscious.</p>
-  <div class="note">It is the mundane fundamentals of any craft that set you apart long term.</div>
-
-  <h3>Hanon, exercise 3: one measure, in your body</h3>
+  <div class="note">It is the mundane fundamentals of any craft that set you apart long term.</div></details>
+<details class="sec" id="sec1"><summary>Hanon, exercise 3: one measure, in your body</summary>
   <p>Hanon 3 is written in sixteenth notes in 2/4 time: the quarter note gets the beat and there are two of them in each measure. So one measure is counted 1 e and a 2 e and a. The right hand starts on the C below middle C and the left hand starts one octave lower.</p>
   <p>Ignore the printed 3 in the left hand. Wherever the book shows 5-3-1 in the left hand, play 5-4-1 instead. Finger 4 is much friendlier, and it applies all the way through.</p>
-  <p>Then we used Bite-Sized Bach on it. Play only the first measure, hands together, landing on the next beat one. When your eyes keep jumping from the page to your hands, it is not in your body yet. Repeat that one measure until it is mapped, then play it with your eyes closed and trust your body. Once measure one is truly yours, the rest opens up, because it is the same pattern moving up.</p>
-
-  <h3>Bach Minuet: counting and Sergeant Metronome at 85</h3>
+  <p>Then we used Bite-Sized Bach on it. Play only the first measure, hands together, landing on the next beat one. When your eyes keep jumping from the page to your hands, it is not in your body yet. Repeat that one measure until it is mapped, then play it with your eyes closed and trust your body. Once measure one is truly yours, the rest opens up, because it is the same pattern moving up.</p></details>
+<details class="sec" id="sec2"><summary>Bach Minuet: counting and Sergeant Metronome at 85</summary>
   <p>You played hands together all the way to the downbeat of measure 15, and it sounded really good. In measure 13 you count sixteenths; in measure 14 you count eighths. We experimented with counting sixteenths straight through, and decided to keep it the way you have been doing it: sixteenth counts only in the measures that contain sixteenths.</p>
   <p>Then we added the metronome at 85 for the eighth note and did each section three times: Seed, Sprout, Bloom. It felt slow. That is the speed monkey, who always wants to go faster. Without the metronome we speed up and never notice.</p>
   <ul>
     <li>Measure 11 (sixteenth counts) and measure 12 (eighth counts), landing on the downbeat of 13.</li>
     <li>Measure 13 (sixteenth counts) and measure 14 (eighth counts), landing on the downbeat of 15.</li>
-  </ul>
-
-  <h3>Effort and surrender</h3>
+  </ul></details>
+<details class="sec" id="sec3"><summary>Effort and surrender</summary>
   <p>There is nothing more humbling than playing Bach with a metronome. Instead of feeling it as slow, embody grace, fluidity and receptivity. You put in the effort to stay with the click, and at the same time you surrender to it, the way you might find compassion for a strict father figure. There is compassion inside the rigidity.</p>
-  <p>You said it beautifully yourself: the slower tempo gives you more time to relax into it. Think of it as a scientific experiment. You have evidence that measures 13 and 14 work at 85. Now can you keep that same rhythmic integrity in measures 11 and 12?</p>
-
-  <h3>The patterns Bach is hiding</h3>
+  <p>You said it beautifully yourself: the slower tempo gives you more time to relax into it. Think of it as a scientific experiment. You have evidence that measures 13 and 14 work at 85. Now can you keep that same rhythmic integrity in measures 11 and 12?</p></details>
+<details class="sec" id="sec4"><summary>The patterns Bach is hiding</summary>
   <p>Compare the right hand in measure 11 with the right hand in measure 13: rhythmically they are the same. Measure 11 outlines C major. Measure 13 outlines A major: A up to E is a perfect fifth, and the C-sharp in the middle makes it major. One black note does not make it something exotic.</p>
   <p>In measure 11 the left hand comes in right away, on C on the downbeat, and its three notes spell a C major triad too. Both hands are playing one big C major triad, just in different ways. Seeing the left hand as a cluster made the shift easier: finger 2 simply steps down to D.</p>
-  <div class="note">If the notes are right but a different finger played them, keep going. Adapt and move through it. If you expect every note, finger and rhythm to be perfect, you will always be disappointed.</div>
-
-  <h3>New: the Snowball Method, and the page turn</h3>
+  <div class="note">If the notes are right but a different finger played them, keep going. Adapt and move through it. If you expect every note, finger and rhythm to be perfect, you will always be disappointed.</div></details>
+<details class="sec" id="sec5"><summary>New: the Snowball Method, and the page turn</summary>
   <p>Once two small sections are each solid, roll them together. Measure 11 to the downbeat of 13, plus measure 13 to the downbeat of 15, becomes one four-bar section. Starting at measure 11 puts you in the middle of a phrase, and I like that: it trains you to start in less conventional spots.</p>
   <p>Connecting them showed us the real work: the page turn. Press the page-turn pedal with your left foot on beat three, before the new page begins, so your eyes get there early. Write a little arrow and &quot;page turn&quot; under that beat. It is the only page turn in the piece.</p>
   <p>You have to pay your dues at the toll road. Once you do, the road opens and you are in flow.</p>
+  </details>
+</div>
   <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
 
   <button class="btn" id="startL2">I read it! Start Level 2</button>
@@ -217,6 +258,7 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
   </div>
 </section>
 
+<div id="printQuiz"></div>
 <p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
 <footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
 </div>
@@ -665,6 +707,63 @@ el("sendBtn").onclick = function (ev) {
     'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
   copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
 };
+</script>
+
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var raw = secs.map(function (s) { return s.innerHTML; });
+  function setAll(v) { secs.forEach(function (s) { s.open = v; }); }
+  document.getElementById('openAll').onclick = function () { setAll(true); };
+  document.getElementById('closeAll').onclick = function () { setAll(false); };
+  var find = document.getElementById('find');
+  find.addEventListener('input', function () {
+    var q = find.value.trim().toLowerCase(), hits = 0;
+    secs.forEach(function (s, i) {
+      s.innerHTML = raw[i];
+      if (!q) { s.classList.remove('hidden'); s.open = false; hits++; return; }
+      var ok = s.textContent.toLowerCase().indexOf(q) >= 0;
+      s.classList.toggle('hidden', !ok); s.open = ok;
+      if (ok) { hits++; mark(s, q); }
+    });
+    document.getElementById('noHit').classList.toggle('hidden', hits > 0);
+  });
+  function mark(node, q) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (tn) {
+      var i = tn.nodeValue.toLowerCase().indexOf(q); if (i < 0) return;
+      var m = tn.splitText(i); m.splitText(q.length);
+      var k = document.createElement('mark'); k.textContent = m.nodeValue; m.parentNode.replaceChild(k, m);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.more'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var s = document.getElementById(a.getAttribute('data-sec'));
+      s.classList.remove('hidden'); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 1600);
+    });
+  });
+  // printing: action items on page 1, terms on page 2, the rest only if asked for
+  var terms = document.querySelector('.terms');
+  if (terms && terms.querySelectorAll('.term').length > 9) terms.classList.add('two');
+  var pq = document.getElementById('printQuiz');
+  if (typeof QUESTIONS !== 'undefined') {
+    var h = '<h3>Level 2 quiz (take it online to unlock Level 3)</h3><ol>';
+    QUESTIONS.forEach(function (q) {
+      h += '<li><b>' + esc(q.q) + '</b>' + q.o.slice().sort().map(function (o) { return '<div class="o">&#9744; ' + esc(o) + '</div>'; }).join('') + '</li>';
+    });
+    pq.innerHTML = h + '</ol>';
+  }
+  var wd = document.getElementById('withDetail'), wq = document.getElementById('withQuiz');
+  function sync() { document.body.classList.toggle('with-detail', wd.checked); document.body.classList.toggle('with-quiz', wq.checked); }
+  wd.onchange = sync; wq.onchange = sync; sync();
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = secs.map(function (s) { return s.open; }); setAll(true); });
+  window.addEventListener('afterprint', function () { secs.forEach(function (s, i) { s.open = was[i]; }); });
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+})();
 </script>
 </body>
 </html>
