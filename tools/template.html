@@ -90,6 +90,46 @@ textarea:focus { outline: 3px solid var(--accent); }
 .signoff { font-style: italic; margin-top: 14px; }
 .linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
 footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.opt-tag { font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.detail { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; }
+.detail > h3 { margin-top: 0; }
+.finder { display: flex; gap: 6px; margin: 8px 0 10px; flex-wrap: wrap; }
+.finder input { flex: 1; min-width: 180px; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid var(--border); border-radius: 8px; }
+.mini { font: inherit; font-size: 14px; font-weight: bold; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--head); cursor: pointer; }
+.mini.big { background: var(--accent); color: #fff; font-size: 16px; padding: 10px 14px; }
+details.sec { border-top: 1px solid var(--border); }
+details.sec > summary { cursor: pointer; font-size: 18px; font-weight: bold; color: var(--head); padding: 11px 2px; list-style-position: outside; margin-left: 18px; }
+details.sec[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 6px; }
+details.sec.flash { background: var(--panel); }
+a.more { font-size: 14px; white-space: nowrap; color: var(--head); }
+mark { background: #ffe58a; color: inherit; }
+.printbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; font-size: 15px; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.55in 0.6in; }
+@media print {
+  html, body { font-size: 11.5pt; line-height: 1.38; }
+  .wrap { max-width: none; padding: 0; }
+  .screen-only, .levels, .btn, .linkbtn, #welcomeBack, #level2, #level3, #startOver, #level1 > p:first-of-type { display: none !important; }
+  .print-only { display: block; }
+  section.card { border: none; padding: 0; margin: 0; }
+  h1 { font-size: 19pt; } h2 { display: none; }
+  .sub { margin-bottom: 8pt; }
+  .actions, .terms, .detail { border: 1.2pt solid #555; border-radius: 6pt; padding: 9pt 12pt; margin: 0 0 10pt; }
+  .actions li { margin-bottom: 7pt; }
+  .terms { break-before: page; }
+  .terms .term { break-inside: avoid; padding: 5pt 0; }
+  .terms.two { columns: 2; column-gap: 22pt; } .terms.two h3, .terms.two .hint { column-span: all; }
+  .detail { break-before: page; border: none; padding: 0; }
+  body:not(.with-detail) .detail { display: none; }
+  details.sec { border: none; break-inside: avoid-page; }
+  details.sec > summary { list-style: none; margin-left: 0; padding: 8pt 0 2pt; font-size: 12.5pt; border-bottom: 0.8pt solid #777 !important; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  .note { break-inside: avoid; }
+  body.with-quiz #printQuiz { display: block; break-before: page; }
+  #printQuiz { display: none; } #printQuiz li { margin-bottom: 8pt; break-inside: avoid; } #printQuiz .o { margin-left: 14pt; }
+  footer { border-top: 0.8pt solid #777; font-size: 9pt; }
+}
 </style>
 </head>
 <body>
@@ -97,6 +137,8 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
 
 <h1>__H1__</h1>
 <p class="sub">Lesson of __DATE_LABEL__</p>
+
+<div class="printbar screen-only"><button class="mini big" id="printBtn">Print or save as PDF</button><label><input type="checkbox" id="withDetail"> include the detailed summary</label><label><input type="checkbox" id="withQuiz"> include the quiz questions</label></div>
 
 <div class="levels">
   <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
@@ -145,6 +187,7 @@ footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid
   </div>
 </section>
 
+<div id="printQuiz"></div>
 <p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
 <footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
 </div>
@@ -476,6 +519,62 @@ el("sendBtn").onclick = function (ev) {
     'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
   copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
 };
+</script>
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var raw = secs.map(function (s) { return s.innerHTML; });
+  function setAll(v) { secs.forEach(function (s) { s.open = v; }); }
+  document.getElementById('openAll').onclick = function () { setAll(true); };
+  document.getElementById('closeAll').onclick = function () { setAll(false); };
+  var find = document.getElementById('find');
+  find.addEventListener('input', function () {
+    var q = find.value.trim().toLowerCase(), hits = 0;
+    secs.forEach(function (s, i) {
+      s.innerHTML = raw[i];
+      if (!q) { s.classList.remove('hidden'); s.open = false; hits++; return; }
+      var ok = s.textContent.toLowerCase().indexOf(q) >= 0;
+      s.classList.toggle('hidden', !ok); s.open = ok;
+      if (ok) { hits++; mark(s, q); }
+    });
+    document.getElementById('noHit').classList.toggle('hidden', hits > 0);
+  });
+  function mark(node, q) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (tn) {
+      var i = tn.nodeValue.toLowerCase().indexOf(q); if (i < 0) return;
+      var m = tn.splitText(i); m.splitText(q.length);
+      var k = document.createElement('mark'); k.textContent = m.nodeValue; m.parentNode.replaceChild(k, m);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.more'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var s = document.getElementById(a.getAttribute('data-sec'));
+      s.classList.remove('hidden'); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 1600);
+    });
+  });
+  // printing: action items on page 1, terms on page 2, the rest only if asked for
+  var terms = document.querySelector('.terms');
+  if (terms && terms.querySelectorAll('.term').length > 9) terms.classList.add('two');
+  var pq = document.getElementById('printQuiz');
+  if (typeof QUESTIONS !== 'undefined') {
+    var h = '<h3>Level 2 quiz (take it online to unlock Level 3)</h3><ol>';
+    QUESTIONS.forEach(function (q) {
+      h += '<li><b>' + esc(q.q) + '</b>' + q.o.slice().sort().map(function (o) { return '<div class="o">&#9744; ' + esc(o) + '</div>'; }).join('') + '</li>';
+    });
+    pq.innerHTML = h + '</ol>';
+  }
+  var wd = document.getElementById('withDetail'), wq = document.getElementById('withQuiz');
+  function sync() { document.body.classList.toggle('with-detail', wd.checked); document.body.classList.toggle('with-quiz', wq.checked); }
+  wd.onchange = sync; wq.onchange = sync; sync();
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = secs.map(function (s) { return s.open; }); setAll(true); });
+  window.addEventListener('afterprint', function () { secs.forEach(function (s, i) { s.open = was[i]; }); });
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+})();
 </script>
 </body>
 </html>

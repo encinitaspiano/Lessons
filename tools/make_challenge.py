@@ -13,22 +13,32 @@ content.json schema (ASCII only):
   "action_items": [                        # REQUIRED - rules in tools/ACTION_ITEMS.md. Shown FIRST (above Terms to Know):
     "Jingle Bells: Start at measure 13 ..." #   4-10 short key points / things to work on, one or two
   ],                                       #   lines each; text before the first ": " is shown in bold
-  "terms": [                               # "Terms to Know" box, shown right after Action Items
+  "terms": [                               # "Terms to Know" box, shown right after Action Items. MAX 10 (Dec 17, 2026):
+                                           #   only the words this student most needs; skip basics they already know
     {"name": "Staccato", "lang": "Italian", "meaning": "Means \\"detached\\". ...",
      "sym": "",                             # optional: "sharp" | "flat" | "natural" | ""
      "colorshape": ""}                      # optional color-shape note
   ],
-  "sections": [                            # detailed lesson summary, in lesson order
+  "sections": [                            # detailed lesson summary, in lesson order. MAX 8 sections, one per piece /
+                                           #   book / topic, 1-3 short paragraphs each. It is an OPTIONAL REFERENCE now:
+                                           #   each section is a click-to-open topic, searchable by song, book or word,
+                                           #   so name the piece or book in the heading. Action Items get a "more
+                                           #   details" link to the section whose heading shares their label words.
     {"heading": "...", "paragraphs": ["..."], "bullets": ["..."], "note": "optional highlighted box"}
   ],
                                            # (no "practice" list any more - Action Items replaced it, Nov 13, 2026)
-  "questions": [                           # Level 2, 10-15 questions, 4 options each
+  "questions": [                           # Level 2, EXACTLY 10 questions (Dec 17, 2026), 4 options each
     {"q": "...", "o": ["correct", "wrong", "wrong", "wrong"], "a": 0, "e": "why"}
   ],
   "written": ["...", "..."],               # Level 3, 4-6 explain-in-your-own-words prompts
   "wordbank": "sharp, flat, tie, ..."       # music words for Level 3
 }
 Options are shuffled in the browser, so listing the correct one first is fine.
+
+Layout since Dec 17, 2026 (students found the page too long and wasteful to print):
+Action Items first, then Terms to Know, then the detailed summary as click-to-open topics with a
+search box. A "Print or save as PDF" button prints Action Items on page 1 and Terms on page 2 using
+the full sheet; the detailed summary and the quiz print only if the reader ticks them.
 """
 import html, json, pathlib, re, sys
 
@@ -42,15 +52,38 @@ STARRED = ("On your practice log, any starred items are ones we didn't get to to
            "so make sure you have those ready for next time. We will do those first next week.")
 
 
+STOP = set("this that with your from then them they have page pages song week play practice start "
+           "measure measures first below time times level book".split())
+
+
+def _words(s):
+    return set(w for w in re.findall(r"[a-z0-9']+", s.lower()) if len(w) > 3) - STOP
+
+
+def _best_section(item, c):
+    """Index of the summary section an Action Item belongs to, or None when nothing clearly matches."""
+    head = item.partition(": ")[0]
+    best, score = None, 0
+    for i, s in enumerate(c["sections"]):
+        body = " ".join(s.get("paragraphs", []) + s.get("bullets", []) + [s.get("note", "")])
+        sc = 3 * len(_words(head) & _words(s["heading"])) + 0.2 * len(_words(item) & _words(s["heading"] + " " + body))
+        if sc > score:
+            best, score = i, sc
+    return best if score >= 3 else None
+
+
 def action_items(c):
     out = ['<div class="actions">', '    <h3>Action Items</h3>',
            '    <p class="hint">Key points we covered.</p>', '    <ol>']
     for a in c["action_items"]:
         head, sep, rest = a.partition(": ")
+        k = _best_section(a, c)
+        more = (f' <a class="more screen-only" href="#sec{k}" data-sec="sec{k}">more details</a>'
+                if k is not None else '')
         if sep and len(head) <= 45:
-            out.append(f'      <li><b>{e(head)}:</b> {e(rest)}</li>')
+            out.append(f'      <li><b>{e(head)}:</b> {e(rest)}{more}</li>')
         else:
-            out.append(f'      <li>{e(a)}</li>')
+            out.append(f'      <li>{e(a)}{more}</li>')
     out += ['    </ol>', f'    <p class="starred"><b>&#9733;</b> {e(STARRED)}</p>', '  </div>']
     return out
 
@@ -70,14 +103,24 @@ def level1(c):
             line += f'\n      <span class="cs"><b>Color-shape:</b> {e(t["colorshape"])}</span>'
         out.append(line + '</div>')
     out.append('  </div>')
-    for s in c["sections"]:
-        out.append(f'\n  <h3>{e(s["heading"])}</h3>')
+    out += ['  <div class="detail" id="detail">',
+            '    <h3>Detailed Lesson Summary <span class="opt-tag">optional reference</span></h3>',
+            '    <p class="hint screen-only">You do not need to read all of this. Tap a topic to open it, '
+            'or search by song, book or assignment.</p>',
+            '    <div class="finder screen-only"><input id="find" type="search" '
+            'placeholder="Search: a song, a book, a word..." autocomplete="off">'
+            '<button class="mini" id="openAll">Open all</button><button class="mini" id="closeAll">Close all</button></div>',
+            '    <p class="hint hidden" id="noHit">Nothing matches that search.</p>']
+    for i, s in enumerate(c["sections"]):
+        out.append(f'\n  <details class="sec" id="sec{i}"><summary>{e(s["heading"])}</summary>')
         for p in s.get("paragraphs", []):
             out.append(f'  <p>{e(p)}</p>')
         if s.get("bullets"):
             out.append('  <ul>' + ''.join(f'\n    <li>{e(b)}</li>' for b in s["bullets"]) + '\n  </ul>')
         if s.get("note"):
             out.append(f'  <div class="note">{e(s["note"])}</div>')
+        out.append('  </details>')
+    out.append('  </div>')
     out.append('  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>')
     return "\n".join(out)
 
@@ -90,7 +133,10 @@ def build(path):
         "Read tools/ACTION_ITEMS.md, write them from the full transcript, then rebuild. "
         "Do not edit this script or the template to get around it.")
     assert all(len(a) <= 260 for a in c["action_items"]), "keep each Action Item to one or two lines"
-    assert 10 <= len(c["questions"]) <= 15, "Level 2 needs 10-15 questions"
+    assert len(c["questions"]) == 10, (
+        "Level 2 needs exactly 10 questions (Rod, Dec 17, 2026: 15 was too many). Keep the 10 that matter most.")
+    assert len(c["terms"]) <= 10, "Terms to Know: 10 at most (Rod, Dec 17, 2026). Drop basics the student already knows."
+    assert len(c["sections"]) <= 8, "Detailed summary: 8 sections at most, 1-3 short paragraphs each (Rod, Dec 17, 2026)."
     for q in c["questions"]:
         assert len(q["o"]) == 4 and 0 <= q["a"] < 4 and len(set(q["o"])) == 4, q["q"]
     assert 4 <= len(c["written"]) <= 6, "Level 3 needs 4-6 prompts"
