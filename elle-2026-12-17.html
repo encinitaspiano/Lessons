@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Elle - Lesson Challenge - 2026-12-17</title>
+<style>
+:root {
+  color-scheme: light only;
+  --ink: #111;
+  --head: #234011;
+  --accent: #4E6B2A;
+  --border: #8AA95E;
+  --panel: #EFF4E4;
+  --bad: #8a1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #fff !important; color: #111 !important; }
+}
+* { box-sizing: border-box; }
+html, body { background: #fff; color: var(--ink); margin: 0; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 25px; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+h2 { font-size: 21px; color: var(--head); margin: 0 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+h3 { font-size: 18px; color: var(--head); margin: 16px 0 6px; }
+.sub { color: #333; margin: 0 0 14px; }
+.levels { display: flex; gap: 6px; margin: 12px 0 20px; }
+.lv { flex: 1; border: 2px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 14px; line-height: 1.3; background: #fff; }
+.lv b { display: block; font-size: 15px; color: var(--head); }
+.lv.on { background: var(--panel); border-color: var(--accent); }
+.lv.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lv.done b { color: #fff; }
+section.card { border: 1px solid #222; border-radius: 10px; padding: 16px; margin: 0 0 22px; background: #fff; }
+.note { background: var(--panel); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 6px; margin: 10px 0; }
+ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 4px 0; }
+.btn { display: block; width: 100%; font: inherit; font-size: 18px; font-weight: bold; padding: 14px; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin-top: 12px; }
+.btn.alt { background: #fff; color: var(--head); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.q { border: 2px solid var(--border); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+.qtext { font-size: 20px; font-weight: bold; margin: 0 0 10px; line-height: 1.35; }
+.qnum { color: var(--head); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 17px; padding: 8px 12px 8px 8px; margin: 7px 0; border: 2px solid #999; border-radius: 8px; background: #fff; color: #111; }
+.opt .otext { flex: 1; }
+.letter { flex: none; width: 48px; height: 48px; font: inherit; font-size: 20px; font-weight: bold; border: 3px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--head); cursor: pointer; padding: 0; }
+.letter[disabled] { cursor: default; opacity: 1; }
+.opt.right .letter { background: var(--accent); color: #fff; }
+.opt.wrong .letter { border-color: var(--bad); background: #fff; color: var(--bad); }
+.opt.right { border: 4px solid var(--accent); background: var(--panel); font-weight: bold; }
+.opt.wrong { border: 4px dashed var(--bad); }
+.opt[disabled] { cursor: default; }
+.opt.sel { border: 3px solid #111; background: #f4f4f4; }
+.check { display: none; font: inherit; font-size: 17px; font-weight: bold; padding: 10px 16px; margin-top: 6px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.check.show { display: inline-block; }
+.verdict { font-size: 17px; font-weight: bold; margin: 0 0 6px; }
+.q.got { border-color: var(--accent); border-width: 3px; }
+.q.miss { border-color: var(--bad); border-width: 3px; border-style: dashed; }
+.misslist { margin: 6px 0 0; padding-left: 20px; }
+.tag { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .5px; margin-right: 6px; }
+.fb { margin-top: 8px; padding: 9px 11px; border-radius: 6px; background: var(--panel); }
+.fb.no { background: #fff; border: 2px dashed var(--bad); }
+.score { font-size: 19px; font-weight: bold; }
+.unlock { text-align: center; border: 4px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 18px 14px; margin: 14px 0; }
+.unlock .big { font-size: 28px; font-weight: bold; color: var(--head); line-height: 1.2; }
+.unlock .stamp { font-size: 15px; color: #333; margin-top: 6px; }
+.locked { text-align: center; color: #333; padding: 18px 10px; border: 2px dashed var(--border); border-radius: 10px; }
+.locked .lock { font-size: 34px; }
+label.wq { display: block; font-size: 19px; font-weight: bold; margin: 18px 0 6px; line-height: 1.35; }
+textarea { width: 100%; min-height: 110px; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--border); border-radius: 8px; color: #111; background: #fff; }
+textarea:focus { outline: 3px solid var(--accent); }
+.hint { font-size: 15px; color: #333; }
+.preview { -webkit-user-select: text; user-select: text; white-space: pre-wrap; font-family: Menlo, Consolas, monospace; font-size: 14px; background: #fafafa; border: 1px solid #999; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.hidden { display: none; }
+.actions { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.actions h3 { margin-top: 0; }
+.actions ol { margin: 6px 0 10px; padding-left: 24px; }
+.actions li { margin: 0 0 9px; }
+.actions .starred { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.terms { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; background: #fff; }
+.terms h3 { margin-top: 0; }
+.term { border-top: 1px solid var(--border); padding: 9px 0; }
+.term:first-of-type { border-top: none; }
+.tname { font-size: 18px; font-weight: bold; }
+.lang { display: inline-block; font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; margin-left: 4px; color: var(--head); vertical-align: 2px; }
+.sym { font-size: 22px; display: inline-block; min-width: 30px; text-align: center; }
+.cs { display: block; font-size: 15px; color: #333; margin-top: 2px; }
+.cs b { color: #111; }
+.signoff { font-style: italic; margin-top: 14px; }
+.linkbtn { font: inherit; font-size: 15px; background: none; border: none; color: var(--head); text-decoration: underline; cursor: pointer; padding: 6px; }
+footer { text-align: center; font-size: 14px; color: #333; border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+
+.opt-tag { font-size: 13px; font-weight: bold; border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+.detail { border: 3px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 12px 0 18px; }
+.detail > h3 { margin-top: 0; }
+.finder { display: flex; gap: 6px; margin: 8px 0 10px; flex-wrap: wrap; }
+.finder input { flex: 1; min-width: 180px; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid var(--border); border-radius: 8px; }
+.mini { font: inherit; font-size: 14px; font-weight: bold; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--head); cursor: pointer; }
+.mini.big { background: var(--accent); color: #fff; font-size: 16px; padding: 10px 14px; }
+details.sec { border-top: 1px solid var(--border); }
+details.sec > summary { cursor: pointer; font-size: 18px; font-weight: bold; color: var(--head); padding: 11px 2px; list-style-position: outside; margin-left: 18px; }
+details.sec[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 6px; }
+details.sec.flash { background: var(--panel); }
+a.more { font-size: 14px; white-space: nowrap; color: var(--head); }
+mark { background: #ffe58a; color: inherit; }
+.printbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; font-size: 15px; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.55in 0.6in; }
+@media print {
+  html, body { font-size: 11.5pt; line-height: 1.38; }
+  .wrap { max-width: none; padding: 0; }
+  .screen-only, .levels, .btn, .linkbtn, #welcomeBack, #level2, #level3, #startOver, #level1 > p:first-of-type { display: none !important; }
+  .print-only { display: block; }
+  section.card { border: none; padding: 0; margin: 0; }
+  h1 { font-size: 19pt; } h2 { display: none; }
+  .sub { margin-bottom: 8pt; }
+  .actions, .terms, .detail { border: 1.2pt solid #555; border-radius: 6pt; padding: 9pt 12pt; margin: 0 0 10pt; }
+  .actions li { margin-bottom: 7pt; }
+  .terms { break-before: page; }
+  .terms .term { break-inside: avoid; padding: 5pt 0; }
+  .terms.two { columns: 2; column-gap: 22pt; } .terms.two h3, .terms.two .hint { column-span: all; }
+  .detail { break-before: page; border: none; padding: 0; }
+  body:not(.with-detail) .detail { display: none; }
+  details.sec { border: none; break-inside: avoid-page; }
+  details.sec > summary { list-style: none; margin-left: 0; padding: 8pt 0 2pt; font-size: 12.5pt; border-bottom: 0.8pt solid #777 !important; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  .note { break-inside: avoid; }
+  body.with-quiz #printQuiz { display: block; break-before: page; }
+  #printQuiz { display: none; } #printQuiz li { margin-bottom: 8pt; break-inside: avoid; } #printQuiz .o { margin-left: 14pt; }
+  footer { border-top: 0.8pt solid #777; font-size: 9pt; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Elle&#x27;s Lesson Challenge</h1>
+<p class="sub">Lesson of Thursday, December 17, 2026</p>
+
+<div class="printbar screen-only"><button class="mini big" id="printBtn">Print or save as PDF</button><label><input type="checkbox" id="withDetail"> include the detailed summary</label><label><input type="checkbox" id="withQuiz"> include the quiz questions</label></div>
+
+<div class="levels">
+  <div class="lv on" id="lv1"><b>Level 1</b>Read</div>
+  <div class="lv" id="lv2"><b>Level 2</b>Quiz</div>
+  <div class="lv" id="lv3"><b>Level 3</b>Explain</div>
+</div>
+
+<div class="note hidden" id="welcomeBack"><b>Welcome back!</b> Your progress was saved, so you can pick up right where you left off.</div>
+
+<!-- LEVEL 1: SUMMARY -->
+<section class="card" id="level1">
+  <h2>Level 1: Your Lesson Summary</h2>
+  <p>Read this first. (Younger students: if needed, have mom or dad read it along with you.) Everything in Level 2 and Level 3 comes from here.</p>
+
+  <div class="actions">
+    <h3>Action Items</h3>
+    <p class="hint">Key points we covered.</p>
+    <ol>
+      <li><b>New this week:</b> Wu Wei, the art of not hurrying and not grasping while you still do the work. See Wu Wei in the summary below for how to bring it into your practice!</li>
+      <li><b>Ukrainian Bell Carol, measure 15:</b> Play measure 15 to the downbeat of 17 three times with the metronome at 70, counting out loud. Then play just the tricky measure three times with your eyes closed. <a class="more screen-only" href="#sec5" data-sec="sec5">more details</a></li>
+      <li><b>Ukrainian Bell Carol, measures 9 and 13:</b> Use the arrows we drew to guide each move up a step. Start at measure 9 and play through measure 15 without speeding up. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
+      <li><b>Ukrainian Bell Carol, measure 24:</b> Start on measure 23, one measure before the tricky spot, and play to the downbeat of 25 three times at 70. Then start at 21 and keep going. <a class="more screen-only" href="#sec5" data-sec="sec5">more details</a></li>
+      <li><b>Ukrainian Bell Carol, pages 3 to 5:</b> About 30 minutes a day until Christmas. Fix the end of page 2 first, then pages 3 to 5. Send me a recording of as much as you can before Christmas. <a class="more screen-only" href="#sec2" data-sec="sec2">more details</a></li>
+      <li><b>Problem Solver:</b> Play the E major scale, then all of its triads, then the song&#x27;s chords using the step-by-step guide. Use the video I&#x27;m emailing to see each chord with the lyrics. <a class="more screen-only" href="#sec7" data-sec="sec7">more details</a></li>
+      <li><b>MIDI:</b> Keep working on it over the break so we can finish it in the new year.</li>
+    </ol>
+    <p class="starred"><b>&#9733;</b> On your practice log, any starred items are ones we didn&#x27;t get to today... so make sure you have those ready for next time. We will do those first next week.</p>
+  </div>
+  <div class="terms">
+    <h3>Terms to Know</h3>
+    <p class="hint">These are the music words from this lesson. Some come from Italian, the language of music, so you will see them in music from all over the world.</p>
+    <div class="term"><span class="tname">Tempo</span><span class="lang">Italian</span>
+      <div>Literally means &quot;time.&quot; The speed of the music, measured in beats per minute (BPM). Today we worked the Ukrainian Bell Carol at 70.</div></div>
+    <div class="term"><span class="tname">Metronome</span><span class="lang">Greek</span>
+      <div>From &quot;metron&quot; (measure) and &quot;nomos&quot; (rule). The steady clicking beat keeper. I call him Sergeant Metronome because he never speeds up or slows down, no matter what you play.</div></div>
+    <div class="term"><span class="sym">&#9839;</span><span class="tname">F sharp</span><span class="lang">English</span>
+      <div>The black key just above F. A sharp raises a note by a half step. The tricky last left-hand note in measure 15 is an F sharp.</div>
+      <span class="cs"><b>Color-shape:</b> Green upward triangle (green because F is green, upward because a sharp goes up). Draw the triangle just ABOVE the note so it stays clear.</span></div>
+    <div class="term"><span class="tname">Octave</span><span class="lang">from Latin &quot;octavus&quot;</span>
+      <div>Means &quot;eighth.&quot; Two notes with the same letter name, eight letter names apart, like B low and B high. The left hand plays octaves in measure 24.</div></div>
+    <div class="term"><span class="tname">Interval</span><span class="lang">English, from Latin &quot;intervallum&quot;</span>
+      <div>Literally &quot;space between the walls.&quot; The distance between two notes. Seeing intervals (octave, fifth, a step) lets you learn relationships instead of memorizing single notes.</div></div>
+    <div class="term"><span class="tname">Transition</span><span class="lang">English</span>
+      <div>The move from one section or groove of a song into the next. In this carol the transitions are the hardest part, and they are where the extra love and attention go.</div></div>
+    <div class="term"><span class="tname">Embodiment</span><span class="lang">English</span>
+      <div>Letting the music live in your body, so your hands feel the notes and you are no longer reading data. Like an actor who embodies a character. Playing with eyes closed helps.</div></div>
+    <div class="term"><span class="tname">Wu Wei</span><span class="lang">Chinese (Taoist)</span>
+      <div>Literally &quot;non-action&quot; or &quot;effortless action.&quot; On the outside you do everything you can, one step at a time. On the inside you are calm: no rushing, no grasping, no worrying about results.</div></div>
+    <div class="term"><span class="tname">Scale</span><span class="lang">from Italian &quot;scala&quot;</span>
+      <div>Means &quot;ladder.&quot; Notes climbing step by step from one note to the same note an octave higher. Problem Solver starts with the E major scale: E, F sharp, G sharp, A, B, C sharp, D sharp, E.</div></div>
+    <div class="term"><span class="tname">Triad</span><span class="lang">from Greek &quot;trias&quot;</span>
+      <div>Means &quot;group of three.&quot; A chord made of three notes stacked in thirds. Each note of a scale can be the root of its own triad; you will play all the triads of E major.</div></div>
+  </div>
+  <div class="detail" id="detail">
+    <h3>Detailed Lesson Summary <span class="opt-tag">optional reference</span></h3>
+    <p class="hint screen-only">You do not need to read all of this. Tap a topic to open it, or search by song, book or assignment.</p>
+    <div class="finder screen-only"><input id="find" type="search" placeholder="Search: a song, a book, a word..." autocomplete="off"><button class="mini" id="openAll">Open all</button><button class="mini" id="closeAll">Close all</button></div>
+    <p class="hint hidden" id="noHit">Nothing matches that search.</p>
+
+  <details class="sec" id="sec0"><summary>Seed, Sprout and Bloom: Third Time&#x27;s the Charm</summary>
+  <p>We started with your micro section: measure 15 to the downbeat of 17, three times. That is Seed, Sprout and Bloom. The first time plants the seed, the second time it sprouts, and the third time it blooms. Once is not proof. Three times in a row tells you the spot is really yours.</p>
+  <p>Remember the little practice-log pictures too: the figure walking means slow-motion practice, and the pencil means write it out on the page.</p>
+  </details>
+
+  <details class="sec" id="sec1"><summary>Ukrainian Bell Carol: Playing Softer and Marking the Page</summary>
+  <p>First idea: play it softer. Softer playing makes you listen more closely. On my studio piano the middle pedal pushed down and to the left makes it quieter. Your piano at home doesn&#x27;t have that, so turn the volume down or simply use a lighter touch.</p>
+  <p>Then we marked up the music. When it is hard to see that both hands play at the same moment, draw a circle around those notes. That circle tells your mind: hands together. And where your hand moves up, we drew an arrow up and you wrote High E position. You don&#x27;t need these marks everywhere, only in the new or tricky spots.</p>
+  </details>
+
+  <details class="sec" id="sec2"><summary>Ukrainian Bell Carol: Measures 9, 13 and 15</summary>
+  <p>Starting at measure 9, the transition kept tripping you. The note there is a B, which is pink. From the A, your pinky has to move UP a step to reach that B, so we drew an arrow angled upward and circled the B in pink. Your brain is so powerful that it fills in gaps with its own guesses, and sometimes those guesses send it the wrong way. Writing the move on the page guides the mind in the right direction. In measure 13 we did the same thing: from the G you move up to the A, so draw the arrow.</p>
+  <p>In measure 15 the left hand plays five notes before the right hand comes in. You were missing the last one: it is an F sharp, not an E. F sharp is a green upward triangle. For sharps, draw the triangle ABOVE the note instead of around it; circles fit around natural notes because they match the note head, but triangles are clearer on top. The other uncolored left-hand note is an E, yellow.</p>
+  <p>Then the E with finger 2 and the next E: it is the SAME E. You simply shift to finger 5 for the high E position. Noticing that makes the shift feel easy.</p>
+  <div class="note">This is paying your dues: clarifying the music for your mind by writing and being patient.</div>
+  </details>
+
+  <details class="sec" id="sec3"><summary>Embodiment: Counting Out Loud, Then Eyes Closed</summary>
+  <p>We played the tricky measure three times while saying the counts out loud, &quot;1 and 2 and 3 and,&quot; and then played it with your eyes closed, feeling and seeing the notes in your mind. That is embodiment. You let the superior intelligence of your body take over so you are no longer just reading data.</p>
+  <p>The mind is a wonderful tool but a horrible master. It doesn&#x27;t always like hearing that your body can be smarter than it. Let it help, but don&#x27;t let it take charge.</p>
+  </details>
+
+  <details class="sec" id="sec4"><summary>Wu Wei</summary>
+  <p>We watched a short video about the Chinese Taoist idea of Wu Wei, the art of doing nothing. It does not mean sitting on the couch. On the outside you do everything you can, one step at a time. On the inside you are calm: not anxious, not grasping, not impatient about when things will happen. Like a tree, no rush and no rest. Inch by inch the mountain gets climbed.</p>
+  <p>In music, Wu Wei means calmly noticing the spot that needs more love, like the corner of a garden the sprinkler missed, and giving it attention without hurrying. We spent about 20 minutes on basically two measures. That may feel slow, but transitions are what unlock the whole song so it flows.</p>
+  </details>
+
+  <details class="sec" id="sec5"><summary>Ukrainian Bell Carol: The Measure 24 Transition</summary>
+  <p>The transitions in this song are usually the hardest part. Once you are in a groove it flows; getting out of one groove and into the next is the challenge. In a way this whole song is a test of how well you manage transitions.</p>
+  <p>For the new spot, start on measure 23, just one measure before the trouble, instead of 21. Start there and play to the downbeat of 25 three times. Watch out for the speed monkey and the measure muncher who want to keep going: land and stop.</p>
+  <p>Look at the left hand: the two notes are an octave apart. When it moves, it is still an octave, just a step down, and you add the fifth. The second left-hand note is the B, and it stays. Looking at relationships like this makes your learning much stronger than memorizing each note. Also fix the finger numbers you wrote in the wrong order there.</p>
+  </details>
+
+  <details class="sec" id="sec6"><summary>Sergeant Metronome and Finishing the Carol</summary>
+  <p>Did 70 feel slow or fast? In the tricky spots it felt fast. Without the metronome you would probably go faster than 70. Sergeant Metronome is completely honest about time, and that structure gives you freedom over time.</p>
+  <p>There is still work at the bottom of page 2, then page 3. You already know a lot of page 5, and you have worked on the top of page 4. The ending finishes with that cool, mysterious sound on F sharp, G and C sharp.</p>
+  <p>Challenge: put in about 30 minutes a day until Christmas and send me a recording of as much as you can. If you run short of time, you can make an edit: for example skip from measure 56 to the downbeat of 73, so you can at least play the beginning and the end.</p>
+  </details>
+
+  <details class="sec" id="sec7"><summary>New Song: Problem Solver</summary>
+  <p>Our new song is Problem Solver. We listened and split it into its layers (vocals, bass, drums) so you can hear each part on its own.</p>
+  <p>Your step-by-step guide: first play the E major scale (E, F sharp, G sharp, A, B, C sharp, D sharp, E). Then play through all the triads of E major. Then learn the chords of the song and how to move between them with as little movement as possible. I&#x27;m emailing you a video that shows each chord with the lyrics. Keep working on MIDI too, so we can finish it in the new year.</p>
+  </details>
+  </div>
+  <p class="signoff">Keep an open mind and an open heart, and always create with much love.</p>
+
+  <button class="btn" id="startL2">I read it! Start Level 2</button>
+</section>
+
+<!-- LEVEL 2: MULTIPLE CHOICE -->
+<section class="card hidden" id="level2">
+  <h2>Level 2: Quiz</h2>
+  <p>Tap the <b>letter box</b> (A, B, C or D) next to your answer. Get them all right to unlock Level 3.</p>
+  <div class="note"><b>If you miss some:</b><br>Miss 1: try 3 questions (the one you missed + 2 you knew).<br>Miss 2: try 6 questions (the 2 you missed + 4 you knew).<br>Miss 3 or more: try the whole quiz again.<br>Get every question in that round right and Level 3 opens.</div>
+  <div class="score" id="progress"></div>
+  <div id="qs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- LEVEL 3: WRITTEN CHALLENGE -->
+<section class="card" id="level3">
+  <h2>Level 3: Explain It</h2>
+  <div class="locked" id="lockedBox">
+    <div class="lock">&#128274;</div>
+    <b>Locked.</b> Get 100% on the Level 2 quiz to open this level.
+  </div>
+  <div class="hidden" id="l3body">
+    <p>No choices this time. Answer in <b>your own words</b>. There are no perfect answers, just show what you understand. Mr. Rod will go over your answers with you at your next lesson.</p>
+    <div class="note"><b>Younger students:</b> tap a box, then tap the <b>microphone</b> on the keyboard and say your answer out loud. A grown-up can also type for you.</div>
+    <div class="note"><b>Music words you can use:</b> tempo, metronome, sharp, F sharp, octave, fifth, interval, transition, embodiment, Wu Wei, scale, triad, measure, downbeat, Seed Sprout and Bloom<br>If voice typing spells a word wrong, that is okay. Mr. Rod is listening for your ideas.</div>
+    <p class="hint">Your answers save automatically on this device as you type, so you can stop and come back later.</p>
+    <div id="wqs"></div>
+    <p style="margin:18px 0 0"><b>All done? Click the button below and your answers will be sent automatically to Mr. Rod, so we can go over them together at your next lesson!</b></p>
+    <a class="btn" id="sendBtn" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Click here to send my answers</a>
+    <div id="sendMsg"></div>
+  </div>
+</section>
+
+<div id="printQuiz"></div>
+<p style="text-align:center;margin:0 0 10px"><button class="linkbtn" id="startOver">Start over from the beginning</button></p>
+<footer>Rod Contreras Piano Studio &middot; encinitaspiano.com</footer>
+</div>
+
+<script>
+// ---------------- CONFIG ----------------
+var STUDENT = "Elle";
+var LESSON_DATE = "2026-12-17";
+var LESSON_LABEL = "Thursday, December 17, 2026";
+// Web3Forms access key (public alias for Rod's email; safe in client code).
+var WEB3FORMS_KEY = "c0cd7e3f-d017-4281-b2e9-ece3a27592d6";
+
+var QUESTIONS = [
+ {
+  "q": "When you draw a circle around notes in both staffs, what is it telling you?",
+  "o": [
+   "Both hands play at the same time",
+   "Play those notes louder than the rest",
+   "Skip those notes the first time through",
+   "Hold those notes for an extra beat"
+  ],
+  "a": 0,
+  "e": "The circle is a quick signal to your mind: hands together. Use it in new or tricky spots where it is hard to see."
+ },
+ {
+  "q": "In measure 15 the left hand plays five notes before the right hand comes in. Which note were you missing at the end?",
+  "o": [
+   "F sharp",
+   "E",
+   "G",
+   "F natural"
+  ],
+  "a": 0,
+  "e": "You were landing on the E but missing the last note, the F sharp. That's why we marked it with a green triangle."
+ },
+ {
+  "q": "What color and shape is F sharp?",
+  "o": [
+   "A green upward triangle",
+   "A green downward triangle",
+   "A green circle",
+   "A blue upward triangle"
+  ],
+  "a": 0,
+  "e": "F is green, and a sharp goes up, so F sharp is a green upward triangle."
+ },
+ {
+  "q": "Where is the clearest place to draw a sharp's triangle?",
+  "o": [
+   "Just above the note",
+   "Around the note head, like a circle",
+   "Under the bottom line of the staff",
+   "At the start of the next measure"
+  ],
+  "a": 0,
+  "e": "Circles fit around natural notes because they match the round note head. Triangles are clearer drawn just above the note, especially when there are a lot of them."
+ },
+ {
+  "q": "At the measure 9 transition, which way does your hand move to get from the A to the pink B?",
+  "o": [
+   "Up a step",
+   "Down a step",
+   "Up an octave",
+   "It stays on the same key"
+  ],
+  "a": 0,
+  "e": "From the A, you move up one step to the B. We drew an arrow angled upward so your mind stops guessing the wrong direction."
+ },
+ {
+  "q": "To fix the tricky spot at measure 24, where did we start practicing?",
+  "o": [
+   "Measure 23, one measure before it",
+   "The very beginning of the song",
+   "Measure 25, right after it",
+   "The top of page 4"
+  ],
+  "a": 0,
+  "e": "Start just one measure before the trouble. That way you practice the transition within the transition, not the easy parts."
+ },
+ {
+  "q": "In the measure 24 spot, the left hand plays two notes with the same letter name, eight letter names apart. What is that interval called?",
+  "o": [
+   "An octave",
+   "A fifth",
+   "A third",
+   "A sixth"
+  ],
+  "a": 0,
+  "e": "Same letter name, eight letter names apart: an octave. Then it moves a step down, still an octave, with the fifth added."
+ },
+ {
+  "q": "According to Mr. Rod, what is usually the hardest part of this carol?",
+  "o": [
+   "The transitions between sections",
+   "The very first measure",
+   "The long held notes",
+   "The loudest chords"
+  ],
+  "a": 0,
+  "e": "Once you're in a groove it flows. Getting out of one groove and into the next is where the work is."
+ },
+ {
+  "q": "Why play a tricky spot three times in a row before moving on?",
+  "o": [
+   "To prove it's solid, not a lucky one-time pass",
+   "To make the metronome go faster",
+   "Because every song repeats three times",
+   "So you can skip the counting later"
+  ],
+  "a": 0,
+  "e": "Seed, Sprout and Bloom: third time's the charm. Once could be luck. Three times in a row shows it's really yours."
+ },
+ {
+  "q": "What does Wu Wei ask you to do while practicing?",
+  "o": [
+   "Work step by step while staying calm and not grasping inside",
+   "Stop practicing and wait for the song to come to you",
+   "Play as fast as you can to finish sooner",
+   "Only practice the parts you already know"
+  ],
+  "a": 0,
+  "e": "Wu Wei isn't being a couch potato. Outside you do the work; inside there's no rushing, no clinging, no worry about results."
+ },
+ {
+  "q": "What is the Chinese Taoist name for doing the work calmly, without rushing or grasping?",
+  "o": [
+   "Wu Wei",
+   "Tempo",
+   "Legato",
+   "Seed and Sprout"
+  ],
+  "a": 0,
+  "e": "Wu Wei, sometimes called the art of doing nothing, or non-hurry."
+ },
+ {
+  "q": "When your body feels and plays the music so you're no longer reading every note, what is it called?",
+  "o": [
+   "Embodiment",
+   "Transposing",
+   "Sight reading",
+   "Improvising"
+  ],
+  "a": 0,
+  "e": "Embodiment: letting the music live in your body. Counting out loud and then playing with eyes closed helps you get there."
+ }
+];
+
+var WRITTEN = [
+ "Explain in your own words what Wu Wei means. How could it change the way you practice a tricky transition?",
+ "Why do you think drawing an arrow or a green triangle helps your mind more than just trying again? Use the measure 9 or measure 15 spot as your example.",
+ "Compare starting a tricky spot at the beginning of the section with starting just one measure before it. Which helps more, and why?",
+ "What did it feel like to play the measure with your eyes closed? What changed in your hands or your focus?",
+ "Mr. Rod said structure gives you freedom over time. What do you think that means for music, and for you?"
+];
+// ----------------------------------------
+
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var round = 0, answered = 0, correct = 0, missed = [], missedIdx = [], order = [], optOrder = [], picks = {};
+
+// ---------- AUTO-SAVE: progress is kept in this browser so students can come back later ----------
+var SAVE_KEY = "rcps-challenge:" + STUDENT + ":" + LESSON_DATE;
+var S = {stage: 1, round: 0, order: [], optOrder: [], picks: {}, next: null, stamp: "", l3: false, written: []};
+var restoring = false, restoreNext = null;
+
+function save() {
+  if (restoring) return;
+  S.round = round; S.order = order; S.optOrder = optOrder; S.picks = picks;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (err) {}
+}
+function loadSaved() {
+  try { var raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) {}
+}
+// ---------------------------------------------------------------------------------------------
+
+function showL2() {
+  el("level2").classList.remove("hidden");
+  el("lv1").className = "lv done";
+  el("lv2").className = "lv on";
+  el("startL2").style.display = "none";
+}
+
+el("startL2").onclick = function () {
+  showL2();
+  S.stage = 2;
+  startRound(QUESTIONS.map(function (_, i) { return i; }));
+  el("level2").scrollIntoView({behavior: "smooth"});
+};
+
+function startRound(list, savedOpts) {
+  round++; answered = 0; correct = 0; missed = []; missedIdx = []; picks = {};
+  S.next = null;
+  order = savedOpts ? list.slice() : shuffle(list);
+  optOrder = [];
+  var html = "";
+  order.forEach(function (qi, n) {
+    var Q = QUESTIONS[qi];
+    var perm = savedOpts ? savedOpts[n] : shuffle(Q.o.map(function (_, i) { return i; }));
+    optOrder.push(perm);
+    html += '<div class="q" id="q' + n + '"><p class="qtext"><span class="qnum">' + (n + 1) + '.</span> ' + esc(Q.q) + '</p>';
+    perm.forEach(function (oi, k) {
+      html += '<div class="opt" data-k="' + k + '" data-ok="' + (oi === Q.a ? 1 : 0) + '"><button class="letter" data-n="' + n + '" aria-label="Choose ' + "ABCD"[k] + '">' + "ABCD"[k] + '</button><span class="otext">' + esc(Q.o[oi]) + '</span></div>';
+    });
+    html += '<div class="fbwrap"></div></div>';
+  });
+  el("qs").innerHTML = html;
+  el("result").innerHTML = "";
+  updateProgress();
+  var btns = document.querySelectorAll("#qs .letter");
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { pick.call(this.parentNode, +this.getAttribute("data-n")); };
+  save();
+}
+
+function pick(n) {
+  var box = el("q" + n);
+  var Q = QUESTIONS[order[n]];
+  var ok = this.getAttribute("data-ok") === "1";
+  picks[n] = +this.getAttribute("data-k");
+  var all = box.querySelectorAll(".opt");
+  for (var i = 0; i < all.length; i++) {
+    all[i].querySelector(".letter").disabled = true;
+    if (all[i].getAttribute("data-ok") === "1") {
+      all[i].classList.add("right");
+      var t1 = all[i].querySelector(".otext"); t1.innerHTML = '<span class="tag">CORRECT &gt;</span>' + t1.innerHTML;
+    }
+  }
+  if (!ok) {
+    this.classList.add("wrong");
+    var t2 = this.querySelector(".otext"); t2.innerHTML = '<span class="tag">YOUR ANSWER &gt;</span>' + t2.innerHTML;
+    missed.push(n + 1);
+    box.classList.add("miss");
+    missedIdx.push(order[n]);
+  } else {
+    correct++;
+    box.classList.add("got");
+  }
+  answered++;
+  box.querySelector(".fbwrap").innerHTML =
+    '<div class="fb' + (ok ? '' : ' no') + '"><p class="verdict">' + (ok ? 'You got it!' : 'Missed. The right answer is marked CORRECT.') + '</p>' + esc(Q.e) + '</div>';
+  updateProgress();
+  save();
+  if (answered === order.length) finishRound();
+}
+
+function updateProgress() {
+  el("progress").textContent = "Round " + round + ": " + answered + " of " + order.length + " answered, " + correct + " correct";
+}
+
+function nextList() {
+  var all = QUESTIONS.map(function (_, i) { return i; });
+  if (missedIdx.length >= 3) return {list: all, msg: "You missed " + missedIdx.length + ", so next round is the <b>whole quiz</b> again."};
+  var extra = missedIdx.length === 1 ? 2 : 4;
+  var known = shuffle(all.filter(function (i) { return missedIdx.indexOf(i) < 0; })).slice(0, extra);
+  var n = missedIdx.length + extra;
+  return {list: missedIdx.concat(known), msg: "You missed " + missedIdx.length + ", so next round is <b>" + n + " questions</b>: the " + (missedIdx.length === 1 ? "one" : "two") + " you missed plus " + extra + " you already knew."};
+}
+
+function finishRound() {
+  var total = order.length;
+  if (correct === total) {
+    unlock();
+    return;
+  }
+  var nx = (restoring && restoreNext) ? restoreNext : nextList();
+  S.next = nx;
+  save();
+  el("result").innerHTML =
+    '<div class="note"><p class="score">Score: ' + correct + ' / ' + total + '</p>' +
+    '<p><b>Missed:</b></p><ul class="misslist">' + missed.map(function (m) { return '<li>' + m + '. ' + esc(QUESTIONS[order[m - 1]].q) + '</li>'; }).join("") + '</ul>' +
+    '<p>' + nx.msg + ' Read the reminders above first. The order will be mixed up, so you have to really know it. Get them all right to unlock Level 3.</p></div>' +
+    '<button class="btn" id="retry">Start next round</button>';
+  el("retry").onclick = function () { startRound(nx.list); el("level2").scrollIntoView({behavior: "smooth"}); };
+}
+
+function unlock() {
+  var stamp = S.stamp;
+  if (!stamp) {
+    var now = new Date();
+    stamp = now.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) + " at " +
+            now.toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+  }
+  S.stamp = stamp;
+  S.stage = 3;
+  save();
+  el("result").innerHTML =
+    '<div class="unlock"><div class="big">100%!<br>LEVEL 3 UNLOCKED</div>' +
+    '<p style="font-size:19px;margin:10px 0 4px"><b>' + esc(STUDENT) + '</b>, lesson of ' + esc(LESSON_LABEL) + '</p>' +
+    '<div class="stamp">Unlocked ' + esc(stamp) + ' (round ' + round + ')</div>' +
+    '<p style="margin-top:12px"><b>Take a screenshot of this box and text it to Mr. Rod.</b></p></div>' +
+    '<button class="btn" id="goL3">Start Level 3</button>';
+  el("lv2").className = "lv done";
+  el("lv3").className = "lv on";
+  el("goL3").onclick = openL3;
+  if (!restoring) el("result").scrollIntoView({behavior: "smooth"});
+}
+
+function openL3() {
+  el("lockedBox").style.display = "none";
+  el("l3body").classList.remove("hidden");
+  S.l3 = true;
+  if (!S.written) S.written = [];
+  var html = "";
+  WRITTEN.forEach(function (q, i) {
+    html += '<label class="wq" for="w' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+            '<textarea id="w' + i + '" data-i="' + i + '" placeholder="Type or speak your answer here..."></textarea>';
+  });
+  el("wqs").innerHTML = html;
+  WRITTEN.forEach(function (q, i) {
+    var ta = el("w" + i);
+    ta.value = S.written[i] || "";
+    ta.oninput = function () { S.written[+this.getAttribute("data-i")] = this.value; save(); };
+  });
+  save();
+  if (!restoring) el("level3").scrollIntoView({behavior: "smooth"});
+}
+
+el("startOver").onclick = function () {
+  if (!confirm("This clears your quiz answers and anything you typed in Level 3 on this device. Start over from the beginning?")) return;
+  clearSaved();
+  window.scrollTo(0, 0);
+  location.reload();
+};
+
+(function restoreProgress() {
+  var saved = loadSaved();
+  if (!saved || !(saved.stage >= 2)) return;
+  restoring = true;
+  try {
+    S = saved;
+    S.written = S.written || [];
+    restoreNext = saved.next || null;
+    showL2();
+    var ok = saved.order && saved.order.length && saved.optOrder && saved.optOrder.length === saved.order.length &&
+      saved.order.every(function (qi, n) {
+        return QUESTIONS[qi] && saved.optOrder[n].length === QUESTIONS[qi].o.length;
+      });
+    if (ok) {
+      round = (saved.round || 1) - 1;
+      startRound(saved.order, saved.optOrder);
+      Object.keys(saved.picks || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var box = el("q" + n); if (!box) return;
+        var opt = box.querySelectorAll(".opt")[saved.picks[n]];
+        if (opt && !opt.querySelector(".letter").disabled) pick.call(opt, n);
+      });
+    } else {
+      round = 0;
+      startRound(QUESTIONS.map(function (_, i) { return i; }));
+    }
+    if (saved.l3 && S.stage === 3) openL3();
+    el("welcomeBack").classList.remove("hidden");
+  } catch (err) {
+    restoring = false;
+    clearSaved();
+    location.reload();
+    return;
+  }
+  restoring = false;
+  save();
+})();
+
+// ---------- SEND LEVEL 3 ANSWERS (v2) ----------
+// On GitHub Pages: sends directly to Web3Forms and only says "Sent!" once Web3Forms confirms.
+// Inside a Claude link (artifact): opens the studio's send page on GitHub Pages, which does the
+// same confirmed send. A "Copy my answers" backup is always shown.
+var SEND_PAGE = "https://encinitaspiano.github.io/Lessons/send.html";
+var blankWarned = false;
+
+function buildAnswerText() {
+  var answers = WRITTEN.map(function (q, i) { var t = el("w" + i); return t ? t.value.trim() : ""; });
+  var text = "Student: " + STUDENT + "\nLesson: " + LESSON_LABEL + "\n\n";
+  WRITTEN.forEach(function (q, i) {
+    text += (i + 1) + ". " + q + "\n" + (answers[i] || "(no answer)") + "\n\n";
+  });
+  return {answers: answers, text: text};
+}
+
+function b64url(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function copyBackup(text, intro) {
+  el("sendMsg").innerHTML += '<p class="hint" style="margin-top:14px">' + intro + '</p>' +
+    '<button class="btn alt" id="copyBtn" type="button">Copy my answers</button>' +
+    '<div class="preview" id="answerPreview">' + esc(text) + '</div>';
+  el("copyBtn").onclick = function () {
+    var btn = this;
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(el("answerPreview"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected - now tap Copy";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied! Now paste it in a text to Mr. Rod"; }, selectIt);
+    } catch (err) { selectIt(); }
+  };
+}
+
+el("sendBtn").onclick = function (ev) {
+  var built = buildAnswerText();
+  var blanks = [];
+  built.answers.forEach(function (a, i) { if (!a) blanks.push(i + 1); });
+  if (blanks.length && !blankWarned) {
+    ev.preventDefault();
+    blankWarned = true;
+    el("sendMsg").innerHTML = '<div class="fb no">Question' + (blanks.length > 1 ? "s " : " ") + blanks.join(", ") +
+      ' ' + (blanks.length > 1 ? "are" : "is") + ' still empty. Fill ' + (blanks.length > 1 ? "them" : "it") +
+      ' in, or tap the send button again to send anyway.</div>';
+    return;
+  }
+  var text = built.text;
+  var payload = {
+    s: STUDENT, d: LESSON_DATE, l: LESSON_LABEL, m: text
+  };
+
+  if (!WEB3FORMS_KEY) {
+    ev.preventDefault();
+    el("sendMsg").innerHTML = '<div class="note"><b>SAMPLE MODE:</b> in the real version, this is emailed to Mr. Rod. Here is exactly what he would receive:</div>' +
+      '<div class="preview">' + esc(text) + '</div>';
+    return;
+  }
+
+  var onGithub = /github\.io$/.test(location.hostname);
+  if (onGithub) {
+    ev.preventDefault();
+    var btn = this;
+    btn.style.pointerEvents = "none"; btn.style.opacity = ".5"; btn.textContent = "Sending...";
+    el("sendMsg").innerHTML = "";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Level 3 answers - " + STUDENT + " - " + LESSON_DATE,
+        from_name: STUDENT + " (Lesson Challenge)",
+        student: STUDENT, lesson: LESSON_LABEL, message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error((j && j.message) || "not accepted");
+      btn.textContent = "Sent!";
+      el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Sent!</div><p>Mr. Rod has your answers, ' + esc(STUDENT) +
+        '. We will go over them together at your next lesson. Great work, and trust yourself!</p></div>';
+    }).catch(function () {
+      btn.style.pointerEvents = ""; btn.style.opacity = ""; btn.textContent = "Try sending again";
+      el("sendMsg").innerHTML = '<div class="fb no">Hmm, that did not go through. Check your internet and try again.</div>';
+      copyBackup(text, "<b>Still not working?</b> Copy your answers and text them to Mr. Rod.");
+    });
+    return;
+  }
+
+  // Inside a Claude link: let this tap open the send page in a new tab (no pop-up needed).
+  this.href = SEND_PAGE + "#" + b64url(JSON.stringify(payload));
+  el("sendMsg").innerHTML = '<div class="unlock"><div class="big">Almost done!</div><p>A new page just opened to send your answers. ' +
+    'When it says <b>Sent!</b>, you are all done. Great work, ' + esc(STUDENT) + '!</p></div>';
+  copyBackup(text, "<b>No new page, or it did not say Sent?</b> Copy your answers and text them to Mr. Rod.");
+};
+</script>
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec'));
+  var raw = secs.map(function (s) { return s.innerHTML; });
+  function setAll(v) { secs.forEach(function (s) { s.open = v; }); }
+  document.getElementById('openAll').onclick = function () { setAll(true); };
+  document.getElementById('closeAll').onclick = function () { setAll(false); };
+  var find = document.getElementById('find');
+  find.addEventListener('input', function () {
+    var q = find.value.trim().toLowerCase(), hits = 0;
+    secs.forEach(function (s, i) {
+      s.innerHTML = raw[i];
+      if (!q) { s.classList.remove('hidden'); s.open = false; hits++; return; }
+      var ok = s.textContent.toLowerCase().indexOf(q) >= 0;
+      s.classList.toggle('hidden', !ok); s.open = ok;
+      if (ok) { hits++; mark(s, q); }
+    });
+    document.getElementById('noHit').classList.toggle('hidden', hits > 0);
+  });
+  function mark(node, q) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (tn) {
+      var i = tn.nodeValue.toLowerCase().indexOf(q); if (i < 0) return;
+      var m = tn.splitText(i); m.splitText(q.length);
+      var k = document.createElement('mark'); k.textContent = m.nodeValue; m.parentNode.replaceChild(k, m);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.more'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var s = document.getElementById(a.getAttribute('data-sec'));
+      s.classList.remove('hidden'); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      s.classList.add('flash'); setTimeout(function () { s.classList.remove('flash'); }, 1600);
+    });
+  });
+  // printing: action items on page 1, terms on page 2, the rest only if asked for
+  var terms = document.querySelector('.terms');
+  if (terms && terms.querySelectorAll('.term').length > 9) terms.classList.add('two');
+  var pq = document.getElementById('printQuiz');
+  if (typeof QUESTIONS !== 'undefined') {
+    var h = '<h3>Level 2 quiz (take it online to unlock Level 3)</h3><ol>';
+    QUESTIONS.forEach(function (q) {
+      h += '<li><b>' + esc(q.q) + '</b>' + q.o.slice().sort().map(function (o) { return '<div class="o">&#9744; ' + esc(o) + '</div>'; }).join('') + '</li>';
+    });
+    pq.innerHTML = h + '</ol>';
+  }
+  var wd = document.getElementById('withDetail'), wq = document.getElementById('withQuiz');
+  function sync() { document.body.classList.toggle('with-detail', wd.checked); document.body.classList.toggle('with-quiz', wq.checked); }
+  wd.onchange = sync; wq.onchange = sync; sync();
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = secs.map(function (s) { return s.open; }); setAll(true); });
+  window.addEventListener('afterprint', function () { secs.forEach(function (s, i) { s.open = was[i]; }); });
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+})();
+</script>
+</body>
+</html>
